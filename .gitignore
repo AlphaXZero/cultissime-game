@@ -1,0 +1,5 @@
+# Fichiers compilés par Cargo
+target/
+
+# Exécutable créé par rustc
+/apprentissage/bonjour_rustc/main

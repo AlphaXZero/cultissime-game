@@ -1,0 +1,172 @@
+# Apprendre les bases de Rust
+
+**Du mardi 15 décembre 2026 au dimanche 17 janvier 2027 : 5 semaines, 32 séances de 2 h, soit 64 h.**
+Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits scripts, puis un projet test.
+
+| Semaine | Thème | À la fin, tu sais… |
+|---|---|---|
+| 1 | Outils et syntaxe | écrire un petit programme et le lancer avec Cargo |
+| 2 | Ownership et structs | dire qui possède une valeur, et quand la prêter |
+| 3 | Enums et collections | représenter des choix, gérer des listes et des textes |
+| 4 | Erreurs, modules, traits | gérer les erreurs proprement et organiser ton code |
+| 5 | Tests et projet test | construire seul un petit programme complet |
+
+## Une séance de 2 h
+
+| Durée | Quoi |
+|---|---|
+| 10 min | Réexpliquer la notion de la veille, sans regarder |
+| 35 min | Lire le chapitre et recopier les exemples à la main |
+| 60 min | Exercices Rustlings, puis script du jour |
+| 15 min | Relecture avec Claude, puis noter ce qui reste flou |
+
+Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
+
+## Les outils
+
+| Outil | À quoi il sert |
+|---|---|
+| `rustup` | installe Rust et le met à jour |
+| `rustc` | le compilateur : transforme un fichier `.rs` en programme |
+| `cargo` | l'outil de tous les jours : crée, compile, lance, teste, ajoute des bibliothèques |
+| `rustfmt` | met le code en forme |
+| `clippy` | signale les maladresses et propose mieux |
+| rust-analyzer | extension VS Code : erreurs en direct, types, autocomplétion |
+| Rustlings | petits exercices à corriger, dans le terminal |
+
+**Commandes à connaître**
+
+| Commande | Effet |
+|---|---|
+| `cargo new mon_script` | crée un projet |
+| `cargo check` | vérifie le code sans créer le programme (rapide) |
+| `cargo run` | compile et lance |
+| `cargo test` | lance les tests |
+| `cargo fmt` | met en forme |
+| `cargo clippy` | donne des conseils |
+| `rustc --explain E0382` | explique un code d'erreur |
+
+## Installation (séance du 15 décembre)
+
+Rust est déjà installé sur ce PC, mais en 1.93 : il faut le mettre à jour. `gcc`, nécessaire à Rust, est présent.
+
+1. Mettre Rust à jour :
+
+```bash
+rustup update
+```
+
+2. Vérifier la version :
+
+```bash
+rustc --version
+```
+
+3. Installer l'extension VS Code :
+
+```bash
+code --install-extension rust-lang.rust-analyzer
+```
+
+4. Installer Rustlings :
+
+```bash
+cargo install rustlings
+```
+
+5. Créer les exercices dans ce dossier :
+
+```bash
+cd ~/Bureau/Cultissime/apprentissage && rustlings init
+```
+
+Ensuite, lance `rustlings` depuis le dossier `rustlings/` créé.
+
+*Sur un PC sans Rust, on commence par installer `rustup` en suivant https://rustup.rs.*
+
+## La grille
+
+« Livre » désigne le Rust Book, « RL » les dossiers d'exercices Rustlings.
+
+### Semaine 1 : outils et syntaxe
+
+| Fait | Jour | Objectif | Livre | Pratique | Acquis si tu sais… |
+|---|---|---|---|---|---|
+| [x] | Mar 15 déc. | Installation, premier programme | 1.1 à 1.3 | Hello World avec `rustc`, puis avec `cargo` | expliquer la différence entre `rustc` et `cargo` |
+| [ ] | Mer 16 | Variables, `mut`, types | 3.1, 3.2 | RL `00`, `01` ; script : calcul de ton âge en jours | dire pourquoi une variable ne change pas par défaut |
+| [ ] | Jeu 17 | Fonctions | 3.3, 3.4 | RL `02` ; script : convertisseur °C / °F | écrire une fonction qui renvoie une valeur sans `return` |
+| [ ] | Ven 18 | Conditions et boucles | 3.5 | RL `03` ; script : FizzBuzz | choisir entre `loop`, `while` et `for` |
+| [ ] | Sam 19 | Lire le clavier, ajouter une bibliothèque | 2 | « Devine le nombre », en suivant le livre | lire une saisie et la convertir en nombre |
+| [ ] | Dim 20 | **Révision** | | Refaire « Devine le nombre » sans le livre | le faire marcher sans copier |
+
+### Semaine 2 : ownership et structs
+
+La semaine la plus importante. Il est normal de se battre avec le compilateur.
+
+| Fait | Jour | Objectif | Livre | Pratique | Acquis si tu sais… |
+|---|---|---|---|---|---|
+| [ ] | Lun 21 déc. | Ownership : qui possède quoi | 4.1 | Dessiner à la main trois exemples du livre | expliquer ce qu'est un *move* |
+| [ ] | Mar 22 | Move, `clone`, `Copy` | 4.1, survol de 8.1 | RL `05`, début de `06` | prévoir si une variable est encore utilisable |
+| [ ] | Mer 23 | Emprunts `&` et `&mut` | 4.2 | Fin de RL `06` | donner les deux règles des références |
+| [ ] | Jeu 24 | Slices, `&str` et `String` | 4.3 | RL `04` ; script : premier mot d'une phrase | choisir `&str` ou `String` en paramètre |
+| | Ven 25 | *Repos* | | | |
+| [ ] | Sam 26 | Structs et méthodes | 5.1 à 5.3 | RL `07` ; script : rectangle (aire, comparaison) | choisir entre `self`, `&self` et `&mut self` |
+| [ ] | Dim 27 | **Révision** | | Script : compte bancaire (dépôt, retrait, solde) | expliquer chaque `&` de ton code |
+
+### Semaine 3 : enums et collections
+
+| Fait | Jour | Objectif | Livre | Pratique | Acquis si tu sais… |
+|---|---|---|---|---|---|
+| [ ] | Lun 28 déc. | Enums et `Option` | 6.1 | Début de RL `08` | dire pourquoi Rust n'a pas de `null` |
+| [ ] | Mar 29 | `match`, `if let`, `let...else` | 6.2, 6.3 | Fin de RL `08` ; script : calculatrice | traiter tous les cas d'un enum |
+| [ ] | Mer 30 | Listes avec `Vec` | 8.1 | Script : moyenne, minimum et maximum de notes | parcourir et modifier une liste |
+| [ ] | Jeu 31 | Textes | 8.2 | RL `09` | dire pourquoi `texte[0]` ne marche pas |
+| | Ven 1 janv. | *Repos* | | | |
+| [ ] | Sam 2 | `HashMap` | 8.3 | RL `11` ; script : compteur de mots | associer une clé à une valeur et la mettre à jour |
+| [ ] | Dim 3 | **Révision** | | Script : répertoire de contacts (ajouter, chercher, supprimer) | choisir entre `Vec` et `HashMap` |
+
+### Semaine 4 : erreurs, modules, traits
+
+| Fait | Jour | Objectif | Livre | Pratique | Acquis si tu sais… |
+|---|---|---|---|---|---|
+| [ ] | Lun 4 janv. | `Option` en pratique | relire 6.1 et 6.3 | RL `12` | éviter `unwrap()` |
+| [ ] | Mar 5 | `Result` et `?` | 9.1 à 9.3 | RL `13` (saute ce qui parle de traits) | renvoyer une erreur au lieu de planter |
+| [ ] | Mer 6 | Modules et fichiers | 7.1 à 7.5 | RL `10` ; ranger les contacts dans plusieurs fichiers | utiliser `mod`, `use` et `pub` |
+| [ ] | Jeu 7 | Génériques | 10.1 | RL `14` | lire `Vec<T>` et `Option<T>` |
+| [ ] | Ven 8 | Traits | 10.2 | RL `15` ; script : formes avec un trait `Aire` | définir un trait et l'implémenter |
+| [ ] | Sam 9 | Lifetimes, l'idée générale | 10.3 | RL `16` | dire quel problème elles évitent |
+| [ ] | Dim 10 | **Révision** | | Contacts : remplacer les `unwrap()` par de vraies erreurs | saisir n'importe quoi sans planter le programme |
+
+### Semaine 5 : tests et projet test
+
+**Projet test : un carnet de dépenses dans le terminal.** Ajouter une dépense (montant, catégorie, description), les lister, en supprimer, voir le total par catégorie, et tout retrouver au prochain lancement.
+
+| Fait | Jour | Objectif | Livre | Pratique | Acquis si tu sais… |
+|---|---|---|---|---|---|
+| [ ] | Lun 11 janv. | Tests | 11.1, 11.3 | RL `17` ; tester le compte bancaire | écrire un test qui réussit et un qui vérifie une erreur |
+| [ ] | Mar 12 | Closures et itérateurs | 13.1, 13.2 | RL `18` | utiliser `map`, `filter` et `collect` |
+| [ ] | Mer 13 | Projet : données | | Structs et enums ; ajouter et lister | justifier tes structs |
+| [ ] | Jeu 14 | Projet : menu et erreurs | | Menu, suppression, saisies invalides | gérer les erreurs sans planter |
+| [ ] | Ven 15 | Projet : fichier et totaux | 12.2 | Sauvegarde, chargement, total par catégorie | lire et écrire un fichier |
+| [ ] | Sam 16 | Projet : qualité | | Tests, `cargo fmt`, `cargo clippy`, modules | n'avoir aucun avertissement |
+| [ ] | Dim 17 | **Bilan** | | Présenter ton code à Claude, qui te questionne | répondre sans regarder tes notes |
+
+## Bases acquises si…
+
+- [ ] j'explique ownership, move et emprunt avec mes mots
+- [ ] je comprends la plupart des erreurs du compilateur sans aide
+- [ ] j'utilise `match`, `Option` et `Result` naturellement
+- [ ] je range un programme dans plusieurs fichiers, avec des tests
+- [ ] le carnet de dépenses marche et je l'ai écrit moi-même
+
+Si deux cases ou plus restent vides, une semaine de plus vaut mieux que de passer à la suite.
+
+**Pas dans ce plan :** smart pointers, threads et async (chapitres 15 à 17). Ce sera l'étape suivante, avant le temps réel.
+
+## Ressources
+
+- Rust Book (anglais, à jour) : https://doc.rust-lang.org/book/
+- Version avec quiz intégrés (anglais) : https://rust-book.cs.brown.edu/
+- Traduction française : https://jimskapt.github.io/rust-book-fr/ (faite par la communauté, la numérotation et le contenu peuvent différer ; en cas de doute, la version anglaise fait foi)
+- Rustlings : https://rustlings.rust-lang.org/
+- Exemples courts par thème : https://doc.rust-lang.org/rust-by-example/
