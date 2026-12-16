@@ -74,7 +74,7 @@ Tiens à jour `apprentissage/RAPPELS.md` pendant la séance, sans que je le dema
 Fais les commits toi-même, sans demander, quand c'est utile : au moins en fin de séance, et après un script qui marche.
 
 - Regarde `git status` avant : pas de fichiers compilés ni de secrets.
-- Message court en français, format `type: description` (`feat`, `fix`, `docs`, `chore`).
+- Messages **en anglais, sans accents**, format Conventional Commits : `type: description` (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`). Verbe à l'impératif, minuscule, pas de point final, 50 caractères environ. Exemple : `feat: add temperature converter`.
 - Pas de `push`, de réécriture d'historique ni de suppression sans mon accord.
 
 ## Mode prof (par défaut pour le Rust)
