@@ -4,7 +4,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- **Macro ou fonction** : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
+- **Immutable par défaut** : donner un exemple concret de bug que ça évite.
+- **Macro ou fonction** (attendre d'en avoir utilisé davantage) : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
 
 ---
 
@@ -16,3 +17,23 @@ cargo run                     # recompile si besoin, puis lance
 ```
 **Différence avec Python** : une erreur de compilation empêche tout le programme de démarrer ; Python exécute les lignes jusqu'à l'erreur.
 **Piège** : dans `cargo run -v`, je croyais que le premier `Running` cherchait les dépendances. C'est Cargo qui lance `rustc`.
+
+## 2. Variables : `let`, `mut`, shadowing (16 déc.)
+**En bref** : une variable est immutable par défaut, donc je suis sûr que sa valeur n'a pas changé 75 lignes plus loin. `mut` permet de la réassigner ; un nouveau `let` crée une autre variable du même nom.
+```rust
+let mut niveau = 1;
+{
+    niveau = 5;       // modifie la variable extérieure
+    let niveau = 10;  // nouvelle variable, oubliée à la fin du bloc
+}                     // ici, niveau vaut 5
+```
+**Piège** : je pensais que `niveau = 5` dans le bloc ne changeait pas la variable extérieure. Sans `let`, si.
+
+## 3. Types et conversions (16 déc.)
+**En bref** : le type est fixé à la compilation et Rust ne convertit jamais tout seul. Pas d'opération entre `i32` et `u32`, ni entre entier et float : on choisit le même type partout, ou on convertit avec `as`.
+```rust
+let a = 7 / 2;              // 3
+let b = 7 as f64 / 2.0;     // 3.5 : convertir avant de diviser
+```
+**Différence avec Python** : `7 / 2` y donne toujours un float.
+**Piège** : j'attendais 3.5 pour `7 / 2`. Deux entiers donnent un entier.
