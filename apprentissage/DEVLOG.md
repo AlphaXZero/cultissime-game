@@ -37,3 +37,13 @@ let b = 7 as f64 / 2.0;     // 3.5 : convertir avant de diviser
 ```
 **Différence avec Python** : `7 / 2` y donne toujours un float.
 **Piège** : j'attendais 3.5 pour `7 / 2`. Deux entiers donnent un entier.
+
+## 4. Fonctions et valeur renvoyée (16 déc.)
+**En bref** : le dernier bout de code d'un bloc, s'il n'a pas de `;`, est la valeur renvoyée. `return` sert surtout à sortir plus tôt. Les types des paramètres et du retour sont obligatoires.
+```rust
+fn c_to_f(c: f64) -> f64 {
+    (c * 1.8) + 32.0    // pas de ; donc renvoyé
+}
+```
+**Différence avec Python** : sans `return`, Python renvoie `None`. Et Rust sépare les instructions avec `;`, pas avec les retours à la ligne.
+**Piège** : je pensais que `x * 2` sans `return` ne compilait pas, et que `x * 2;` compilait. C'est l'inverse.
