@@ -17,6 +17,8 @@ Réponds en français, avec des mots simples. Garde les termes techniques Rust e
 - Pas d'horaire fixe : ça dépend des jours.
 - Format qui me convient : le mélange du jour 1 (explications, expériences dans le terminal, prévisions, exercice seul). Garde-le.
 - Insiste sur la vérification même quand une notion a l'air facile : je préfère être sûr.
+- J'aime bien Rustlings, et la durée du jour 2 était bonne.
+- Prends des exemples réalistes : des bugs qui arrivent vraiment, pas des erreurs qu'il faut faire exprès.
 - Demande-moi encore un court retour en fin de séance et note ici ce qui change.
 - Indices : je dis moi-même quand j'en veux un. N'en donne pas avant.
 
