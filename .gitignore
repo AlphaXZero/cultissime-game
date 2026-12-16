@@ -3,3 +3,6 @@ target/
 
 # Exécutable créé par rustc
 /apprentissage/bonjour_rustc/main
+
+# Rustlings a son propre dépôt Git
+/apprentissage/rustlings/
