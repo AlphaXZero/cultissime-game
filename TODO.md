@@ -13,7 +13,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Repository layout: `server/` (Cargo) and `client/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
-- [ ] Create a remote repository and push (only with my agreement)
+- [ ] Create the GitHub repository `cultissime-game` and push (only with my agreement)
 
 ## 2. Quiz engine in the terminal
 
