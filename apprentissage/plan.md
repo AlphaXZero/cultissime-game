@@ -16,7 +16,7 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | Durée | Quoi |
 |---|---|
 | 10 min | Réexpliquer la notion de la veille, sans regarder |
-| 35 min | Lire le chapitre et recopier les exemples à la main |
+| 35 min | Explications de Claude, expériences et prévisions (le livre en référence) |
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 

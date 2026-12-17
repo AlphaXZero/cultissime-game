@@ -16,6 +16,7 @@ Réponds en français, avec des mots simples. Garde les termes techniques Rust e
 - Je lis l'anglais technique.
 - Pas d'horaire fixe : ça dépend des jours.
 - Format qui me convient : le mélange du jour 1 (explications, expériences dans le terminal, prévisions, exercice seul). Garde-le.
+- Explique toi-même les notions plutôt que de me faire lire le livre : je préfère tes explications. Le livre reste une référence facultative.
 - Insiste sur la vérification même quand une notion a l'air facile : je préfère être sûr.
 - J'aime bien Rustlings, et la durée du jour 2 était bonne.
 - Prends des exemples réalistes : des bugs qui arrivent vraiment, pas des erreurs qu'il faut faire exprès.
