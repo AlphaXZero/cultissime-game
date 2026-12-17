@@ -9,7 +9,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
   - Conventional Commits: `type(scope): description`, imperative, lowercase, no final period, about 50 characters
   - types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`; scopes: `engine`, `backend`, `frontend`, `db`
   - one entry per meaningful change or decision: date, what, why
-- [ ] Write `README.md`: what the project is, how to run it
+- [x] Write `README.md`: what the project is and what I am doing
 - [ ] Repository layout: `backend/` (Cargo) and `frontend/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
@@ -24,6 +24,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Compute scores and the leaderboard, with tests
 - [ ] Load a question pack from a JSON file
 - [ ] Play a full game in the terminal
+- [ ] Explain in `README.md` how to run the engine
 
 ## 3. Async with Tokio
 
