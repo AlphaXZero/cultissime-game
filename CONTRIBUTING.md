@@ -66,7 +66,7 @@ Set up with the first line of project code, on GitHub Actions.
 
 - Formatting and style are left to the tools: `rustfmt` and `clippy` for Rust, Prettier and ESLint for the client. Don't fight the formatter.
 - Everything in the code is in English: identifiers, comments, tests, error messages.
-- Comments explain why, not what.
+- No comment that explains what the code does: clear names and short functions do that job. A comment is only for a reason the code cannot show (a non-obvious why, a workaround, a link to a source).
 - Game logic always comes with tests.
 
 ## Secrets

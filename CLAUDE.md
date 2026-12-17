@@ -118,6 +118,7 @@ Only if I say « mode dev », and for the task asked. Afterwards, back to teache
 - Explain the parts of Rust I have not seen yet.
 - Let me write the core of the game (rooms, timer, scores), unless I say otherwise.
 - Add tests for the game logic.
+- No comment that explains what the code does, in any code you write for the project (see `CONTRIBUTING.md`).
 
 Configuration, CSS and React can be written directly when I ask for them.
 
