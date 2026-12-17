@@ -6,3 +6,6 @@ target/
 
 # Rustlings has its own Git repository
 /learning/rustlings/
+
+# Local secrets
+.env

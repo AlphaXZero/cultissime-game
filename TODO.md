@@ -5,15 +5,23 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 
 ## 0. Before the first line of project code
 
-- [ ] **Project devlog first**: create `docs/DEVLOG.md` (English) with, at the top, the commit conventions:
-  - Conventional Commits: `type(scope): description`, imperative, lowercase, no final period, about 50 characters
-  - types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`; scopes: `engine`, `server`, `client`, `db`
-  - one entry per meaningful change or decision: date, what, why
+- [x] **Conventions first**: Git, branches, Pull Requests, CI and code, in `CONTRIBUTING.md`
+- [x] Pull Request template in `.github/pull_request_template.md`
 - [x] Write `README.md`: what the project is and what I am doing
-- [ ] Repository layout: `server/` (Cargo) and `client/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
+- [x] Create the GitHub repository `cultissime-game`
+- [ ] Rename `master` to `main` and create `dev` locally, link the GitHub repository, push both (only with my agreement)
+- [ ] On GitHub: make `dev` the default branch
+- [ ] On GitHub: ruleset on `main` (Pull Request required, CI required, no deletion, no force push)
+- [ ] On GitHub: ruleset on `dev` (no deletion, no force push; direct pushes allowed)
+- [ ] On GitHub: turn on "Automatically delete head branches"
+- [ ] Write the functional spec, `docs/SPEC.md`, with milestones M0, M1… (model: CasePrompt)
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
-- [ ] Create the GitHub repository `cultissime-game` and push (only with my agreement)
+- [ ] Repository layout: `server/` (Cargo) and `client/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
+- [ ] CI on GitHub Actions with the first line of code, plus the Pull Request title check
+- [ ] Create `CHANGELOG.md` with the first merge into `main`
+- [ ] Move the tasks to GitHub Issues and a GitHub Project when the code starts
+- [ ] Choose a licence (not needed for now)
 
 ## 2. Quiz engine in the terminal
 

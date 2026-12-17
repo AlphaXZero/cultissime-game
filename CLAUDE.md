@@ -54,7 +54,7 @@ At the start of each session, ask again one question about the previous session 
 
 ## Learning devlog
 
-Keep `learning/DEVLOG.md` up to date at the end of each session, without my asking, and show me what you add. It is in French. Not to be confused with the project devlog, `docs/DEVLOG.md`, which will be in English.
+Keep `learning/DEVLOG.md` up to date at the end of each session, without my asking, and show me what you add. It is in French. There is no project devlog: Pull Requests and `CHANGELOG.md` play that role.
 
 - One section per notion, not per day. Ten lines at most, code included.
 - Start from **my words**, corrected if needed. Put nothing in it that I have not seen or understood.
@@ -80,11 +80,15 @@ Keep `learning/CHEATSHEET.md` up to date during the session, without my asking, 
 
 ## Git
 
+The conventions are in `CONTRIBUTING.md` (branches, commits, Pull Requests, CI): follow them.
+
 Make the commits yourself, without asking, when useful: at least at the end of a session. The exercises are not tracked, so a learning commit only holds the notes, the cheat sheet and the plan.
 
 - Check `git status` first: no build output, no exercises and no secrets.
-- Messages **in English, without accents**, Conventional Commits format: `type: description` (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`). Imperative verb, lowercase, no final period, about 50 characters. Example: `feat: add temperature converter`.
-- No `push`, history rewriting or deletion without my agreement.
+- Messages **in English, without accents**, Conventional Commits format: `type(scope): description`, scope required for code (see `CONTRIBUTING.md`). Imperative verb, lowercase, no final period, about 50 characters. Example: `feat(engine): normalize accents in answers`.
+- Learning notes and small doc fixes are committed directly on `dev`. Code goes on a `type/short-description` branch from `dev`.
+- You may push a working branch (`feat/*`, `fix/*`…) without asking. Push `dev` or `main` only with my agreement.
+- Never merge a Pull Request: I do it. No history rewriting or deletion without my agreement.
 
 ## Teacher mode (default for Rust)
 
