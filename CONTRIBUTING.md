@@ -79,4 +79,4 @@ Set up with the first line of project code, on GitHub Actions.
 
 ## Learning folder
 
-- `learning/` holds my Rust learning notes, in French. The exercises in `learning/exercises/` are not tracked.
+- `learning/` holds my Rust learning notes, in French. 

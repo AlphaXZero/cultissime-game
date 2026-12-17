@@ -4,19 +4,6 @@ A real-time multiplayer quiz for the web, in the spirit of PopSauce: join a room
 
 > **Status: learning phase.** I am learning Rust from scratch before writing the game. No game code yet.
 
-## What I am doing right now
-
-I am learning Rust from the basics, about two hours a day, from December 2026 to January 2027:
-
-- small scripts and [Rustlings](https://rustlings.rust-lang.org/) exercises
-- a check for every notion before it counts as learned: explain it, predict what an unseen piece of code does, then write a variant alone
-- a final test project: an expense tracker in the terminal
-
-The plan and my notes (in French) are in [`learning/`](learning/):
-
-- [`plan.md`](learning/plan.md): the day-by-day plan and the progress
-- [`DEVLOG.md`](learning/DEVLOG.md): each notion in my own words, with the mistakes I really made
-- [`CHEATSHEET.md`](learning/CHEATSHEET.md): commands and reminders
 
 ## What it will be
 
