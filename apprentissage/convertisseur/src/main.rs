@@ -4,7 +4,7 @@ fn main() {
     let cc = f_to_c(c_to_f(20.));
     println!(
         "100°C en °F : {temp_a}\n\
-         100°C en °F : {temp_b}\n\
+         -40°C en °F : {temp_b}\n\
          20°C convertit en °F puis reconvertit en °C : {cc}"
     );
 }
