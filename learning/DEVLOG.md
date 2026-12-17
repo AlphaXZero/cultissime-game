@@ -7,6 +7,18 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - **Immutable par défaut** : donner un exemple concret de bug que ça évite.
 - **Macro ou fonction** (attendre d'en avoir utilisé davantage) : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
 
+**Questions en attente** (à poser au début de la prochaine séance)
+
+- **FizzBuzz** : pourquoi mon code compile alors qu'il n'y a pas de `;` après les `println!` et qu'il y en a un après la dernière `}` ? (17 déc.)
+
+**Croisé en passant** (vu une fois, pas encore étudié ni vérifié)
+
+- `&&`, `||`, `!` : le `and`, `or` et `not` de Python. J'ai utilisé `&&` dans FizzBuzz. (17 déc.)
+- `+=`, `*=` existent comme en Python ; `i++` n'existe pas. (17 déc.)
+- `==` compare le contenu de deux textes, pas leur adresse comme en Java. (17 déc.)
+- `format!` et `String` : pour fabriquer un texte avec `{vies}` dedans et le garder dans une variable. Semaine 2. (17 déc.)
+- `&mut` : une fonction ne peut modifier ma variable que si c'est écrit à l'appel. Semaine 2. (17 déc.)
+
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)

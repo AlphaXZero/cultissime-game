@@ -6,7 +6,7 @@ How work is done in this repository. It is a solo project for now; Claude follow
 
 | Branch | Role | Rules |
 |---|---|---|
-| `main` | stable: finished milestones only | protected: no direct push, changes only through a Pull Request from `dev`, CI must pass |
+| `main` | stable: finished milestones only | protected: no direct push, changes only through a Pull Request from `dev`, CI must pass (once the CI exists) |
 | `dev` | integration, and the default branch on GitHub | direct pushes allowed for small fixes, docs and learning notes; code goes through Pull Requests; can never be deleted |
 | `type/short-description` | one task | starts from `dev`, comes back to `dev` through a Pull Request, deleted after the merge |
 

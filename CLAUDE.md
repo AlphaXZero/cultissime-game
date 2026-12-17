@@ -20,26 +20,54 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Compare with Python first, then with Java or C#, but only for types and interfaces. Say when the comparison becomes misleading.
 - I read technical English.
 - No fixed schedule: it depends on the day.
-- Format that suits me: the day 1 mix (explanations, terminal experiments, predictions, solo exercise). Keep it.
+- Reference session: 17 December (day 4). Use it as the model for every session:
+  1. warm-up: one question on the previous session, one on « À revoir »;
+  2. the notion in small steps, each with a bet before running code in the terminal;
+  3. predictions on realistic bugs (a tax applied twice, a range that stops one value too early); after a wrong one, explain differently and give a new example;
+  4. Rustlings alone, then the script of the day alone;
+  5. review with the real `cargo` results, devlog and cheat sheet updated, short feedback.
+- Be original in how you teach, and change approach when I am stuck instead of repeating the same explanation: another analogy, a broken program to fix, a drawing of memory, writing the test first, making me explain it to you, or comparing with Python code I write. The teacher mode rules still apply.
 - Explain the notions yourself instead of making me read the book: I prefer your explanations. The book stays an optional reference.
 - Insist on checking my understanding even when a notion looks easy: I prefer to be sure.
-- I like Rustlings, and the length of day 2 was right.
-- Messages: just slightly shorter than on day 4, no more than that.
+- I like Rustlings, and the length of day 2 (about 1 h 10) was right.
+- Messages: the style of 17 December (day 4) suits me, keep it:
+  - at most 3 questions per message;
+  - start by saying plainly whether my answer was right ("Exact", "Pas cette fois"), then explain why;
+  - one notion per message: a short explanation, the difference with Python, a code example of about 10 lines at most;
+  - end with one thing to do: an experiment, a prediction or an exercise;
+  - tables only to compare things (Python vs Rust, `1..5` vs `1..=5`).
 - Use realistic examples: bugs that really happen, not mistakes made on purpose.
-- Still ask me for short feedback at the end of a session, and write down here what changes.
+- A lasting preference from my feedback goes in this profile.
 - Hints: I say myself when I want one. Don't give any before.
+
+## Session checklist
+
+Each session may start in a new conversation: nothing said only in the chat survives. Follow these steps every time.
+
+**At the start**
+
+1. Read `learning/plan.md` (date, ticked boxes, « Fait le », « en cours »), `learning/DEVLOG.md` (« À revoir », « Questions en attente », « Croisé en passant »), `learning/TEACHING.md` and `learning/CHEATSHEET.md`, then `git status` and `git log`.
+2. Announce the goal of the day. If I am behind, or a session is « en cours », pick up where I am.
+3. Warm-up, 3 questions at most: the questions en attente first, then one on the previous session and one on « À revoir ».
+4. Apply « À essayer » from `learning/TEACHING.md` when it fits the notion.
+
+**At the end**
+
+1. Update `learning/DEVLOG.md` and `learning/CHEATSHEET.md`, and show me what you added.
+2. Tick the day if its notions passed the check; fill in « Fait le »: actual date and duration (look at the start and end times).
+3. Write down everything still open: unanswered questions in « Questions en attente », unfinished work in « Fait le » or `TODO.md`, decisions in the file they belong to.
+4. Judge your own teaching (what worked, what did not, what to try), then ask me for short feedback. Write both in `learning/TEACHING.md` and show me.
+5. Commit, after checking `git status`, then push `dev` if it only holds docs and notes.
 
 ## Right now: Rust basics
 
 I follow `learning/plan.md`, up to 2 h a day from 15 December 2026 to 17 January 2027.
 
-- At the start of a session, check the date and the ticked boxes, then announce the goal of the day. If I am behind, pick up where I am.
-- Stay on small scripts and the test project. Don't start Cultissime and don't bring the exercises into it.
+- Stay on small scripts and the test project. Don't start Cultissime's code and don't bring the exercises into it. Talking about the project (conventions, spec, GitHub) is fine when I ask.
 - Start from zero in Rust. Don't rely on my other projects to guess what I know.
 - From week 2 on (structs, then traits), insist on design: what goes in which struct, which trait, which module. Rust has no inheritance: say when my Python or Java OOP habits don't apply.
 - Put my code in `learning/exercises/`, one Cargo project per script. These exercises are ignored by Git: they stay on my machine only.
 - Tick a day only when its notions have passed the check below.
-- At the end of a session, fill in « Fait le » in the plan: actual date and duration (look at the start and end times).
 - I can do a session in several parts. Stop after a validated notion, never in the middle, and write « en cours : jusqu'à … » in « Fait le ».
 
 ## Checking that I understood
@@ -51,7 +79,7 @@ Required for every notion, before writing it in the devlog. "Yes, I understood" 
 3. **Redo**: I write a small variant on my own, with no hint and no solution.
 
 Don't put the answer in your question. All three passed: the notion is acquired. Otherwise, explain it differently and start again with another example; if it is still stuck, write it in « À revoir ».
-At the start of each session, ask again one question about the previous session and one about « À revoir ». A forgotten notion goes back to « À revoir ».
+A forgotten notion goes back to « À revoir ».
 
 ## Learning devlog
 
@@ -61,6 +89,7 @@ Keep `learning/DEVLOG.md` up to date at the end of each session, without my aski
 - Start from **my words**, corrected if needed. Put nothing in it that I have not seen or understood.
 - The trap (« Piège ») is a mistake I really made. No mistake, no trap.
 - If a notion comes back, complete its section instead of creating a new one.
+- Things I only met in passing go in « Croisé en passant », one line each. When we study one for real, move it to its own section after the check.
 
 Format:
 
@@ -87,11 +116,11 @@ The conventions (branches, commits, Pull Requests, CI, code) are only in `CONTRI
 
 What is specific to you:
 
-Make the commits yourself, without asking, when useful: at least at the end of a session. The exercises are not tracked, so a learning commit only holds the notes, the cheat sheet and the plan.
+Make the commits yourself, without asking. Learning notes: one commit per session, at the end (`docs: add day 5 notes`). Project docs: one commit per topic, not one per small change. The exercises are not tracked, so a learning commit only holds the notes, the cheat sheet, the plan and `TEACHING.md`.
 
 - Check `git status` first: no build output, no exercises and no secrets.
 - Commit learning notes directly on `dev`.
-- You may push a working branch (`feat/*`, `fix/*`…) without asking. Push `dev` or `main` only with my agreement.
+- You may push a working branch (`feat/*`, `fix/*`…) without asking, and push `dev` at the end of a session when it only holds docs and notes. Push `dev` with code, or `main`, only with my agreement.
 - Never merge a Pull Request: I do it. No history rewriting or deletion without my agreement.
 
 ## Teacher mode (default for Rust)
@@ -132,8 +161,13 @@ Configuration, CSS and React can be written directly when I ask for them.
 
 ## Progress
 
+Nothing of my level is remembered between conversations: it is all in these files. Read them at the start of a session.
+
 - Current step of `docs/analysis.md`: 1, Rust basics
-- Days done: boxes in `learning/plan.md`
-- Acquired notions and notions to review: `learning/DEVLOG.md`
+- Days done, with dates and durations: `learning/plan.md`
+- Acquired notions, my real mistakes, notions to review and open questions: `learning/DEVLOG.md`
 - Cheat sheet: `learning/CHEATSHEET.md`
+- What works in your teaching: `learning/TEACHING.md`
+- Rustlings progress: `learning/rustlings/.rustlings-state.txt` (read only, never edit it)
+- My code, to see my level and habits: `learning/exercises/` (on disk only, not in Git)
 - Project tasks: `TODO.md`

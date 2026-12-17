@@ -7,7 +7,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 
 - [x] **Conventions first**: Git, branches, Pull Requests, CI and code, in `CONTRIBUTING.md`
 - [x] Pull Request template in `.github/pull_request_template.md`
-- [x] Write `README.md`: what the project is and what I am doing
+- [x] Write `README.md`: what the project is and what it will be
 - [x] Create the GitHub repository `cultissime-game`
 - [x] Rename `master` to `main` and create `dev` locally
 - [x] Link the GitHub repository and push `main` and `dev`
@@ -85,7 +85,6 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Limit players per room and the number of rooms
 - [ ] Make private room codes hard to guess
 - [ ] Logs with `tracing` from the start, to debug the real-time part
-- [ ] CI that runs `cargo fmt --check`, `cargo clippy` and `cargo test` on every push
 - [ ] Decide where to host the app once version 1 works
 
 ## Portfolio, at the end
