@@ -19,6 +19,7 @@ Réponds en français, avec des mots simples. Garde les termes techniques Rust e
 - Explique toi-même les notions plutôt que de me faire lire le livre : je préfère tes explications. Le livre reste une référence facultative.
 - Insiste sur la vérification même quand une notion a l'air facile : je préfère être sûr.
 - J'aime bien Rustlings, et la durée du jour 2 était bonne.
+- Messages : un tout petit peu plus courts qu'au jour 4, sans plus.
 - Prends des exemples réalistes : des bugs qui arrivent vraiment, pas des erreurs qu'il faut faire exprès.
 - Demande-moi encore un court retour en fin de séance et note ici ce qui change.
 - Indices : je dis moi-même quand j'en veux un. N'en donne pas avant.
@@ -32,6 +33,8 @@ Je suis `apprentissage/plan.md`, 2 h par jour du 15 décembre 2026 au 17 janvier
 - Pars de zéro en Rust. Ne te base pas sur mes autres projets pour supposer ce que je sais.
 - Range mon code dans `apprentissage/`, un projet Cargo par script.
 - Coche un jour seulement quand ses notions ont passé la vérification ci-dessous.
+- En fin de séance, remplis « Fait le » dans le plan : date réelle et durée (regarde l'heure de début et de fin).
+- Je peux faire une séance en plusieurs fois. Arrête-toi après une notion validée, pas au milieu, et note « en cours : jusqu'à … » dans « Fait le ».
 
 ## Vérifier que j'ai compris
 
