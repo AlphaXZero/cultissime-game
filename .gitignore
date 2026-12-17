@@ -1,8 +1,8 @@
 # Cargo build output
 target/
 
-# Executable built by rustc
-/apprentissage/bonjour_rustc/main
+# Learning exercises stay local
+/learning/exercises/
 
 # Rustlings has its own Git repository
-/apprentissage/rustlings/
+/learning/rustlings/

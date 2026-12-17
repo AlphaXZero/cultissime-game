@@ -79,7 +79,7 @@ cargo install rustlings
 5. Créer les exercices dans ce dossier :
 
 ```bash
-cd ~/Bureau/Cultissime/apprentissage && rustlings init
+cd ~/Bureau/Cultissime/learning && rustlings init
 ```
 
 Ensuite, lance `rustlings` depuis le dossier `rustlings/` créé.

@@ -1,16 +1,16 @@
 # TODO
 
-Task list for the whole Cultissime project. Learning tasks live in `apprentissage/plan.md`.
-Sections follow the steps of `analysis.md`. Tick a task only when it works and is committed.
+Task list for the whole Cultissime project. Learning tasks live in `learning/plan.md`.
+Sections follow the steps of `docs/analysis.md`. Tick a task only when it works and is committed.
 
 ## 0. Before the first line of project code
 
-- [ ] **Project devlog first**: create `DEVLOG.md` (English) with, at the top, the commit conventions:
+- [ ] **Project devlog first**: create `docs/DEVLOG.md` (English) with, at the top, the commit conventions:
   - Conventional Commits: `type(scope): description`, imperative, lowercase, no final period, about 50 characters
   - types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`; scopes: `engine`, `backend`, `frontend`, `db`
   - one entry per meaningful change or decision: date, what, why
 - [ ] Write `README.md`: what the project is, how to run it
-- [ ] Repository layout: `backend/` (Cargo) and `frontend/` (React). No Cargo workspace at the repository root: it would capture the projects in `apprentissage/`
+- [ ] Repository layout: `backend/` (Cargo) and `frontend/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
 - [ ] Create a remote repository and push (only with my agreement)
@@ -43,7 +43,7 @@ Sections follow the steps of `analysis.md`. Tick a task only when it works and i
 
 - [ ] PostgreSQL with Docker Compose
 - [ ] `.env` for secrets, never committed; commit a `.env.example` instead
-- [ ] SeaORM migrations for the tables in `analysis.md`
+- [ ] SeaORM migrations for the tables in `docs/analysis.md`
 - [ ] Seed one official pack
 
 ## 6. Full game

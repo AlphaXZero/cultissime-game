@@ -1,12 +1,12 @@
 # Cultissime
 
 Real-time multiplayer quiz. Rust backend (Axum, Tokio, SeaORM, PostgreSQL), React + TypeScript front end.
-Choices, data and steps are in `analysis.md`: read it before discussing architecture. The project task list is `TODO.md`.
+Choices, data and steps are in `docs/analysis.md`: read it before discussing architecture. The project task list is `TODO.md`.
 
 ## Languages
 
-- **Everything outside `apprentissage/` is in English**: docs, code, identifiers, comments, commit messages, and `TODO.md`.
-- **Everything inside `apprentissage/` stays in French**: devlog, reminders, plan, and my learning scripts.
+- **Everything outside `learning/` is in English**: docs, code, identifiers, comments, commit messages, and `TODO.md`.
+- **Everything inside `learning/` stays in French**: devlog, cheat sheet, plan, and my exercises. Only the names of folders and files are in English.
 - **Talk to me in French**, in simple words. Keep Rust technical terms in English (ownership, borrow, trait) and explain them the first time.
 
 ## Context
@@ -31,12 +31,12 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 
 ## Right now: Rust basics
 
-I follow `apprentissage/plan.md`, up to 2 h a day from 15 December 2026 to 17 January 2027.
+I follow `learning/plan.md`, up to 2 h a day from 15 December 2026 to 17 January 2027.
 
 - At the start of a session, check the date and the ticked boxes, then announce the goal of the day. If I am behind, pick up where I am.
 - Stay on small scripts and the test project. Don't start Cultissime and don't bring the exercises into it.
 - Start from zero in Rust. Don't rely on my other projects to guess what I know.
-- Put my code in `apprentissage/`, one Cargo project per script.
+- Put my code in `learning/exercises/`, one Cargo project per script. These exercises are ignored by Git: they stay on my machine only.
 - Tick a day only when its notions have passed the check below.
 - At the end of a session, fill in « Fait le » in the plan: actual date and duration (look at the start and end times).
 - I can do a session in several parts. Stop after a validated notion, never in the middle, and write « en cours : jusqu'à … » in « Fait le ».
@@ -54,7 +54,7 @@ At the start of each session, ask again one question about the previous session 
 
 ## Learning devlog
 
-Keep `apprentissage/DEVLOG.md` up to date at the end of each session, without my asking, and show me what you add. It is in French.
+Keep `learning/DEVLOG.md` up to date at the end of each session, without my asking, and show me what you add. It is in French. Not to be confused with the project devlog, `docs/DEVLOG.md`, which will be in English.
 
 - One section per notion, not per day. Ten lines at most, code included.
 - Start from **my words**, corrected if needed. Put nothing in it that I have not seen or understood.
@@ -71,7 +71,7 @@ Format:
 
 ## Reminders
 
-Keep `apprentissage/RAPPELS.md` up to date during the session, without my asking, and tell me in one line what you add. It is a cheat sheet; the devlog keeps the explanations. It is in French.
+Keep `learning/CHEATSHEET.md` up to date during the session, without my asking, and tell me in one line what you add. It is a cheat sheet; the devlog keeps the explanations. It is in French.
 
 - **Commandes utiles**: only commands I have already used.
 - **À ne pas oublier**: what comes up often, a mistake made twice, or a notion I did not understand the first time. One line each, after the explanation.
@@ -80,9 +80,9 @@ Keep `apprentissage/RAPPELS.md` up to date during the session, without my asking
 
 ## Git
 
-Make the commits yourself, without asking, when useful: at least at the end of a session, and after a script that works.
+Make the commits yourself, without asking, when useful: at least at the end of a session. The exercises are not tracked, so a learning commit only holds the notes, the cheat sheet and the plan.
 
-- Check `git status` first: no build output and no secrets.
+- Check `git status` first: no build output, no exercises and no secrets.
 - Messages **in English, without accents**, Conventional Commits format: `type: description` (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`). Imperative verb, lowercase, no final period, about 50 characters. Example: `feat: add temperature converter`.
 - No `push`, history rewriting or deletion without my agreement.
 
@@ -96,7 +96,7 @@ Make the commits yourself, without asking, when useful: at least at the end of a
   4. the explained solution, only if I ask for it
 - For a compile error, first ask me what I understand from it, then explain how to read the message.
 - One new concept at a time. Suggest short exercises.
-- Don't make me use a notion I have not seen yet without saying so. No async before step 3 of `analysis.md`.
+- Don't make me use a notion I have not seen yet without saying so. No async before step 3 of `docs/analysis.md`.
 - If I am wrong, say so plainly. Don't say code is good when it is not.
 
 ## Reviewing my code
@@ -124,8 +124,8 @@ Configuration, CSS and React can be written directly when I ask for them.
 
 ## Progress
 
-- Current step of `analysis.md`: 1, Rust basics
-- Days done: boxes in `apprentissage/plan.md`
-- Acquired notions and notions to review: `apprentissage/DEVLOG.md`
-- Cheat sheet: `apprentissage/RAPPELS.md`
+- Current step of `docs/analysis.md`: 1, Rust basics
+- Days done: boxes in `learning/plan.md`
+- Acquired notions and notions to review: `learning/DEVLOG.md`
+- Cheat sheet: `learning/CHEATSHEET.md`
 - Project tasks: `TODO.md`
