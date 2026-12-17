@@ -7,10 +7,10 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 
 - [ ] **Project devlog first**: create `docs/DEVLOG.md` (English) with, at the top, the commit conventions:
   - Conventional Commits: `type(scope): description`, imperative, lowercase, no final period, about 50 characters
-  - types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`; scopes: `engine`, `backend`, `frontend`, `db`
+  - types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`; scopes: `engine`, `server`, `client`, `db`
   - one entry per meaningful change or decision: date, what, why
 - [x] Write `README.md`: what the project is and what I am doing
-- [ ] Repository layout: `backend/` (Cargo) and `frontend/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
+- [ ] Repository layout: `server/` (Cargo) and `client/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
 - [ ] Create a remote repository and push (only with my agreement)
