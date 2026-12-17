@@ -9,7 +9,8 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [x] Pull Request template in `.github/pull_request_template.md`
 - [x] Write `README.md`: what the project is and what I am doing
 - [x] Create the GitHub repository `cultissime-game`
-- [ ] Rename `master` to `main` and create `dev` locally, link the GitHub repository, push both (only with my agreement)
+- [x] Rename `master` to `main` and create `dev` locally
+- [ ] Link the GitHub repository and push `main` and `dev` (only with my agreement)
 - [ ] On GitHub: make `dev` the default branch
 - [ ] On GitHub: ruleset on `main` (Pull Request required, CI required, no deletion, no force push)
 - [ ] On GitHub: ruleset on `dev` (no deletion, no force push; direct pushes allowed)
