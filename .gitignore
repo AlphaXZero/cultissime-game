@@ -1,8 +1,8 @@
-# Fichiers compilés par Cargo
+# Cargo build output
 target/
 
-# Exécutable créé par rustc
+# Executable built by rustc
 /apprentissage/bonjour_rustc/main
 
-# Rustlings a son propre dépôt Git
+# Rustlings has its own Git repository
 /apprentissage/rustlings/
