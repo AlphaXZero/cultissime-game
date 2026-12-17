@@ -56,6 +56,30 @@ Each step starts once the previous one is understood and working.
 
 The detailed task list is in [`TODO.md`](TODO.md).
 
+## AI usage
+
+I use Claude (by Anthropic) as a tutor and an assistant. The rules it follows are written in [`CLAUDE.md`](CLAUDE.md).
+
+**While learning**
+
+- Claude explains the notions; I write every exercise myself.
+- It never gives me the solution unless I ask; hints come one step at a time.
+- A notion only counts as learned after I explain it, predict unseen code and redo a variant alone.
+
+**On the game**
+
+- **I write the core of the game myself**: quiz engine, rooms, timer, scoring.
+- Claude reviews my code: it runs `cargo check`, `cargo clippy` and `cargo test`, points out the problems, and I fix them.
+- When I ask, Claude writes the repetitive parts: configuration, CSS, some of the React interface, and tests for the game logic. It explains any Rust I have not seen yet.
+
+**Around the code**
+
+- Claude makes the Git commits, following the conventions. These commits carry a `Co-Authored-By: Claude` line.
+- It keeps the documentation up to date: the plan, the task list, and my learning devlog, written from my own words.
+- It wrote the first drafts of the analysis and the learning plan, from my answers and decisions.
+
+The decisions are mine: the stack, the scope and the game rules.
+
 ## Repository layout
 
 ```
