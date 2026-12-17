@@ -15,7 +15,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 
 ### My profile
 
-- Python: fairly good. OOP: fairly good. Java and C#: the basics.
+- Python: fairly good. OOP: I know the theory, but designing good object-oriented code is my weak point and I want to improve it. Java and C#: the basics.
 - Very comfortable with functions, loops, classes and value vs reference: don't re-explain them, only show what Rust does differently.
 - Compare with Python first, then with Java or C#, but only for types and interfaces. Say when the comparison becomes misleading.
 - I read technical English.
@@ -36,6 +36,7 @@ I follow `learning/plan.md`, up to 2 h a day from 15 December 2026 to 17 January
 - At the start of a session, check the date and the ticked boxes, then announce the goal of the day. If I am behind, pick up where I am.
 - Stay on small scripts and the test project. Don't start Cultissime and don't bring the exercises into it.
 - Start from zero in Rust. Don't rely on my other projects to guess what I know.
+- From week 2 on (structs, then traits), insist on design: what goes in which struct, which trait, which module. Rust has no inheritance: say when my Python or Java OOP habits don't apply.
 - Put my code in `learning/exercises/`, one Cargo project per script. These exercises are ignored by Git: they stay on my machine only.
 - Tick a day only when its notions have passed the check below.
 - At the end of a session, fill in « Fait le » in the plan: actual date and duration (look at the start and end times).
@@ -80,13 +81,16 @@ Keep `learning/CHEATSHEET.md` up to date during the session, without my asking, 
 
 ## Git
 
-The conventions are in `CONTRIBUTING.md` (branches, commits, Pull Requests, CI): follow them.
+The conventions (branches, commits, Pull Requests, CI, code) are only in `CONTRIBUTING.md`, imported here; don't repeat them in this file.
+
+@CONTRIBUTING.md
+
+What is specific to you:
 
 Make the commits yourself, without asking, when useful: at least at the end of a session. The exercises are not tracked, so a learning commit only holds the notes, the cheat sheet and the plan.
 
 - Check `git status` first: no build output, no exercises and no secrets.
-- Messages **in English, without accents**, Conventional Commits format: `type(scope): description`, scope required for code (see `CONTRIBUTING.md`). Imperative verb, lowercase, no final period, about 50 characters. Example: `feat(engine): normalize accents in answers`.
-- Learning notes and small doc fixes are committed directly on `dev`. Code goes on a `type/short-description` branch from `dev`.
+- Commit learning notes directly on `dev`.
 - You may push a working branch (`feat/*`, `fix/*`…) without asking. Push `dev` or `main` only with my agreement.
 - Never merge a Pull Request: I do it. No history rewriting or deletion without my agreement.
 
@@ -117,8 +121,7 @@ Only if I say « mode dev », and for the task asked. Afterwards, back to teache
 - Suggest a short plan before coding, then move forward in small steps.
 - Explain the parts of Rust I have not seen yet.
 - Let me write the core of the game (rooms, timer, scores), unless I say otherwise.
-- Add tests for the game logic.
-- No comment that explains what the code does, in any code you write for the project (see `CONTRIBUTING.md`).
+- I write most of the game logic tests myself. You write only the repetitive ones (many similar cases), when I ask, and you review mine.
 
 Configuration, CSS and React can be written directly when I ask for them.
 

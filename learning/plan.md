@@ -165,6 +165,8 @@ Si deux cases ou plus restent vides, une semaine de plus vaut mieux que de passe
 
 **Pas dans ce plan :** smart pointers, threads et async (chapitres 15 à 17). Ce sera l'étape suivante, avant le temps réel.
 
+**Après ce plan :** approfondir la conception orientée objet en Rust (structs, traits, composition, découpage en modules) avant de commencer Cultissime. C'est mon point faible : ça peut prendre plus de temps que prévu, et ce n'est pas grave.
+
 ## Ressources
 
 - Rust Book (anglais, à jour) : https://doc.rust-lang.org/book/

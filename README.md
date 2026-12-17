@@ -4,7 +4,6 @@ A real-time multiplayer quiz for the web, in the spirit of PopSauce: join a room
 
 > **Status: learning phase.** I am learning Rust from scratch before writing the game. No game code yet.
 
-
 ## What it will be
 
 **Version 1**
@@ -57,7 +56,7 @@ I use Claude (by Anthropic) as a tutor and an assistant. The rules it follows ar
 
 - **I write the core of the game myself**: quiz engine, rooms, timer, scoring.
 - Claude reviews my code: it runs `cargo check`, `cargo clippy` and `cargo test`, points out the problems, and I fix them.
-- When I ask, Claude writes the repetitive parts: configuration, CSS, some of the React interface, and tests for the game logic. It explains any Rust I have not seen yet.
+- I write most of the tests. When I ask, Claude writes the repetitive parts: configuration, CSS, some of the React interface, and repetitive tests. It explains any Rust I have not seen yet.
 
 **Around the code**
 

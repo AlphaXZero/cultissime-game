@@ -16,7 +16,8 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] On GitHub: require the CI checks on `main` once the CI exists
 - [x] On GitHub: ruleset on `dev` (no deletion, no force push; direct pushes allowed)
 - [x] On GitHub: turn on "Automatically delete head branches"
-- [ ] Write the functional spec, `docs/SPEC.md`, with milestones M0, M1… (model: CasePrompt)
+- [ ] Write the functional spec, `docs/SPEC.md`, with milestones M0, M1… (model: CasePrompt), once the Rust basics and the OOP design work are done
+- [ ] In the spec, map the analysis steps, the milestones and the versions to each other
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
 - [ ] Repository layout: `server/` (Cargo) and `client/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
@@ -86,6 +87,10 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Logs with `tracing` from the start, to debug the real-time part
 - [ ] CI that runs `cargo fmt --check`, `cargo clippy` and `cargo test` on every push
 - [ ] Decide where to host the app once version 1 works
+
+## Portfolio, at the end
+
+- [ ] Polish the README: screenshots, a GIF of a game, a demo link, how to run it
 
 ## Bonus, only after version 1
 
