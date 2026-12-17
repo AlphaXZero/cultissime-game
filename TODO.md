@@ -11,10 +11,11 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [x] Create the GitHub repository `cultissime-game`
 - [x] Rename `master` to `main` and create `dev` locally
 - [x] Link the GitHub repository and push `main` and `dev`
-- [ ] On GitHub: make `dev` the default branch
-- [ ] On GitHub: ruleset on `main` (Pull Request required, CI required, no deletion, no force push)
-- [ ] On GitHub: ruleset on `dev` (no deletion, no force push; direct pushes allowed)
-- [ ] On GitHub: turn on "Automatically delete head branches"
+- [x] On GitHub: make `dev` the default branch
+- [x] On GitHub: ruleset on `main` (Pull Request required, merge commits only, no deletion, no force push)
+- [ ] On GitHub: require the CI checks on `main` once the CI exists
+- [x] On GitHub: ruleset on `dev` (no deletion, no force push; direct pushes allowed)
+- [x] On GitHub: turn on "Automatically delete head branches"
 - [ ] Write the functional spec, `docs/SPEC.md`, with milestones M0, M1… (model: CasePrompt)
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
