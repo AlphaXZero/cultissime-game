@@ -95,7 +95,7 @@ Ensuite, lance `rustlings` depuis le dossier `rustlings/` créé.
 | [x] | Mar 15 déc. | Installation, premier programme | 1.1 à 1.3 | Hello World avec `rustc`, puis avec `cargo` | expliquer la différence entre `rustc` et `cargo` |
 | [x] | Mer 16 | Variables, `mut`, types | 3.1, 3.2 | RL `00`, `01` ; script : calcul de ton âge en jours | dire pourquoi une variable ne change pas par défaut |
 | [x] | Jeu 17 | Fonctions | 3.3, 3.4 | RL `02` ; script : convertisseur °C / °F | écrire une fonction qui renvoie une valeur sans `return` |
-| [ ] | Ven 18 | Conditions et boucles | 3.5 | RL `03` ; script : FizzBuzz | choisir entre `loop`, `while` et `for` |
+| [x] | Ven 18 | Conditions et boucles | 3.5 | RL `03` ; script : FizzBuzz | choisir entre `loop`, `while` et `for` |
 | [ ] | Sam 19 | Lire le clavier, ajouter une bibliothèque | 2 | « Devine le nombre », en suivant le livre | lire une saisie et la convertir en nombre |
 | [ ] | Dim 20 | **Révision** | | Refaire « Devine le nombre » sans le livre | le faire marcher sans copier |
 

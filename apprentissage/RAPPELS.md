@@ -24,3 +24,4 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `7 / 2` donne `3` : entier / entier = entier. On ne mélange pas entier et float : `7.0 / 2.0`.
 - Dernière ligne d'un bloc **sans `;`** = valeur renvoyée. **Avec `;`**, elle est jetée.
 - `x + 1;` ne modifie pas `x`. Lire les avertissements, ils signalent ce genre d'oubli.
+- `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.

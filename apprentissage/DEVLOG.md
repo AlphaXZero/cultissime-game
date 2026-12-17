@@ -47,3 +47,23 @@ fn c_to_f(c: f64) -> f64 {
 ```
 **Différence avec Python** : sans `return`, Python renvoie `None`. Et Rust sépare les instructions avec `;`, pas avec les retours à la ligne.
 **Piège** : je pensais que `x * 2` sans `return` ne compilait pas, et que `x * 2;` compilait. C'est l'inverse.
+
+## 5. `if` (17 déc.)
+**En bref** : la condition doit être un `bool`, sans parenthèses, avec des accolades obligatoires. Un `if` peut donner une valeur ; toutes les branches doivent alors être du même type.
+```rust
+let statut = if vies > 0 { "en vie" } else { "game over" };
+if vies == 0 { println!("Game over"); }   // pas rangé dans une variable : else inutile
+```
+**Différence avec Python** : rien n'est converti en `bool`. `if vies` ne compile pas, on écrit `if vies > 0`.
+**Piège** : je croyais que `if vies > 0 { vies } else { "Game over" }` compilait, et que `let bonus = if score > 100 { 50 };` donnait 50. Chaque chemin doit donner le même type, et sans `else` le chemin caché vaut `()`.
+
+## 6. Boucles : `for`, `while`, `loop` (17 déc.)
+**En bref** : `for` quand on sait combien de fois, `while` pour s'arrêter quand une condition devient fausse, `loop` avec un `break` pour sortir au milieu et garder une valeur.
+```rust
+for n in 1..=5 { total += n; }   // 1 à 5 ; 1..5 s'arrête à 4
+let resultat = loop {
+    mise *= 2;
+    if mise > 100 { break mise; }   // la valeur du break devient celle de la boucle
+};
+```
+**Différence avec Python** : `loop` est le `while True:` de Python, mais il peut renvoyer une valeur. `1..5` correspond à `range(1, 5)`.
