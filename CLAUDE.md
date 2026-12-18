@@ -19,6 +19,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Very comfortable with functions, loops, classes and value vs reference: don't re-explain them, only show what Rust does differently.
 - Compare with Python first, then with Java or C#, but only for types and interfaces. Say when the comparison becomes misleading.
 - I read technical English.
+- I don't always use the right words (e.g. « réattribution » for a new `let`): correct my vocabulary each time, briefly.
 - No fixed schedule: it depends on the day.
 - Reference session: 17 December (day 4). Use it as the model for every session:
   1. warm-up: one question on the previous session, one on « À revoir »;
