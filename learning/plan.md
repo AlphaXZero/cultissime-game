@@ -99,7 +99,7 @@ Ensuite, lance `rustlings` depuis le dossier `rustlings/` créé.
 | [x] | Jeu 17 | 16 déc. (40 min) | Fonctions | 3.3, 3.4 | RL `02` ; script : convertisseur °C / °F | écrire une fonction qui renvoie une valeur sans `return` |
 | [x] | Ven 18 | 17 déc. (1 h 05) | Conditions et boucles | 3.5 | RL `03` ; script : FizzBuzz | choisir entre `loop`, `while` et `for` |
 | [x] | Sam 19 | 18 déc., en plusieurs fois (durée non mesurée) | Lire le clavier, ajouter une bibliothèque | 2 | « Devine le nombre », en suivant le livre | lire une saisie et la convertir en nombre |
-| [ ] | Dim 20 | | **Révision** | | Refaire « Devine le nombre » sans le livre | le faire marcher sans copier |
+| [ ] | Dim 20 | | **Révision** | | Script : quiz de calcul mental (5 additions au hasard, score, « Rejouer ? ») | le faire marcher sans copier |
 
 ### Semaine 2 : ownership et structs
 
