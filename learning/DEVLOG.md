@@ -4,12 +4,11 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- **Immutable par défaut** : donner un exemple concret de bug que ça évite.
 - **Macro ou fonction** (attendre d'en avoir utilisé davantage) : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
-- **FizzBuzz** : pourquoi mon code compile alors qu'il n'y a pas de `;` après les `println!` et qu'il y en a un après la dernière `}` ? (17 déc.)
+- Aucune.
 
 **Croisé en passant** (vu une fois, pas encore étudié ni vérifié)
 
@@ -18,6 +17,10 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `==` compare le contenu de deux textes, pas leur adresse comme en Java. (17 déc.)
 - `format!` et `String` : pour fabriquer un texte avec `{vies}` dedans et le garder dans une variable. Semaine 2. (17 déc.)
 - `&mut` : une fonction ne peut modifier ma variable que si c'est écrit à l'appel. Semaine 2. (17 déc.)
+- `String` et `&str` : `trim()` renvoie une vue (`&str`) sur le texte, sans le copier. Semaine 2. (18 déc.)
+- `{saisie:?}` affiche en mode debug (guillemets, `\n` visibles) ; `{total:.2}` arrondit à 2 décimales. (18 déc.)
+- Redemander quand la saisie n'est pas un nombre : `expect` plante, il faudra `match`. Semaine 3. (18 déc.)
+- Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). (18 déc.)
 
 ---
 
@@ -39,6 +42,7 @@ let mut niveau = 1;
     let niveau = 10;  // nouvelle variable, oubliée à la fin du bloc
 }                     // ici, niveau vaut 5
 ```
+Un nouveau `let` peut changer le type : `let reponse = reponse.trim();` (`String` puis `&str`). Une variable créée dans une boucle est détruite à chaque `}` : ce n'est pas du shadowing.
 **Piège** : je pensais que `niveau = 5` dans le bloc ne changeait pas la variable extérieure. Sans `let`, si.
 
 ## 3. Types et conversions (16 déc.)
@@ -79,3 +83,22 @@ let resultat = loop {
 };
 ```
 **Différence avec Python** : `loop` est le `while True:` de Python, mais il peut renvoyer une valeur. `1..5` correspond à `range(1, 5)`.
+**Piège** : pour un dé, j'ai écrit `0..=6`, qui donne aussi 0. Vérifier les deux bouts d'un intervalle. Et `break` sort tout de suite : dans « Devine le nombre », un `break if ...` arrêtait le jeu au premier essai.
+
+## 7. Lire le clavier et convertir en nombre (18 déc.)
+**En bref** : on donne à `read_line` un `String` vide, en `mut` et prêté avec `&mut`, et il le remplit. On enlève le `\n` avec `trim()`, puis `parse()` convertit vers le type de la variable. `expect` arrête le programme si ça rate.
+```rust
+let mut saisie = String::new();
+io::stdin().read_line(&mut saisie).expect("lecture impossible");
+let nombre: i32 = saisie.trim().parse().expect("pas un nombre");
+```
+**Différence avec Python** : `input()` enlève le `\n` et `int("42\n")` marche. En Rust, il faut `trim()`.
+**Piège** : j'attendais 84 en doublant `"42\n".parse()`, mais ça plante à cause du `\n`. Avec un seul `String` pour deux tours de boucle, j'ai pensé à « 58 » : `read_line` ajoute à la fin (`"5\n8\n"`), `trim` ne nettoie que les bouts, et ça plante. Un `String` neuf à chaque tour.
+
+## 8. Ajouter une crate (18 déc.)
+**En bref** : `cargo add rand` l'ajoute dans `Cargo.toml`, comme `uv add`, et Cargo compile aussi ses dépendances. On l'utilise directement par son nom ; `use` ne sert qu'à raccourcir un chemin, il peut choisir plusieurs éléments ou renommer.
+```rust
+use rand::random_range;   // aussi : use rand::{a, b}; ou use rand as r;
+let de = random_range(1..=6);
+```
+**Différence avec Python** : sans `import`, rien n'est utilisable ; en Rust, `use` est optionnel. J'avais écrit `use rand;`, que Clippy signale comme inutile.
