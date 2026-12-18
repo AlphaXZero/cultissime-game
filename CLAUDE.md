@@ -32,7 +32,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Insist on checking my understanding even when a notion looks easy: I prefer to be sure.
 - I like Rustlings, and the length of day 2 (about 1 h 10) was right.
 - Messages: the style of 17 December (day 4) suits me, keep it:
-  - at most 3 questions per message;
+  - at most 5 questions per message: a maximum, not a target (fewer is usually better);
   - start by saying plainly whether my answer was right ("Exact", "Pas cette fois"), then explain why;
   - one notion per message: a short explanation, the difference with Python, a code example of about 10 lines at most;
   - end with one thing to do: an experiment, a prediction or an exercise;
