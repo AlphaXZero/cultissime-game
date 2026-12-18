@@ -9,7 +9,7 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Parier avant de lancer le code : mes erreurs de prévision deviennent les « Piège » du devlog. (16-17 déc.)
 - Les bugs réalistes : la taxe appliquée deux fois, `1..5` qui s'arrête à 4. (17 déc.)
 - Dire d'abord si ma réponse est juste, puis expliquer. (17 déc.)
-- Rustlings, et des séances d'environ 1 h. (16-17 déc.)
+- Rustlings, et des séances d'environ 1 h. Plus long ne me gêne pas si la séance est bonne. (16-18 déc.)
 - Après une mauvaise prévision, une autre explication et un nouvel exemple : le `if` sans `else` est passé au deuxième essai. (17 déc.)
 - Un bug réaliste que je trouve moi-même en affichant la variable : `read_line` qui donne `"5\n8\n"`. (18 déc.)
 - Un dessin de la mémoire pour répondre à ma question sur le coût de `trim()`. (18 déc.)
@@ -19,13 +19,14 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Les exemples artificiels, avec une erreur qu'il faut faire exprès. (16 déc.)
 - Me renvoyer au livre au lieu d'expliquer. (17 déc.)
 - Comparer avec Java en dehors des types et des interfaces (`i++`). (17 déc.)
-- Trop de questions dans un message : certaines restent sans réponse. Trois au maximum. (17 déc.)
+- Trop de questions dans un message : certaines restent sans réponse. Cinq au maximum, souvent moins (3 le 17 déc., 5 depuis le 18 déc.).
 - Me faire expliquer une faute d'inattention, ou reposer une question d'« À revoir » à laquelle j'ai déjà répondu : ça m'agace. (18 déc.)
 - Trop de questions sur le code à la suite : une vérification en 3 étapes pour chaque petit morceau (`trim`, `parse`, crate). (18 déc.)
 
 ## À essayer
 
 - Dessiner la mémoire, plus en détail, pour l'ownership (semaine 2).
-- Une seule vérification en 3 étapes par notion du jour, après les petits pas, au lieu d'une par sous-étape. (18 déc.)
+- Une seule vérification en 3 étapes par notion du jour, après les petits pas, au lieu d'une par sous-étape. « Refaire » se fait dans Rustlings ou le script du jour, sans mini-script en plus. Jour 4 : 2 vérifications ; jour 5 : 3, plus 2 mini-scripts. (18 déc.)
 - Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
+- Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
 - Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.
