@@ -15,6 +15,7 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Un dessin de la mémoire pour répondre à ma question sur le coût de `trim()`. (18 déc.)
 - Un échauffement avec les bugs que le script du jour peut contenir : je les ai évités ensuite en l'écrivant (`1..5`, le `\n`). (19 déc.)
 - Une prévision sur une notion que j'ai trouvée seul (`const`). (19 déc.)
+- Une preuve tirée de mon propre code (la ligne `let input = input.trim();` du quiz), l'image du surligneur, puis le programme cassé E0597 : le shadowing en mémoire est passé au 2e essai. (19 déc.)
 
 ## Ce qui ne marche pas
 
@@ -26,6 +27,7 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Trop de questions sur le code à la suite : une vérification en 3 étapes pour chaque petit morceau (`trim`, `parse`, crate). (18 déc.)
 - Une longue explication quand ma réponse est presque juste : corriger seulement mes petites erreurs d'expression. (19 déc.)
 - Une révision qui se limite au script : la séance a été trop courte. (19 déc.)
+- Un dessin de cases seul, sans lien avec une chose que je connais : j'ai répondu « une seule case ». (19 déc.)
 
 ## À essayer
 

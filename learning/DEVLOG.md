@@ -5,6 +5,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 ## À revoir
 
 - **Macro ou fonction** (attendre d'en avoir utilisé davantage) : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
+- **Shadowing et mémoire** (19 déc.) : un nouveau `let` crée une autre case ; l'ancienne est cachée, pas libérée, jusqu'à la fin de son bloc. Je pensais qu'elle était vidée et remplacée par un pointeur, puis qu'il ne restait qu'une case. Réexpliqué au 2e essai ; prévision ratée (j'ai changé ma bonne réponse) ; « refaire » donné à l'oral seulement. À finir : projet `surligne`, faire compiler le bloc qui renvoie `texte.trim()`.
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -23,6 +24,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). (18 déc.)
 - `const NOM: i32 = 30;` : valeur connue à la compilation (pas de hasard ni de saisie), type obligatoire, jamais `mut`, possible hors de `main`. Je l'ai trouvé seul pour le quiz. (19 déc.)
 - Valeur en dur (*hardcoded*) : lui donner un nom quand elle revient à plusieurs endroits ou que son sens n'est pas évident. Le `5` écrit trois fois dans le quiz. (19 déc.)
+- `trim()` renvoie un « surligné » qui emprunte (*borrow*) le texte : l'utiliser après que le `String` est libéré donne l'erreur E0597 *does not live long enough*. Semaine 2. (19 déc.)
 
 ---
 
