@@ -5,7 +5,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 ## À revoir
 
 - **Macro ou fonction** (attendre d'en avoir utilisé davantage) : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
-- **Shadowing et mémoire** (19 déc.) : un nouveau `let` crée une autre case ; l'ancienne est cachée, pas libérée, jusqu'à la fin de son bloc. Je pensais qu'elle était vidée et remplacée par un pointeur, puis qu'il ne restait qu'une case. Réexpliqué au 2e essai ; prévision ratée (j'ai changé ma bonne réponse) ; « refaire » donné à l'oral seulement. À finir : projet `surligne`, faire compiler le bloc qui renvoie `texte.trim()`.
+- **Shadowing et mémoire** (19 déc.) : un nouveau `let` crée une autre case ; l'ancienne est cachée, pas libérée, jusqu'à la fin de son bloc. Je pensais qu'elle était vidée et remplacée par un pointeur, puis qu'il ne restait qu'une case. Réexpliqué au 2e essai ; prévision ratée (j'ai changé ma bonne réponse) ; « refaire » donné à l'oral seulement. À finir au prochain échauffement (reporté le 19 déc., limite des 2 h atteinte) : faire compiler `let surligne = { let texte = String::from("  bonjour  "); texte.trim() };` (erreur E0597).
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -23,6 +23,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Redemander quand la saisie n'est pas un nombre : `expect` plante, il faudra `match`. Semaine 3. (18 déc.)
 - Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). (18 déc.)
 - `const NOM: i32 = 30;` : valeur connue à la compilation (pas de hasard ni de saisie), type obligatoire, jamais `mut`, possible hors de `main`. Je l'ai trouvé seul pour le quiz. (19 déc.)
+- `clone()` fabrique une copie du texte : utilisé une fois dans `tournoi`. Le mot `Copy` des messages d'erreur : jour 8. (19 déc.)
 - Valeur en dur (*hardcoded*) : lui donner un nom quand elle revient à plusieurs endroits ou que son sens n'est pas évident. Le `5` écrit trois fois dans le quiz. (19 déc.)
 - `trim()` renvoie un « surligné » qui emprunte (*borrow*) le texte : l'utiliser après que le `String` est libéré donne l'erreur E0597 *does not live long enough*. Semaine 2. (19 déc.)
 
@@ -106,3 +107,14 @@ use rand::random_range;   // aussi : use rand::{a, b}; ou use rand as r;
 let de = random_range(1..=6);
 ```
 **Différence avec Python** : sans `import`, rien n'est utilisable ; en Rust, `use` est optionnel. J'avais écrit `use rand;`, que Clippy signale comme inutile.
+
+## 9. Ownership et move (19 déc.)
+**En bref** : chaque valeur a un seul propriétaire. Un move, c'est changer le propriétaire : `let b = a;` ou passer `a` à une fonction. `a` devient invalide (rien n'est effacé ni copié). Le dernier propriétaire libère la valeur à son `}`, sauf s'il la redonne.
+```rust
+for i in 1..=3 {
+    gamer = inscrire(gamer, i);   // donne, puis récupère dans la même variable
+}
+let badge_ada = badge(gamer.clone());   // la copie est consommée, gamer garde l'original
+```
+**Différence avec Python** : `b = a` met deux étiquettes sur le même objet, libéré quand plus personne ne l'utilise. Rust veut un seul propriétaire et le vérifie à la compilation.
+**Piège** : dans `crier`, j'ai cru que le texte renvoyé était celui reçu : `to_uppercase()` en fabrique un nouveau, et le reçu est libéré au `}` de la fonction. Dans `tournoi`, `let gamer = inscrire(gamer, i);` redéclarait dans la boucle : la variable mourait au `}` du tour, et au tour 2 l'ancienne ne possédait plus rien (E0382, *moved in previous iteration of loop*). Il fallait réassigner, avec `mut`.

@@ -107,7 +107,7 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 
 | Fait | Prévu | Fait le | Objectif | Livre | Pratique | Acquis si tu sais… |
 |---|---|---|---|---|---|---|
-| [ ] | Lun 21 déc. | | Ownership : qui possède quoi | 4.1 | Dessiner à la main trois exemples du livre | expliquer ce qu'est un *move* |
+| [x] | Lun 21 déc. | 19 déc. (1 h 05) | Ownership : qui possède quoi | 4.1 | Dessiner à la main trois exemples du livre | expliquer ce qu'est un *move* |
 | [ ] | Mar 22 | | Move, `clone`, `Copy` | 4.1, survol de 8.1 | RL `05`, début de `06` | prévoir si une variable est encore utilisable |
 | [ ] | Mer 23 | | Emprunts `&` et `&mut` | 4.2 | Fin de RL `06` | donner les deux règles des références |
 | [ ] | Jeu 24 | | Slices, `&str` et `String` | 4.3 | RL `04` ; script : premier mot d'une phrase | choisir `&str` ou `String` en paramètre |

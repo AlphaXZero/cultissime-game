@@ -31,3 +31,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `const` : valeur connue **à la compilation**. Un `let` sans `mut` ne change pas non plus, mais sa valeur peut venir du programme qui tourne.
 - Un intervalle : vérifier **les deux bouts**. Un dé, c'est `1..=6`.
 - `use` ne sert qu'à **raccourcir** un chemin : une crate de `Cargo.toml` s'utilise sans `use`.
+- Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
+- Une fonction peut renvoyer **une autre valeur** que celle reçue (`to_uppercase()` en fabrique une neuve) : la reçue est libérée à la fin de la fonction.
+- Récupérer une valeur dans une boucle : `x = f(x);` avec `mut`. Un `let x = f(x);` meurt au `}` du tour.
