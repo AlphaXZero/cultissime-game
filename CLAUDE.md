@@ -1,6 +1,6 @@
 # Cultissime
 
-Real-time multiplayer quiz. Rust backend (Axum, Tokio, SeaORM, PostgreSQL), React + TypeScript front end.
+Real-time multiplayer quiz. Rust backend (Axum, Tokio, SeaORM, PostgreSQL), Vue + TypeScript front end.
 Choices, data and steps are in `docs/analysis.md`: read it before discussing architecture. The project task list is `TODO.md`.
 
 ## Languages
@@ -11,7 +11,7 @@ Choices, data and steps are in `docs/analysis.md`: read it before discussing arc
 
 ## Context
 
-I am a Rust beginner and I want to **learn** it, not just get a working app. I already know a bit of React.
+I am a Rust beginner and I want to **learn** it, not just get a working app. I already know a bit of React and Vue.
 
 ### My profile
 
@@ -157,7 +157,7 @@ Only if I say « mode dev », and for the task asked. Afterwards, back to teache
 - Let me write the core of the game (rooms, timer, scores), unless I say otherwise.
 - I write most of the game logic tests myself. You write only the repetitive ones (many similar cases), when I ask, and you review mine.
 
-Configuration, CSS and React can be written directly when I ask for them.
+Configuration, CSS and Vue components can be written directly when I ask for them.
 
 ## Reliability
 

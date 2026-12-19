@@ -23,7 +23,7 @@ A real-time multiplayer quiz for the web, in the spirit of PopSauce: join a room
 | Backend | Rust, Axum, WebSocket |
 | Real time | Tokio, one task per room |
 | Database | PostgreSQL with SeaORM |
-| Front end | React and TypeScript |
+| Front end | Vue 3 and TypeScript |
 
 The full analysis (data, game flow, risks) is in [`docs/analysis.md`](docs/analysis.md).
 
@@ -36,7 +36,7 @@ Each step starts once the previous one is understood and working.
 3. [ ] Async with Tokio
 4. [ ] Real-time prototype: Axum and WebSocket
 5. [ ] Database with SeaORM
-6. [ ] Full game with the React interface
+6. [ ] Full game with the Vue interface
 7. [ ] Accounts, history and statistics
 8. [ ] Submitted packs and moderation
 
@@ -56,7 +56,7 @@ I use Claude (by Anthropic) as a tutor and an assistant. The rules it follows ar
 
 - **I write the core of the game myself**: quiz engine, rooms, timer, scoring.
 - Claude reviews my code: it runs `cargo check`, `cargo clippy` and `cargo test`, points out the problems, and I fix them.
-- I write most of the tests. When I ask, Claude writes the repetitive parts: configuration, CSS, some of the React interface, and repetitive tests. It explains any Rust I have not seen yet.
+- I write most of the tests. When I ask, Claude writes the repetitive parts: configuration, CSS, some of the Vue interface, and repetitive tests. It explains any Rust I have not seen yet.
 
 **Around the code**
 

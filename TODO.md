@@ -20,7 +20,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] In the spec, map the analysis steps, the milestones and the versions to each other
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
-- [ ] Repository layout: `server/` (Cargo) and `client/` (React). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
+- [ ] Repository layout: `server/` (Cargo) and `client/` (Vue). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
 - [ ] CI on GitHub Actions with the first line of code, plus the Pull Request title check
 - [ ] Create `CHANGELOG.md` with the first merge into `main`
 - [ ] Move the tasks to GitHub Issues and a GitHub Project when the code starts
@@ -47,7 +47,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Axum server with a WebSocket endpoint
 - [ ] Define the messages as JSON, one type per message (`join`, `answer`, `question`…)
 - [ ] The server timestamps every answer on receipt
-- [ ] Minimal React + TypeScript page (Vite)
+- [ ] Minimal Vue + TypeScript page (Vite)
 - [ ] Two browsers, one room, one question
 - [ ] Measure the delay between two connections (fairness risk)
 
@@ -65,7 +65,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Both scoring modes, including the host validation screen
 - [ ] Reconnection; if the host leaves, another player takes over
 - [ ] Save the game, participations and player answers at the end
-- [ ] Full React interface
+- [ ] Full Vue interface
 
 ## 7. Accounts
 

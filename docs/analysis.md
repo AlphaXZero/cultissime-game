@@ -14,7 +14,7 @@ A real-time multiplayer quiz on the web, in the spirit of PopSauce: you join a r
 | Real time | **Tokio** | one task per room, which handles players, timer and scores |
 | Database | **PostgreSQL** (via Docker) | related data |
 | Database access | **SeaORM** | an ORM, because there are many relations between tables; raw SQL stays possible for complex queries |
-| Front end | **React + TypeScript** | widely used and in demand, already practised |
+| Front end | **Vue 3 + TypeScript** (Vite) | single-file components, simple reactivity, good TypeScript support, already practised |
 
 No Redis: with a single server, the game state fits in memory.
 
@@ -70,7 +70,7 @@ No dates: move to the next step when the previous one is understood and works.
 3. **Async with Tokio**: tasks, channels, timer
 4. **Real-time prototype**: Axum and WebSocket, two browsers, one room, one question
 5. **Database**: SeaORM, packs and questions
-6. **Full game**: rooms, host management, both scoring modes, React interface
+6. **Full game**: rooms, host management, both scoring modes, Vue interface
 7. **Accounts**, history and statistics
 8. **Submitted packs** and moderation
 

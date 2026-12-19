@@ -59,7 +59,7 @@ Set up with the first line of project code, on GitHub Actions.
 
 - Runs on every Pull Request into `dev` or `main`, and on every push to `dev`.
 - Rust: `cargo fmt --check`, `cargo clippy -- -D warnings` (no warning allowed), `cargo test`.
-- Client, once it exists: lint, type check, tests, build.
+- Client, once it exists: lint, type check (`vue-tsc`), tests, build.
 - Pull Request titles follow Conventional Commits.
 
 ## Code
