@@ -21,6 +21,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `{saisie:?}` affiche en mode debug (guillemets, `\n` visibles) ; `{total:.2}` arrondit à 2 décimales. (18 déc.)
 - Redemander quand la saisie n'est pas un nombre : `expect` plante, il faudra `match`. Semaine 3. (18 déc.)
 - Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). (18 déc.)
+- `const NOM: i32 = 30;` : valeur connue à la compilation (pas de hasard ni de saisie), type obligatoire, jamais `mut`, possible hors de `main`. Je l'ai trouvé seul pour le quiz. (19 déc.)
+- Valeur en dur (*hardcoded*) : lui donner un nom quand elle revient à plusieurs endroits ou que son sens n'est pas évident. Le `5` écrit trois fois dans le quiz. (19 déc.)
 
 ---
 
@@ -93,7 +95,7 @@ io::stdin().read_line(&mut saisie).expect("lecture impossible");
 let nombre: i32 = saisie.trim().parse().expect("pas un nombre");
 ```
 **Différence avec Python** : `input()` enlève le `\n` et `int("42\n")` marche. En Rust, il faut `trim()`.
-**Piège** : j'attendais 84 en doublant `"42\n".parse()`, mais ça plante à cause du `\n`. Avec un seul `String` pour deux tours de boucle, j'ai pensé à « 58 » : `read_line` ajoute à la fin (`"5\n8\n"`), `trim` ne nettoie que les bouts, et ça plante. Un `String` neuf à chaque tour.
+**Piège** : j'attendais 84 en doublant `"42\n".parse()`, mais ça plante à cause du `\n`. Avec un seul `String` pour deux tours de boucle, j'ai pensé à « 58 » : `read_line` ajoute à la fin (`"5\n8\n"`), `trim` ne nettoie que les bouts, et ça plante. Un `String` neuf à chaque tour. Dans le quiz, j'ai comparé avec `"o\n"` pour faire court : `o ` ou Entrée sous Windows (`\r\n`) arrêtaient le jeu. Toujours `trim()` avant de comparer.
 
 ## 8. Ajouter une crate (18 déc.)
 **En bref** : `cargo add rand` l'ajoute dans `Cargo.toml`, comme `uv add`, et Cargo compile aussi ses dépendances. On l'utilise directement par son nom ; `use` ne sert qu'à raccourcir un chemin, il peut choisir plusieurs éléments ou renommer.

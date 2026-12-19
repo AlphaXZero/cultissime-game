@@ -13,6 +13,8 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Après une mauvaise prévision, une autre explication et un nouvel exemple : le `if` sans `else` est passé au deuxième essai. (17 déc.)
 - Un bug réaliste que je trouve moi-même en affichant la variable : `read_line` qui donne `"5\n8\n"`. (18 déc.)
 - Un dessin de la mémoire pour répondre à ma question sur le coût de `trim()`. (18 déc.)
+- Un échauffement avec les bugs que le script du jour peut contenir : je les ai évités ensuite en l'écrivant (`1..5`, le `\n`). (19 déc.)
+- Une prévision sur une notion que j'ai trouvée seul (`const`). (19 déc.)
 
 ## Ce qui ne marche pas
 
@@ -22,6 +24,8 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Trop de questions dans un message : certaines restent sans réponse. Cinq au maximum, souvent moins (3 le 17 déc., 5 depuis le 18 déc.).
 - Me faire expliquer une faute d'inattention, ou reposer une question d'« À revoir » à laquelle j'ai déjà répondu : ça m'agace. (18 déc.)
 - Trop de questions sur le code à la suite : une vérification en 3 étapes pour chaque petit morceau (`trim`, `parse`, crate). (18 déc.)
+- Une longue explication quand ma réponse est presque juste : corriger seulement mes petites erreurs d'expression. (19 déc.)
+- Une révision qui se limite au script : la séance a été trop courte. (19 déc.)
 
 ## À essayer
 
@@ -30,3 +34,4 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
 - Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
 - Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.
+- Corriger un mot de vocabulaire en donnant tout de suite la raison (« redéclarer » vient d'autres langages). (19 déc.)

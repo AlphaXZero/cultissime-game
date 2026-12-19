@@ -26,6 +26,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Dernière ligne d'un bloc **sans `;`** = valeur renvoyée. **Avec `;`**, elle est jetée.
 - `x + 1;` ne modifie pas `x`. Lire les avertissements, ils signalent ce genre d'oubli.
 - `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
-- `read_line` **garde le `\n`** et **ajoute** à la fin du `String` : `saisie.trim().parse()`, et un `String` neuf à chaque tour de boucle.
+- `read_line` **garde le `\n`** et **ajoute** à la fin du `String` : `trim()` avant `parse()` **et avant de comparer**, et un `String` neuf à chaque tour de boucle.
+- `const` : valeur connue **à la compilation**. Un `let` sans `mut` ne change pas non plus, mais sa valeur peut venir du programme qui tourne.
 - Un intervalle : vérifier **les deux bouts**. Un dé, c'est `1..=6`.
 - `use` ne sert qu'à **raccourcir** un chemin : une crate de `Cargo.toml` s'utilise sans `use`.
