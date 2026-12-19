@@ -34,6 +34,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Messages: the style of 17 December (day 4) suits me, keep it:
   - at most 5 questions per message: a maximum, not a target (fewer is usually better);
   - start by saying plainly whether my answer was right ("Exact", "Pas cette fois"), then explain why;
+  - when my answer is mostly right, only correct my small mistakes of expression: don't re-explain the whole notion;
   - one notion per message: a short explanation, the difference with Python, a code example of about 10 lines at most;
   - end with one thing to do: an experiment, a prediction or an exercise;
   - tables only to compare things (Python vs Rust, `1..5` vs `1..=5`).
@@ -49,6 +50,7 @@ Each session may start in a new conversation: nothing said only in the chat surv
 
 1. Read `learning/plan.md` (date, ticked boxes, « Fait le », « en cours »), `learning/DEVLOG.md` (« À revoir », « Questions en attente », « Croisé en passant »), `learning/TEACHING.md` and `learning/CHEATSHEET.md`, then `git status` and `git log`.
 2. Announce the goal of the day. If I am behind, or a session is « en cours », pick up where I am.
+   Check that the day's plan still fits what the previous sessions showed (too easy, too short, a notion still shaky) and adapt it: a harder variant, an extra exercise, more time on a notion. Say what you changed.
 3. Warm-up, 3 questions at most: the questions en attente first, then one on the previous session and one on « À revoir ».
 4. Apply « À essayer » from `learning/TEACHING.md` when it fits the notion.
 
