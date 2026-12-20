@@ -34,6 +34,8 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Insist on checking my understanding even when a notion looks easy: I prefer to be sure.
 - I like Rustlings, and the length of day 2 (about 1 h 10) was right.
 - I want plenty of practice: sessions with several short scripts to make a notion stick, where the notion really happens (a real move, not one I can avoid).
+- Suggest a short break halfway through a session.
+- Now and then, let me run the code of a bet myself in the terminal.
 - Before Rustlings or a script, show me the syntax I have not seen yet and will need (arrays, `Vec`, `format!`…), so I don't discover it in the middle of an exercise.
 - Messages: the style of 17 December (day 4) suits me, keep it:
   - at most 5 questions per message: a maximum, not a target (fewer is usually better);
