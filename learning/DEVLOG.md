@@ -5,7 +5,6 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 ## À revoir
 
 - **Macro ou fonction** (attendre d'en avoir utilisé davantage) : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
-- **Shadowing et mémoire** (19 déc.) : un nouveau `let` crée une autre case ; l'ancienne est cachée, pas libérée, jusqu'à la fin de son bloc. Je pensais qu'elle était vidée et remplacée par un pointeur, puis qu'il ne restait qu'une case. Réexpliqué au 2e essai ; prévision ratée (j'ai changé ma bonne réponse) ; « refaire » donné à l'oral seulement. À finir au prochain échauffement (reporté le 19 déc., limite des 2 h atteinte) : faire compiler `let surligne = { let texte = String::from("  bonjour  "); texte.trim() };` (erreur E0597).
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -16,16 +15,19 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `&&`, `||`, `!` : le `and`, `or` et `not` de Python. J'ai utilisé `&&` dans FizzBuzz. (17 déc.)
 - `+=`, `*=` existent comme en Python ; `i++` n'existe pas. (17 déc.)
 - `==` compare le contenu de deux textes, pas leur adresse comme en Java. (17 déc.)
-- `format!` et `String` : pour fabriquer un texte avec `{vies}` dedans et le garder dans une variable. Semaine 2. (17 déc.)
+- `format!` et `String` : pour fabriquer un texte avec `{vies}` dedans et le garder dans une variable. Utilisé dans `fiche_joueur` (20 déc.). (17 déc.)
 - `&mut` : une fonction ne peut modifier ma variable que si c'est écrit à l'appel. Semaine 2. (17 déc.)
-- `String` et `&str` : `trim()` renvoie une vue (`&str`) sur le texte, sans le copier. Semaine 2. (18 déc.)
 - `{saisie:?}` affiche en mode debug (guillemets, `\n` visibles) ; `{total:.2}` arrondit à 2 décimales. (18 déc.)
 - Redemander quand la saisie n'est pas un nombre : `expect` plante, il faudra `match`. Semaine 3. (18 déc.)
 - Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). (18 déc.)
 - `const NOM: i32 = 30;` : valeur connue à la compilation (pas de hasard ni de saisie), type obligatoire, jamais `mut`, possible hors de `main`. Je l'ai trouvé seul pour le quiz. (19 déc.)
-- `clone()` fabrique une copie du texte : utilisé une fois dans `tournoi`. Le mot `Copy` des messages d'erreur : jour 8. (19 déc.)
 - Valeur en dur (*hardcoded*) : lui donner un nom quand elle revient à plusieurs endroits ou que son sens n'est pas évident. Le `5` écrit trois fois dans le quiz. (19 déc.)
-- `trim()` renvoie un « surligné » qui emprunte (*borrow*) le texte : l'utiliser après que le `String` est libéré donne l'erreur E0597 *does not live long enough*. Semaine 2. (19 déc.)
+- `trim()` renvoie un `&str`, un lien vers une partie du `String`, sans copie. Le lien doit servir avant que le `String` soit libéré, sinon E0597 *does not live long enough*. Compris le 20 déc. en lisant les flèches du message ; deux corrections : copier (`String::from(texte.trim())`) ou garder le `String` vivant. Emprunts : jour 9. (18-20 déc.)
+- Tableau : `[12, 15, 9]` ou `[valeur; nombre]`, nombre connu à la compilation. `t.len()`, `t[i]` avec un indice `usize` qui part de 0, pas d'indice négatif. (20 déc.)
+- `Vec` : liste qui peut grandir. `vec![...]`, `Vec::from(a)` (comme `list(a)`), `.push(x)`. `vec![a]` donne une liste d'un seul élément, le tableau entier. Semaine 3. (20 déc.)
+- Un type commence par une majuscule (`Vec`), une variable est en minuscules (`vec`), la macro a un `!` (`vec!`). (20 déc.)
+- `println!("{}", manche + 1)` : une expression après la virgule ; entre les accolades, un nom seulement. (20 déc.)
+- Clippy `needless_range_loop` : `for i in 0..t.len()` avec `t[i]` ; il propose `.enumerate()`, semaine 5. (20 déc.)
 
 ---
 
@@ -47,8 +49,8 @@ let mut niveau = 1;
     let niveau = 10;  // nouvelle variable, oubliée à la fin du bloc
 }                     // ici, niveau vaut 5
 ```
-Un nouveau `let` peut changer le type : `let reponse = reponse.trim();` (`String` puis `&str`). Une variable créée dans une boucle est détruite à chaque `}` : ce n'est pas du shadowing.
-**Piège** : je pensais que `niveau = 5` dans le bloc ne changeait pas la variable extérieure. Sans `let`, si.
+Un nouveau `let` peut changer le type : `let reponse = reponse.trim();` (`String` puis `&str`). L'ancienne case est cachée, pas libérée, jusqu'au `}` : c'est pour ça que ce `&str` reste valable. Un `let`, une case. Une variable créée dans une boucle est détruite à chaque `}` : ce n'est pas du shadowing.
+**Piège** : je pensais que `niveau = 5` dans le bloc ne changeait pas la variable extérieure. Sans `let`, si. Et le 19 déc., que l'ancienne case était vidée : trois `let`, ce sont trois cases en même temps (compris le 20 déc.).
 
 ## 3. Types et conversions (16 déc.)
 **En bref** : le type est fixé à la compilation et Rust ne convertit jamais tout seul. Pas d'opération entre `i32` et `u32`, ni entre entier et float : on choisit le même type partout, ou on convertit avec `as`.
@@ -88,7 +90,7 @@ let resultat = loop {
 };
 ```
 **Différence avec Python** : `loop` est le `while True:` de Python, mais il peut renvoyer une valeur. `1..5` correspond à `range(1, 5)`.
-**Piège** : pour un dé, j'ai écrit `0..=6`, qui donne aussi 0. Vérifier les deux bouts d'un intervalle. Et `break` sort tout de suite : dans « Devine le nombre », un `break if ...` arrêtait le jeu au premier essai.
+**Piège** : pour un dé, j'ai écrit `0..=6`, qui donne aussi 0. Vérifier les deux bouts d'un intervalle. Et `break` sort tout de suite : dans « Devine le nombre », un `break if ...` arrêtait le jeu au premier essai. Dans `fiche_joueur`, `0..3` en dur pour un tableau (une 4e manche aurait été ignorée) : `0..points.len()`. Et `score > 30` pour « atteint 30 » : `>=`.
 
 ## 7. Lire le clavier et convertir en nombre (18 déc.)
 **En bref** : on donne à `read_line` un `String` vide, en `mut` et prêté avec `&mut`, et il le remplit. On enlève le `\n` avec `trim()`, puis `parse()` convertit vers le type de la variable. `expect` arrête le programme si ça rate.
@@ -118,3 +120,14 @@ let badge_ada = badge(gamer.clone());   // la copie est consommée, gamer garde 
 ```
 **Différence avec Python** : `b = a` met deux étiquettes sur le même objet, libéré quand plus personne ne l'utilise. Rust veut un seul propriétaire et le vérifie à la compilation.
 **Piège** : dans `crier`, j'ai cru que le texte renvoyé était celui reçu : `to_uppercase()` en fabrique un nouveau, et le reçu est libéré au `}` de la fonction. Dans `tournoi`, `let gamer = inscrire(gamer, i);` redéclarait dans la boucle : la variable mourait au `}` du tour, et au tour 2 l'ancienne ne possédait plus rien (E0382, *moved in previous iteration of loop*). Il fallait réassigner, avec `mut`.
+
+## 10. `Copy` et `clone()` (20 déc.)
+**En bref** : avec mes mots, `i32`, `f64`, `bool`, `char` et `&str` sont copiés, un `String` est moved. La règle : une valeur qui possède quelque chose ailleurs en mémoire (le texte d'un `String`, les éléments d'un `Vec`) est moved ; sinon elle est `Copy`, donc copiée. Un `&str` est un lien qui ne possède rien. `.clone()` quand je dois donner une valeur et que j'ai encore besoin de l'original. Un `.clone()` qui fait seulement taire E0382 peut cacher un bug : la modification se fait sur la copie, sans aucun avertissement.
+```rust
+let bonus = doubler(score);         // i32 copié : score reste utilisable
+let v = Vec::from(notes);           // tableau de nombres copié : notes aussi
+let vec1 = fill_vec(vec0.clone());  // vec0 sert encore ensuite
+fn ajouter_badge(mut pseudo: String) -> String   // mut sur un paramètre
+```
+**Différence avec Python** : `b = a` ne copie jamais. `.clone()` ressemble à `copy.deepcopy(a)`, mais en Rust chaque copie se voit dans le code.
+**Piège** : j'ai cru que `doubler(score)` movait un `i32`, et qu'un `&str` était moved comme un `String`.

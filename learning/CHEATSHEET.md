@@ -20,17 +20,18 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 ## À ne pas oublier
 
 - Le `!` de `println!` veut dire **macro**, pas « fonction native ». Beaucoup de fonctions natives n'ont pas de `!`.
-- `score = 20;` **réassigne** (il faut `mut`). `let score = 20;` crée une **nouvelle** variable qui cache l'ancienne (shadowing). Dans un bloc aussi : se demander « y a-t-il un `let` ? »
-- Shadowing : l'ancienne variable est **cachée, pas libérée**. Elle vit jusqu'au `}` de son bloc.
+- `score = 20;` **réassigne** (il faut `mut`). `let score = 20;` crée une **nouvelle** variable qui cache l'ancienne (shadowing), **sans la libérer** : elle vit jusqu'au `}` de son bloc. Un `let`, une case.
 - `mut` permet de changer la valeur, **jamais le type**.
 - `7 / 2` donne `3` : entier / entier = entier. On ne mélange pas entier et float : `7.0 / 2.0`.
 - Dernière ligne d'un bloc **sans `;`** = valeur renvoyée. **Avec `;`**, elle est jetée.
-- `x + 1;` ne modifie pas `x`. Lire les avertissements, ils signalent ce genre d'oubli.
 - `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
 - `read_line` **garde le `\n`** et **ajoute** à la fin du `String` : `trim()` avant `parse()` **et avant de comparer**, et un `String` neuf à chaque tour de boucle.
 - `const` : valeur connue **à la compilation**. Un `let` sans `mut` ne change pas non plus, mais sa valeur peut venir du programme qui tourne.
-- Un intervalle : vérifier **les deux bouts**. Un dé, c'est `1..=6`.
+- Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, pas un nombre en dur.
 - `use` ne sert qu'à **raccourcir** un chemin : une crate de `Cargo.toml` s'utilise sans `use`.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
 - Une fonction peut renvoyer **une autre valeur** que celle reçue (`to_uppercase()` en fabrique une neuve) : la reçue est libérée à la fin de la fonction.
 - Récupérer une valeur dans une boucle : `x = f(x);` avec `mut`. Un `let x = f(x);` meurt au `}` du tour.
+- Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie.
+- `.clone()` seulement si je **donne** la valeur **et** que j'ai encore besoin de l'original. Un clone qui fait taire E0382 cache souvent un bug.
+- Un `&str` (ce que renvoie `trim()`) est un **lien** : il doit servir **avant** que son `String` soit libéré (E0597).

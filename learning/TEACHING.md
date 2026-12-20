@@ -5,10 +5,8 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 
 ## Ce qui marche
 
-- Les explications directes de Claude, plutôt que la lecture du livre. (17 déc.)
 - Parier avant de lancer le code : mes erreurs de prévision deviennent les « Piège » du devlog. (16-17 déc.)
 - Les bugs réalistes : la taxe appliquée deux fois, `1..5` qui s'arrête à 4. (17 déc.)
-- Dire d'abord si ma réponse est juste, puis expliquer. (17 déc.)
 - Rustlings, et des séances d'environ 1 h. Plus long ne me gêne pas si la séance est bonne. (16-18 déc.)
 - Après une mauvaise prévision, une autre explication et un nouvel exemple : le `if` sans `else` est passé au deuxième essai. (17 déc.)
 - Un bug réaliste que je trouve moi-même en affichant la variable : `read_line` qui donne `"5\n8\n"`. (18 déc.)
@@ -19,6 +17,11 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Le schéma Python et Rust côte à côte pour le move : « très bonne explication ». (19 déc.)
 - Un script qui fait retomber dans un ancien piège (`let` dans une boucle) : réparé grâce à mon propre piège du 16 déc. dans le devlog. (19 déc.)
 - Mon retour sur le jour 7 : « très bien, j'ai bien compris », malgré un endroit bruyant. (19 déc.)
+- E0597 enfin compris en lisant les flèches du message, avec l'image du lien de partage et la table `to_uppercase()` / `trim()` reliée à mon piège de `crier`. (20 déc.)
+- Une seule question pour classer les types (« possède-t-il quelque chose ailleurs ? »), appliquée à des types jamais vus (tableau, `Vec`) : prévision juste. (20 déc.)
+- Le bug réaliste du `.clone()` qui fait taire E0382 et perd le badge : prévu juste, puis corrigé seul. (20 déc.)
+- Une seule vérification en 3 étapes pour la notion du jour, « refaire » dans Rustlings (`move_semantics2`). (20 déc.)
+- Mon retour sur le jour 8 : « très bonne séance, j'ai appris beaucoup de trucs », même si c'est encore difficile à utiliser. (20 déc.)
 
 ## Ce qui ne marche pas
 
@@ -32,10 +35,19 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une révision qui se limite au script : la séance a été trop courte. (19 déc.)
 - Un dessin de cases seul, sans lien avec une chose que je connais : j'ai répondu « une seule case ». (19 déc.)
 - Une question ambiguë de Claude : « combien de textes existent » (au total ou en même temps ?). (19 déc.)
+- Encore une question pas claire : « pourquoi `(a, v)` compile encore ? » après `Vec::from(a)`. Elle est passée en la comparant avec `pseudo`. (20 déc.)
+- Move, `Copy` et les liens enchaînés vite : « ça devient compliqué ». (20 déc.)
+- Un « indice pour chercher » donné sans que je le demande, sur l'erreur E0308 du script. (20 déc.)
+- Interdire `&` dans le script alors que `trim()` donne déjà un `&str` : le script ne m'a pas fait pratiquer le move. (20 déc.)
+- Il me manquait plein de choses pour bien faire les exercices (tableaux, `Vec`, `format!`) : je les découvrais en plein exercice. (20 déc.)
 
 ## À essayer
 
-- Une seule vérification en 3 étapes par notion du jour, après les petits pas, au lieu d'une par sous-étape. « Refaire » se fait dans Rustlings ou le script du jour, sans mini-script en plus. Jour 4 : 2 vérifications ; jour 5 : 3, plus 2 mini-scripts. (18 déc.)
+- Après 2 ou 3 petits pas, résumer la notion en une seule question-règle avant d'ajouter un cas nouveau. (20 déc.)
+- Une question de vérification compare avec un cas déjà vu (« comme `pseudo` tout à l'heure »). (20 déc.)
+- Pour un script sur l'ownership, des valeurs qui sont des `String` dès le départ (fabriquées avec `format!`), pour que le move arrive naturellement. (20 déc.)
+- Des séances avec plusieurs petits scripts pour intégrer une notion, où le move arrive vraiment. (20 déc.)
+- Avant Rustlings ou le script, montrer la syntaxe pas encore vue dont j'aurai besoin. (20 déc.)
 - Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
 - Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
 - Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.
