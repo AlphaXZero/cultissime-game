@@ -35,3 +35,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie.
 - `.clone()` seulement si je **donne** la valeur **et** que j'ai encore besoin de l'original. Un clone qui fait taire E0382 cache souvent un bug.
 - Un `&str` (ce que renvoie `trim()`) est un **lien** : il doit servir **avant** que son `String` soit libéré (E0597).
+- `&x` : lien **lecteur**. `&mut x` : lien **éditeur**, à 3 endroits : `let mut x`, le type `&mut String`, l'appel `&mut x`.
+- À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux. Un prêt dure jusqu'à sa **dernière utilisation**.
+- Une référence n'est pas « libérée » : **le prêt se termine**. Seul un propriétaire libère.

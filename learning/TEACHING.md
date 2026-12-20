@@ -22,6 +22,11 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Le bug réaliste du `.clone()` qui fait taire E0382 et perd le badge : prévu juste, puis corrigé seul. (20 déc.)
 - Une seule vérification en 3 étapes pour la notion du jour, « refaire » dans Rustlings (`move_semantics2`). (20 déc.)
 - Mon retour sur le jour 8 : « très bonne séance, j'ai appris beaucoup de trucs », même si c'est encore difficile à utiliser. (20 déc.)
+- L'image du lien de partage, lecteur ou éditeur, reprise de E0597 : `&` et `&mut` validés dans la même séance. (20 déc. après-midi)
+- Après chaque mauvaise prévision, un nouvel exemple : trois fois, la suivante était juste. (20 déc. après-midi)
+- Un « avant / après » où j'ai prévu exactement le résultat de Python : la différence est devenue claire. (20 déc. après-midi)
+- Des `String` dès le départ, une règle en une question après quelques pas, la syntaxe montrée avant Rustlings : deux scripts et deux exercices réussis seul. (20 déc. après-midi)
+- Mon retour sur le jour 9 : « bonne séance, j'y vois plus clair » ; j'aurais encore du mal à tout retrouver seul, ça viendra en répétant. (20 déc. après-midi)
 
 ## Ce qui ne marche pas
 
@@ -40,14 +45,16 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Un « indice pour chercher » donné sans que je le demande, sur l'erreur E0308 du script. (20 déc.)
 - Interdire `&` dans le script alors que `trim()` donne déjà un `&str` : le script ne m'a pas fait pratiquer le move. (20 déc.)
 - Il me manquait plein de choses pour bien faire les exercices (tableaux, `Vec`, `format!`) : je les découvrais en plein exercice. (20 déc.)
+- « La case existe encore » après un move : j'en ai déduit que le code compilait. Dire d'abord « ça ne compile pas ». (20 déc. après-midi)
+- Des mots inexacts de Claude : « caractères » pour `.len()`, qui compte des octets ; un avertissement Clippy annoncé qui n'est pas venu. (20 déc. après-midi)
+- Claude avait arrêté de me faire lancer le code moi-même : j'aimais bien de temps en temps. (20 déc. après-midi)
 
 ## À essayer
 
-- Après 2 ou 3 petits pas, résumer la notion en une seule question-règle avant d'ajouter un cas nouveau. (20 déc.)
 - Une question de vérification compare avec un cas déjà vu (« comme `pseudo` tout à l'heure »). (20 déc.)
-- Pour un script sur l'ownership, des valeurs qui sont des `String` dès le départ (fabriquées avec `format!`), pour que le move arrive naturellement. (20 déc.)
-- Des séances avec plusieurs petits scripts pour intégrer une notion, où le move arrive vraiment. (20 déc.)
-- Avant Rustlings ou le script, montrer la syntaxe pas encore vue dont j'aurai besoin. (20 déc.)
+- Une pause à mi-séance, proposée par Claude. (20 déc. après-midi)
+- Me faire lancer moi-même, de temps en temps, le code d'un pari. (20 déc. après-midi)
+- Au début des prochaines séances, un petit script qui mélange move, `&` et `&mut`, pour apprendre à tout retrouver seul. (20 déc. après-midi)
 - Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
 - Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
 - Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.

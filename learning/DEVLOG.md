@@ -4,11 +4,11 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- **Macro ou fonction** (attendre d'en avoir utilisé davantage) : pourquoi Rust voit dès la compilation qu'il manque un argument dans `println!("{} et {}", "Rust")` ?
+- Rien pour l'instant.
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
-- Aucune.
+- Dans `move_semantics5`, si `get_char` prenait la valeur (`data: String`) et qu'on l'appelait avec `get_char(data)`, qu'est-ce qui casserait dans `main`, et à quelle ligne ? (20 déc.)
 
 **Croisé en passant** (vu une fois, pas encore étudié ni vérifié)
 
@@ -28,6 +28,12 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Un type commence par une majuscule (`Vec`), une variable est en minuscules (`vec`), la macro a un `!` (`vec!`). (20 déc.)
 - `println!("{}", manche + 1)` : une expression après la virgule ; entre les accolades, un nom seulement. (20 déc.)
 - Clippy `needless_range_loop` : `for i in 0..t.len()` avec `t[i]` ; il propose `.enumerate()`, semaine 5. (20 déc.)
+- Macro : remplacée par du code pendant la compilation. `println!` lit `"{} et {}"`, compte les `{}` et voit qu'il manque un argument ; une fonction ne reçoit ses valeurs qu'à l'exécution. (20 déc.)
+- `.len()` compte des **octets**, pas des caractères : un `é` en prend 2 (51 au lieu de 49 dans `journal_partie`). `.chars()` parcourt les vrais caractères. Jour « Textes ». (20 déc.)
+- `texte.push_str(" *")` ajoute à la fin d'un `String` (le `+=` de Python) ; il attend un `&str`, d'où `push_str(&format!(...))`. (20 déc.)
+- `"texte".to_string()` comme `String::from` ; `.unwrap()` déballe un `Option` ou plante, semaine 3. (20 déc.)
+- Paramètre `_journal` : « je ne m'en sers pas exprès ». Une fonction qui prend la valeur sans rien en faire la libère : c'est `drop(x)`. (20 déc.)
+- Clippy `ptr_arg` : propose `&str` au lieu de `&String` en paramètre. Jour 10. (20 déc.)
 
 ---
 
@@ -131,3 +137,14 @@ fn ajouter_badge(mut pseudo: String) -> String   // mut sur un paramètre
 ```
 **Différence avec Python** : `b = a` ne copie jamais. `.clone()` ressemble à `copy.deepcopy(a)`, mais en Rust chaque copie se voit dans le code.
 **Piège** : j'ai cru que `doubler(score)` movait un `i32`, et qu'un `&str` était moved comme un `String`.
+
+## 11. Emprunts : `&` et `&mut` (20 déc.)
+**En bref** : `&x` prête un lien lecteur : la fonction lit, le propriétaire ne change pas, rien à rendre ; à la fin, le prêt se termine. `&mut x` prête un lien éditeur, écrit à trois endroits : `let mut`, le type `&mut String`, l'appel. Règles : jamais un lien éditeur et des liens lecteurs en même temps, jamais plusieurs éditeurs. Un prêt dure jusqu'à sa dernière utilisation. Le type d'un paramètre est une promesse : `String`, « après moi c'est fini » ; `&String`, « je regarde ».
+```rust
+let stylo = &mut journal;
+noter(stylo, "Jean a mangé une pomme");
+println!("{}", taille(&journal));   // ok : stylo ne sert plus
+noter(&mut journal, "Salomon...");  // nouveau prêt direct
+```
+**Différence avec Python** : une fonction reçoit toujours une référence et peut modifier une liste sans que ça se voie ; en Rust, on choisit à l'appel et `&mut` se voit.
+**Piège** : j'ai cru qu'un `&` permettait d'écrire, comme un pointeur en C (c'est l'inverse), qu'on pouvait encore prêter après un move, et que deux `&mut` en même temps marchaient. Pour « avant / après », j'ai prévu le résultat de Python : Rust refuse (E0502), il faut `.clone()`. Et j'ai dit deux fois qu'une référence est « libérée ».
