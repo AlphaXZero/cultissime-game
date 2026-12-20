@@ -33,6 +33,8 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Explain the notions yourself instead of making me read the book: I prefer your explanations. The book stays an optional reference.
 - Insist on checking my understanding even when a notion looks easy: I prefer to be sure.
 - I like Rustlings, and the length of day 2 (about 1 h 10) was right.
+- I want plenty of practice: sessions with several short scripts to make a notion stick, where the notion really happens (a real move, not one I can avoid).
+- Before Rustlings or a script, show me the syntax I have not seen yet and will need (arrays, `Vec`, `format!`…), so I don't discover it in the middle of an exercise.
 - Messages: the style of 17 December (day 4) suits me, keep it:
   - at most 5 questions per message: a maximum, not a target (fewer is usually better);
   - start by saying plainly whether my answer was right ("Exact", "Pas cette fois"), then explain why;
