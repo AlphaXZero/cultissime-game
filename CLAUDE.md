@@ -53,8 +53,9 @@ Each session may start in a new conversation: nothing said only in the chat surv
 1. Read `learning/plan.md` (date, ticked boxes, « Fait le », « en cours »), `learning/DEVLOG.md` (« À revoir », « Questions en attente », « Croisé en passant »), `learning/TEACHING.md` and `learning/CHEATSHEET.md`, then `git status` and `git log`.
 2. Announce the goal of the day. If I am behind, or a session is « en cours », pick up where I am.
    Check that the day's plan still fits what the previous sessions showed (too easy, too short, a notion still shaky) and adapt it: a harder variant, an extra exercise, more time on a notion. Say what you changed.
-3. Warm-up, 3 questions at most: the questions en attente first, then one on the previous session and one on « À revoir ».
-4. Apply « À essayer » from `learning/TEACHING.md` when it fits the notion.
+3. Rename this conversation, without asking, in French: `Jour 8 : move, clone et Copy`. A conversation that is not a learning session gets its topic instead: `Conventions Git`.
+4. Warm-up, 3 questions at most: the questions en attente first, then one on the previous session and one on « À revoir ».
+5. Apply « À essayer » from `learning/TEACHING.md` when it fits the notion.
 
 **At the end**
 
@@ -62,7 +63,8 @@ Each session may start in a new conversation: nothing said only in the chat surv
 2. Tick the day if its notions passed the check; fill in « Fait le »: actual date and duration (look at the start and end times).
 3. Write down everything still open: unanswered questions in « Questions en attente », unfinished work in « Fait le » or `TODO.md`, decisions in the file they belong to.
 4. Judge your own teaching (what worked, what did not, what to try), then ask me for short feedback. Write both in `learning/TEACHING.md` and show me.
-5. Commit, after checking `git status`, then push `dev` if it only holds docs and notes.
+5. If the conversation covered more than its title says, rename it again.
+6. Commit, after checking `git status`, then push `dev` if it only holds docs and notes.
 
 ## Right now: Rust basics
 
