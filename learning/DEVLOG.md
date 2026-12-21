@@ -8,7 +8,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
-- Dans `move_semantics5`, si `get_char` prenait la valeur (`data: String`) et qu'on l'appelait avec `get_char(data)`, qu'est-ce qui casserait dans `main`, et à quelle ligne ? (20 déc.)
+- Aucune pour l'instant.
 
 **Croisé en passant** (vu une fois, pas encore étudié ni vérifié)
 
@@ -33,7 +33,13 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `texte.push_str(" *")` ajoute à la fin d'un `String` (le `+=` de Python) ; il attend un `&str`, d'où `push_str(&format!(...))`. (20 déc.)
 - `"texte".to_string()` comme `String::from` ; `.unwrap()` déballe un `Option` ou plante, semaine 3. (20 déc.)
 - Paramètre `_journal` : « je ne m'en sers pas exprès ». Une fonction qui prend la valeur sans rien en faire la libère : c'est `drop(x)`. (20 déc.)
-- Clippy `ptr_arg` : propose `&str` au lieu de `&String` en paramètre. Jour 10. (20 déc.)
+- Clippy `ptr_arg` : propose `&str` au lieu de `&String` en paramètre. Compris au jour 10, voir la section 12. (20 déc.)
+- Tuple : `let j = ("Ada", 12);`, `j.0` pour lire (pas de crochets), `let (pseudo, score) = j;` pour déballer. Modifiable avec `mut`, contrairement à Python, mais jamais sa taille ni ses types. `&j.1` donne un `&i32`, qu'on ne peut pas comparer à `2` (E0277). (21 déc.)
+- Panic : le programme s'arrête pendant l'exécution, comme une exception non attrapée en Python, mais sans `try/except`. `expect` en provoque une. (21 déc.)
+- Slice d'un tableau : `&notes[1..3]`, de type `&[i32]` ; ici les indices comptent des éléments. (21 déc.)
+- `texte.as_bytes()` : les mêmes octets, lisibles un par un (`&[u8]`, sans copie) ; `b' '` est la valeur de l'octet d'un espace. (21 déc.)
+- Un octet d'un `é` ne peut pas valoir `a` ou un espace : `é` donne `[195, 169]`, tous deux à 128 ou plus, alors que `b'a'` vaut 97 et `b' '` 32 (tout caractère sans accent est sous 128). (21 déc.)
+- Une fonction peut renvoyer un `&str` qui pointe dans le texte reçu ; avec deux paramètres liens, il faudra les lifetimes (semaine 4). (21 déc.)
 
 ---
 
@@ -148,3 +154,14 @@ noter(&mut journal, "Salomon...");  // nouveau prêt direct
 ```
 **Différence avec Python** : une fonction reçoit toujours une référence et peut modifier une liste sans que ça se voie ; en Rust, on choisit à l'appel et `&mut` se voit.
 **Piège** : j'ai cru qu'un `&` permettait d'écrire, comme un pointeur en C (c'est l'inverse), qu'on pouvait encore prêter après un move, et que deux `&mut` en même temps marchaient. Pour « avant / après », j'ai prévu le résultat de Python : Rust refuse (E0502), il faut `.clone()`. Et j'ai dit deux fois qu'une référence est « libérée ».
+
+## 12. Slices, `&str` et `String` (21 déc.)
+**En bref** : avec mes mots, une slice est une partie d'un `String` ; c'est un `&str`, un lien qui ne copie rien, et ses bornes comptent des octets. Une borne au milieu d'un caractère (`é` = 2 octets) compile, mais panique au lancement. Un `str` ne s'indexe qu'avec un intervalle : pour lire l'octet `i`, `texte.as_bytes()[i]`. Pour un paramètre qui lit seulement du texte, je prends `&str` : il accepte un `&String`, un `"texte"` et une slice.
+```rust
+let oui = phrase.as_bytes();
+for i in 0..phrase.len() {
+    if oui[i] == b' ' { return &phrase[0..i]; }   // coupe avant un espace : jamais dans un é
+}
+```
+**Différence avec Python** : `phrase[0:7]` copie et compte des caractères ; `&phrase[0..7]` est un lien et compte des octets.
+**Piège** : `&phrase[0..6]` pour `Bonjour` (il faut `0..7`). Pour `&"Café crème"[0..4]`, j'hésitais entre « ne compile pas », « un truc bizarre » et `Caf` : c'est une panic. J'ai cru qu'on pouvait faire `push_str` pendant qu'une slice sert encore, comme une copie en Python (E0502). `phrase[i]` sur un `&str` : E0277. Et j'ai oublié d'appeler `premier_mot` sur le `String` : `println!` l'affichait entier.

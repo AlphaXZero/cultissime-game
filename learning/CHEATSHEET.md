@@ -19,9 +19,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 
 ## À ne pas oublier
 
-- Le `!` de `println!` veut dire **macro**, pas « fonction native ». Beaucoup de fonctions natives n'ont pas de `!`.
 - `score = 20;` **réassigne** (il faut `mut`). `let score = 20;` crée une **nouvelle** variable qui cache l'ancienne (shadowing), **sans la libérer** : elle vit jusqu'au `}` de son bloc. Un `let`, une case.
-- `mut` permet de changer la valeur, **jamais le type**.
 - `7 / 2` donne `3` : entier / entier = entier. On ne mélange pas entier et float : `7.0 / 2.0`.
 - Dernière ligne d'un bloc **sans `;`** = valeur renvoyée. **Avec `;`**, elle est jetée.
 - `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
@@ -38,3 +36,5 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `&x` : lien **lecteur**. `&mut x` : lien **éditeur**, à 3 endroits : `let mut x`, le type `&mut String`, l'appel `&mut x`.
 - À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux. Un prêt dure jusqu'à sa **dernière utilisation**.
 - Une référence n'est pas « libérée » : **le prêt se termine**. Seul un propriétaire libère.
+- Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
+- Paramètre texte qu'on lit seulement : **`&str`**, qui accepte un `&String`, un `"texte"` et une slice.

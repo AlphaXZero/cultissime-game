@@ -27,6 +27,10 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Un « avant / après » où j'ai prévu exactement le résultat de Python : la différence est devenue claire. (20 déc. après-midi)
 - Des `String` dès le départ, une règle en une question après quelques pas, la syntaxe montrée avant Rustlings : deux scripts et deux exercices réussis seul. (20 déc. après-midi)
 - Mon retour sur le jour 9 : « bonne séance, j'y vois plus clair » ; j'aurais encore du mal à tout retrouver seul, ça viendra en répétant. (20 déc. après-midi)
+- Les vrais messages de panic et d'erreur montrés après chaque pari (`Café`, E0502) : après un mauvais pari, le suivant (`Léa` / `Zoé`, `Ada_92`) était juste. (21 déc.)
+- Le dessin des positions d'octets pour `as_bytes()` : « j'ai compris » tout de suite, après un blocage. (21 déc.)
+- Mon idée « `push_str` déplace peut-être en mémoire » reprise pour expliquer pourquoi la règle des prêts existe. (21 déc.)
+- Mon retour sur le jour 10 : « très très bonne séance, j'ai tout compris », juste la fin bizarre (le contre-exemple). (21 déc.)
 
 ## Ce qui ne marche pas
 
@@ -47,6 +51,8 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Il me manquait plein de choses pour bien faire les exercices (tableaux, `Vec`, `format!`) : je les découvrais en plein exercice. (20 déc.)
 - « La case existe encore » après un move : j'en ai déduit que le code compilait. Dire d'abord « ça ne compile pas ». (20 déc. après-midi)
 - Des mots inexacts de Claude : « caractères » pour `.len()`, qui compte des octets ; un avertissement Clippy annoncé qui n'est pas venu. (20 déc. après-midi)
+- Trois relances sur « pourquoi pas de panic » alors que l'idée était là ; le contre-exemple `coupe_a_cinq` m'a paru artificiel (« tu le coupes exprès »). Une réponse juste sur le fond : la compléter moi-même. (21 déc.)
+- Le 2e script prévu n'a pas eu le temps d'arriver. (21 déc.)
 - Claude avait arrêté de me faire lancer le code moi-même : j'aimais bien de temps en temps. (20 déc. après-midi)
 
 ## À essayer
@@ -55,6 +61,7 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une pause à mi-séance, proposée par Claude. (20 déc. après-midi)
 - Me faire lancer moi-même, de temps en temps, le code d'un pari. (20 déc. après-midi)
 - Au début des prochaines séances, un petit script qui mélange move, `&` et `&mut`, pour apprendre à tout retrouver seul. (20 déc. après-midi)
+- Commencer le jour 11 par le script « extension d'un fichier » (`"photo.vacances.jpg"` donne `"jpg"`) : slices et `as_bytes()` encore une fois, avant les structs. (21 déc.)
 - Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
 - Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
 - Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.
