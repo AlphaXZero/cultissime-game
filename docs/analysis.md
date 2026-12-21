@@ -65,9 +65,9 @@ No Redis: with a single server, the game state fits in memory.
 
 No dates: move to the next step when the previous one is understood and works.
 
-1. **Rust basics**: ownership, `struct`, `enum`, `match`, `Result`, traits, collections
+1. **Learning**: the Rust basics (`learning/plan.md`), then everything the project will use, in practice projects outside it (`learning/roadmap.md`): OOP design, serde, threads, async with Tokio, Axum and WebSocket, SeaORM, accounts, the Vue client, CI
 2. **Quiz engine in the terminal**: questions, attempts, score, with tests; no web, no database
-3. **Async with Tokio**: tasks, channels, timer
+3. **One Tokio task per room**: it owns the room state, receives the players' messages through a channel and runs the timer
 4. **Real-time prototype**: Axum and WebSocket, two browsers, one room, one question
 5. **Database**: SeaORM, packs and questions
 6. **Full game**: rooms, host management, both scoring modes, Vue interface
@@ -78,7 +78,7 @@ The step 2 engine is reused afterwards: it is not a throwaway exercise.
 
 ## 7. Risks
 
-- **Async and real time** are the hardest parts in Rust. Don't tackle them before being comfortable with the basics.
+- **Async and real time** are the hardest parts in Rust. They are learned first on a practice chat server (`learning/roadmap.md`, phases 5 to 7), not in the project.
 - **Fairness**: a player with a slow connection is at a disadvantage. Accepted limit for version 1, to be measured on the prototype.
 - **Disconnections**: a player must be able to come back into the game. If the host leaves, another player takes over the role.
 

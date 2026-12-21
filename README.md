@@ -31,9 +31,9 @@ The full analysis (data, game flow, risks) is in [`docs/analysis.md`](docs/analy
 
 Each step starts once the previous one is understood and working.
 
-1. [ ] **Rust basics** (in progress)
+1. [ ] **Learning** (in progress): the Rust basics, then every tool the project uses, on practice projects ([`learning/roadmap.md`](learning/roadmap.md))
 2. [ ] Quiz engine in the terminal, with tests
-3. [ ] Async with Tokio
+3. [ ] One Tokio task per room
 4. [ ] Real-time prototype: Axum and WebSocket
 5. [ ] Database with SeaORM
 6. [ ] Full game with the Vue interface

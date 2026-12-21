@@ -154,7 +154,7 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 | [ ] | Mer 13 | | Projet : données | | Structs et enums ; ajouter et lister | justifier tes structs |
 | [ ] | Jeu 14 | | Projet : menu et erreurs | | Menu, suppression, saisies invalides | gérer les erreurs sans planter |
 | [ ] | Ven 15 | | Projet : fichier et totaux | 12.2 | Sauvegarde, chargement, total par catégorie | lire et écrire un fichier |
-| [ ] | Sam 16 | | Projet : qualité | | Tests, `cargo fmt`, `cargo clippy`, modules | n'avoir aucun avertissement |
+| [ ] | Sam 16 | | Projet : qualité | | Tests, `cargo fmt`, `cargo clippy` ; la logique dans `lib.rs`, le menu dans `main.rs` (l'interface egui de la feuille de route la réutilisera) | n'avoir aucun avertissement |
 | [ ] | Dim 17 | | **Bilan** | | Présenter ton code à Claude, qui te questionne | répondre sans regarder tes notes |
 
 ## Bases acquises si…
@@ -169,10 +169,7 @@ Si deux cases ou plus restent vides, une semaine de plus vaut mieux que de passe
 
 **Pas dans ce plan :** smart pointers, threads et async (chapitres 15 à 17).
 
-**Après ce plan, avant tout code de Cultissime** (décidé le 22 déc.) : tout voir d'abord, en petits scripts.
-
-- approfondir la conception orientée objet en Rust (structs, traits, composition, découpage en modules). C'est mon point faible : ça peut prendre plus de temps que prévu, et ce n'est pas grave ;
-- smart pointers, threads, puis async avec Tokio (tâches, channels, timer).
+**Après ce plan :** la [feuille de route](roadmap.md). Elle couvre, avant tout code de Cultissime, tout ce que le projet utilisera : conception orientée objet, crates courantes, egui, un jeu 2D, threads, async, Axum, SeaORM, comptes, Vue et CI.
 
 ## Ressources
 

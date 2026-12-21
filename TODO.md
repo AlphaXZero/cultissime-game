@@ -1,6 +1,6 @@
 # TODO
 
-Task list for the whole Cultissime project. Learning tasks live in `learning/plan.md`.
+Task list for the whole Cultissime project. Learning tasks live in `learning/plan.md`, then `learning/roadmap.md`.
 Sections follow the steps of `docs/analysis.md`. Tick a task only when it works and is committed.
 
 ## 0. Before the first line of project code
@@ -16,7 +16,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] On GitHub: require the CI checks on `main` once the CI exists
 - [x] On GitHub: ruleset on `dev` (no deletion, no force push; direct pushes allowed)
 - [x] On GitHub: turn on "Automatically delete head branches"
-- [ ] Write the functional spec, `docs/SPEC.md`, with milestones M0, M1… (model: CasePrompt), once the Rust basics and the OOP design work are done
+- [ ] Write the functional spec, `docs/SPEC.md`, with milestones M0, M1… (model: CasePrompt), once `learning/roadmap.md` is done
 - [ ] In the spec, map the analysis steps, the milestones and the versions to each other
 - [ ] Decide the scoring for players who answer correctly but not first
 - [ ] Confirm that nicknames are hidden during host validation
@@ -37,9 +37,8 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Play a full game in the terminal
 - [ ] Explain in `README.md` how to run the engine
 
-## 3. Async with Tokio
+## 3. One Tokio task per room
 
-- [ ] Small experiments: tasks, channels, timers
 - [ ] One task per room that owns its state, fed by a channel
 
 ## 4. Real-time prototype

@@ -54,7 +54,7 @@ Each session may start in a new conversation: nothing said only in the chat surv
 
 **At the start**
 
-1. Read `learning/plan.md` (date, ticked boxes, « Fait le », « en cours »), `learning/DEVLOG.md` (« À revoir », « Questions en attente », « Croisé en passant »), `learning/TEACHING.md` and `learning/CHEATSHEET.md`, then `git status` and `git log`.
+1. Read `learning/plan.md` (date, ticked boxes, « Fait le », « en cours »), or `learning/roadmap.md` once the plan is done, `learning/DEVLOG.md` (« À revoir », « Questions en attente », « Croisé en passant »), `learning/TEACHING.md` and `learning/CHEATSHEET.md`, then `git status` and `git log`.
 2. Announce the goal of the day. If I am behind, or a session is « en cours », pick up where I am.
    Check that the day's plan still fits what the previous sessions showed (too easy, too short, a notion still shaky) and adapt it: a harder variant, an extra exercise, more time on a notion. Say what you changed.
 3. Rename this conversation, without asking, in French: `Jour 8 : move, clone et Copy`. A conversation that is not a learning session gets its topic instead: `Conventions Git`.
@@ -71,11 +71,11 @@ Each session may start in a new conversation: nothing said only in the chat surv
 5. If the conversation covered more than its title says, rename it again.
 6. Commit, after checking `git status`, then push `dev` if it only holds docs and notes.
 
-## Right now: Rust basics
+## Right now: learning, before any project code
 
-I follow `learning/plan.md` from 15 December 2026 to 17 January 2027. A session lasts about 2 h, breaks not counted. Two hours a day is a minimum I aim for, not a cap: I can do more than one session a day.
+I follow `learning/plan.md` from 15 December 2026 to 17 January 2027, then `learning/roadmap.md`: everything Cultissime will use is learned there first, on practice projects. Its rules apply too: build on an existing project, never re-teach a validated notion. A session lasts about 2 h, breaks not counted. Two hours a day is a minimum I aim for, not a cap: I can do more than one session a day.
 
-- Stay on small scripts and the test project. Don't start Cultissime's code and don't bring the exercises into it. Talking about the project (conventions, spec, GitHub) is fine when I ask.
+- Stay on small scripts and the practice projects (expense tracker, 2D game, chat server). Don't start Cultissime's code and don't bring the exercises into it. Talking about the project (conventions, spec, GitHub) is fine when I ask.
 - Start from zero in Rust. Don't rely on my other projects to guess what I know.
 - From week 2 on (structs, then traits), insist on design: what goes in which struct, which trait, which module. Rust has no inheritance: say when my Python or Java OOP habits don't apply.
 - Put my code in `learning/exercises/`, one Cargo project per script. These exercises are ignored by Git: they stay on my machine only.
@@ -145,7 +145,7 @@ Make the commits yourself, without asking. Learning notes: one commit per sessio
   4. the explained solution, only if I ask for it
 - For a compile error, first ask me what I understand from it, then explain how to read the message.
 - One new concept at a time. Suggest short exercises.
-- Don't make me use a notion I have not seen yet without saying so. No async before step 3 of `docs/analysis.md`.
+- Don't make me use a notion I have not seen yet without saying so. No async before phase 6 of `learning/roadmap.md`.
 - If I am wrong, say so plainly. Don't say code is good when it is not.
 
 ## Reviewing my code
@@ -175,8 +175,9 @@ Configuration, CSS and Vue components can be written directly when I ask for the
 
 Nothing of my level is remembered between conversations: it is all in these files. Read them at the start of a session.
 
-- Current step of `docs/analysis.md`: 1, Rust basics
+- Current step of `docs/analysis.md`: 1, learning (Rust basics, `learning/plan.md`)
 - Days done, with dates and durations: `learning/plan.md`
+- What comes after the plan, phase by phase: `learning/roadmap.md`
 - Acquired notions, my real mistakes, notions to review and open questions: `learning/DEVLOG.md`
 - Cheat sheet: `learning/CHEATSHEET.md`
 - What works in your teaching: `learning/TEACHING.md`
