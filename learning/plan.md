@@ -22,7 +22,7 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 
-**Temps d'étude : 11 h 50** au 21 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre ; prochain palier : 20 h.
+**Temps d'étude : 13 h 10** au 22 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre ; prochain palier : 20 h.
 
 Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
 
@@ -117,7 +117,7 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 | [x] | Jeu 24 | 21 déc. (1 h 10, de 8 h 28 à 10 h 25, sans les 47 min de pause) ; fin de RL `04` ; 2e script (extension d'un fichier) fait au début du jour 11 | Slices, `&str` et `String` | 4.3 | RL `04` ; script : premier mot d'une phrase | choisir `&str` ou `String` en paramètre |
 | | Ven 25 | | *Repos* | | | |
 | [x] | Sam 26 | 21 déc. (2 h 20, de 13 h 22 à 19 h 00, sans les 3 h 18 de pause) ; avant : script extension d'un fichier ; après : scripts commande et rectangle | Structs et méthodes | 5.1 à 5.3 | RL `07` ; script : rectangle (aire, comparaison) | choisir entre `self`, `&self` et `&mut self` |
-| [ ] | Dim 27 | | **Révision** | | Script : compte bancaire (dépôt, retrait, solde) | expliquer chaque `&` de ton code |
+| [x] | Dim 27 | 21-22 déc. (1 h 20, de 23 h 03 à 0 h 25) ; aussi scripts thermostat (struct à froid), lettre et paris bancaires | **Révision** | | Script : compte bancaire (dépôt, retrait, solde) | expliquer chaque `&` de ton code |
 
 ### Semaine 3 : enums et collections
 

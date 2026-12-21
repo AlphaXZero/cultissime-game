@@ -42,12 +42,15 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Une fonction peut renvoyer un `&str` qui pointe dans le texte reçu ; avec deux paramètres liens, il faudra les lifetimes (semaine 4). (21 déc.)
 - `(0..n).rev()` parcourt à l'envers ; `&s[i..]` va jusqu'à la fin, `&s[..i]` part du début (`s[i:]`, `s[:i]`). (21 déc.)
 - Court-circuit : dans `a || b`, si `a` est vrai, `b` n'est jamais lu. `fifi.is_empty() || fifi[0] == b'.'` ne panique pas sur `""` ; dans l'autre ordre, si. (21 déc.)
-- `u8` qui dépasse 255 : panic avec `cargo run` (*attempt to add with overflow*), repart à 0 en `--release` (250 + 10 donne 4). (21 déc.)
+- `u8` qui dépasse 255 : panic avec `cargo run` (*attempt to add with overflow*), repart à 0 en `--release` (250 + 10 donne 4). Pareil par en dessous : un solde `u32` à 100 moins 150, *attempt to subtract with overflow* ; il faut vérifier avant de retirer. (21 déc.)
 - `let nom = ada.pseudo;` ne move que ce champ : `ada.score` reste lisible. Une méthode `self`, elle, prend toute l'instance. (21 déc.)
 - `{:.2}` : 2 chiffres après la virgule sur un nombre, mais 2 caractères au maximum sur un texte (« Ticket de Go »). `{:x}` : hexadécimal. (21 déc.)
 - Vus dans RL `07` : struct tuple `struct Rgb(u8, u8, u8);` (`vert.1`), unit struct `struct Vide;`, `..ada` pour reprendre les autres champs (moved s'ils ne sont pas `Copy`), raccourci `Joueur { pseudo, score }`. (21 déc.)
 - Trait : une capacité qu'un type déclare, proche d'une interface Java. `#[derive(Debug)]` permet `{:?}` ; `{}` sur une struct demande le trait `Display`, semaine 4. (21 déc.)
 - Plusieurs liens lecteurs en même temps sur la même valeur : `r.peut_contenir(&r)` compile. (21 déc.)
+- `String::from("{oui}")` garde les accolades : seules les macros (avec `!`) lisent les `{}`. `String::from` pour un texte fixe, `format!` pour insérer une valeur ; `format!` sans valeur : Clippy `useless_format`. (21 déc.)
+- Renvoyer un `&str` vers un texte fabriqué dans la fonction (`&format!(...)`) : E0515, son propriétaire meurt au `}`. Possible si le texte existe déjà ailleurs : `fn nom(&self) -> &str { &self.nom }`. `String` ou `&str`, c'est propriétaire ou lien, pas modifiable ou non. (22 déc.)
+- Séparer « demander » (`peut_retirer(&self)`) et « faire » (`retirer`) : mon idée, une vraie règle de conception. « Faire et signaler » (`if !ada.retirer(500)`) existe aussi, `Result` en semaine 4. L'important : la règle écrite une seule fois. (22 déc.)
 
 ---
 
@@ -153,7 +156,7 @@ fn ajouter_badge(mut pseudo: String) -> String   // mut sur un paramètre
 **Piège** : j'ai cru que `doubler(score)` movait un `i32`, et qu'un `&str` était moved comme un `String`.
 
 ## 11. Emprunts : `&` et `&mut` (20 déc.)
-**En bref** : `&x` prête un lien lecteur : la fonction lit, le propriétaire ne change pas, rien à rendre ; à la fin, le prêt se termine. `&mut x` prête un lien éditeur, écrit à trois endroits : `let mut`, le type `&mut String`, l'appel. Règles : jamais un lien éditeur et des liens lecteurs en même temps, jamais plusieurs éditeurs. Un prêt dure jusqu'à sa dernière utilisation. Le type d'un paramètre est une promesse : `String`, « après moi c'est fini » ; `&String`, « je regarde ».
+**En bref** : `&x` prête un lien lecteur : la fonction lit, le propriétaire ne change pas, rien à rendre ; à la fin, le prêt se termine. `&mut x` prête un lien éditeur, écrit à trois endroits : `let mut`, le type `&mut String`, l'appel. Règles : jamais un lien éditeur et des liens lecteurs en même temps, jamais plusieurs éditeurs. Un prêt dure jusqu'à sa dernière utilisation. Le type d'un paramètre est une promesse : `String`, « après moi c'est fini » ; `&String`, « je regarde ». Avec mes mots (22 déc.) : `mut c: Compte`, on reçoit un compte (un don) et on peut le modifier, la modification reste chez la fonction ; `c: &mut Compte`, on reçoit un lien éditeur, elle arrive chez l'appelant. `mut` va sur la case où la modification a lieu.
 ```rust
 let stylo = &mut journal;
 noter(stylo, "Jean a mangé une pomme");
@@ -161,7 +164,7 @@ println!("{}", taille(&journal));   // ok : stylo ne sert plus
 noter(&mut journal, "Salomon...");  // nouveau prêt direct
 ```
 **Différence avec Python** : une fonction reçoit toujours une référence et peut modifier une liste sans que ça se voie ; en Rust, on choisit à l'appel et `&mut` se voit.
-**Piège** : j'ai cru qu'un `&` permettait d'écrire, comme un pointeur en C (c'est l'inverse), qu'on pouvait encore prêter après un move, et que deux `&mut` en même temps marchaient. Pour « avant / après », j'ai prévu le résultat de Python : Rust refuse (E0502), il faut `.clone()`. Et j'ai dit deux fois qu'une référence est « libérée ».
+**Piège** : j'ai cru qu'un `&` permettait d'écrire, comme un pointeur en C (c'est l'inverse), qu'on pouvait encore prêter après un move, et que deux `&mut` en même temps marchaient. Pour « avant / après », j'ai prévu le résultat de Python : Rust refuse (E0502), il faut `.clone()`. Et j'ai dit deux fois qu'une référence est « libérée ». Le 21 déc., j'ai cru que `r.agrandir_comme(&r)` (`&mut self`) compilait « parce qu'on donne un lien éditeur » : `self` et `autre` sont deux liens sur `r` en même temps (E0502 ; deux `&mut`, E0499). Et j'ai dit « on rend l'emprunt » pour un don redonné avec `c`.
 
 ## 12. Slices, `&str` et `String` (21 déc.)
 **En bref** : avec mes mots, une slice est une partie d'un `String` ; c'est un `&str`, un lien qui ne copie rien, et ses bornes comptent des octets. Une borne au milieu d'un caractère (`é` = 2 octets) compile, mais panique au lancement. Un `str` ne s'indexe qu'avec un intervalle : pour lire l'octet `i`, `texte.as_bytes()[i]`. Pour un paramètre qui lit seulement du texte, je prends `&str` : il accepte un `&String`, un `"texte"` et une slice.
@@ -183,4 +186,4 @@ fn agrandir(&mut self, n: u32) { self.largeur *= n; self.hauteur *= n; }
 fn payer(self) -> String { format!("Ticket de {}", self.client) }   // commande inutilisable après
 ```
 **Différence avec Python** : `self` s'écrit aussi, mais le `&` dit comment la méthode reçoit l'objet. Avec un point (`ada.gagner(10)`), Rust ajoute lui-même le `&` ou le `&mut`.
-**Piège** : j'ai cru que `j.score += 10` marchait sans `mut` (« la taille ne change pas »), puis qu'un appel de méthode `&mut self` aussi : deux fois sans `let mut`. J'ai dit que `Point { x: i32, y: i32 }` était moved « parce qu'il peut grandir » : il lui manque `derive(Copy)`. `{:.2}` recopié sur un texte l'a coupé. `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`.
+**Piège** : j'ai cru que `j.score += 10` marchait sans `mut` (« la taille ne change pas »), puis qu'un appel de méthode `&mut self` aussi : deux fois sans `let mut`. J'ai dit que `Point { x: i32, y: i32 }` était moved « parce qu'il peut grandir » : il lui manque `derive(Copy)`. `{:.2}` recopié sur un texte l'a coupé. `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`. Le 22 déc., `virer` recopiait la vérification de `retirer` avec `>= autre.solde` au lieu de `>= montant` : invisible avec mes valeurs, et en `i32` le solde passait en négatif sans bruit. Corrigé en réutilisant `retirer`, avec un `u32`.

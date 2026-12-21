@@ -37,6 +37,12 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Des consignes qui décrivent un comportement (« après le paiement, plus rien ») sans dire quel `self` mettre : trois choix justes, et le rectangle écrit de mémoire, « très gratifiant ». (21 déc. après-midi)
 - La syntaxe nouvelle dans un tableau avant Rustlings, et je redemande quand je ne m'en souviens plus : « c'était très bien ». (21 déc. après-midi)
 - Mon retour sur le jour 11 : « très bonne séance, j'ai beaucoup aimé ». (21 déc. après-midi)
+- Le thermostat retapé à froid, sans aide, avec les trois `self` justes : la forme d'une struct est retenue. (21 déc. soir)
+- Un `main` imposé sans aucun `&` à compléter (`lettre`), puis un `main` à faire compiler tel quel (compte bancaire) : la notion ne pouvait pas s'éviter, tout était juste. (21-22 déc.)
+- Le dessin « sa propre case » contre « une flèche », tiré de mes deux versions de `verser_salaire` : `mut` et `&mut` validés juste après, alors que je ne voyais pas la différence. (22 déc.)
+- Un cas limite à tester (Ada 10 €, virer 50) au lieu de la correction : j'ai trouvé et corrigé le bug moi-même. (22 déc.)
+- Lancer moi-même le code d'un pari (`banque_bug`). (21 déc. soir)
+- Mon retour sur le jour 12 : « très bonne séance, j'ai beaucoup aimé » ; le `main` donné, avec tout le reste à écrire, était « très chouette ». (22 déc.)
 
 ## Ce qui ne marche pas
 
@@ -61,17 +67,16 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Le 2e script prévu n'a pas eu le temps d'arriver. (21 déc.)
 - Claude avait arrêté de me faire lancer le code moi-même : j'aimais bien de temps en temps. (20 déc. après-midi)
 - Une consigne qui laisse éviter la notion : `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`. (21 déc. après-midi)
+- Me redemander d'expliquer chaque `&` alors que je venais de les choisir juste dans trois scripts : « j'ai déjà expliqué 10 fois ». Quand mon code montre déjà le critère, il est validé. (22 déc.)
+- M'expliquer `\n` : je le connais depuis Python. (21 déc. soir)
 
 ## À essayer
 
 - Une question de vérification compare avec un cas déjà vu (« comme `pseudo` tout à l'heure »). (20 déc.)
-- Une pause à mi-séance, proposée par Claude. (20 déc. après-midi)
-- Me faire lancer moi-même, de temps en temps, le code d'un pari. (20 déc. après-midi)
-- Au début des prochaines séances, un petit script qui mélange move, `&` et `&mut`, pour apprendre à tout retrouver seul. (20 déc. après-midi)
-- Pour imposer une notion dans un script, écrire l'appel dans la consigne (`grand.peut_contenir(&petit)` doit compiler) au lieu d'une règle à interpréter. (21 déc. après-midi)
-- Au début de la prochaine séance, retaper une struct et son `impl` de zéro, à froid, pour retenir la forme. (21 déc. après-midi)
 - Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
 - Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
 - Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.
 - Corriger un mot de vocabulaire en donnant tout de suite la raison, sauf ceux que je garde exprès (« redéclarer », voir mon profil). (19 déc.)
 - Dire « au total » ou « en même temps » dans les questions sur la mémoire. (19 déc.)
+- Une pause proposée à 45 min n'a pas été prise : la proposer, sans insister. (21 déc. soir)
+- Semaine 3 : continuer les `main` imposés dans les consignes, et des questions de conception comme « demander ou faire » que j'ai soulevée seul. (22 déc.)
