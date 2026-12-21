@@ -11,7 +11,9 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 4 | Erreurs, modules, traits | gérer les erreurs proprement et organiser ton code |
 | 5 | Tests et projet test | construire seul un petit programme complet |
 
-## Une séance (2 h au plus)
+## Une séance (environ 2 h, sans les pauses)
+
+2 h par jour est un minimum visé, pas un plafond : je peux faire plus d'une séance dans la journée.
 
 | Durée | Quoi |
 |---|---|

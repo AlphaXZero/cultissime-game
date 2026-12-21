@@ -72,7 +72,7 @@ Each session may start in a new conversation: nothing said only in the chat surv
 
 ## Right now: Rust basics
 
-I follow `learning/plan.md`, up to 2 h a day from 15 December 2026 to 17 January 2027.
+I follow `learning/plan.md` from 15 December 2026 to 17 January 2027. A session lasts about 2 h, breaks not counted. Two hours a day is a minimum I aim for, not a cap: I can do more than one session a day.
 
 - Stay on small scripts and the test project. Don't start Cultissime's code and don't bring the exercises into it. Talking about the project (conventions, spec, GitHub) is fine when I ask.
 - Start from zero in Rust. Don't rely on my other projects to guess what I know.
