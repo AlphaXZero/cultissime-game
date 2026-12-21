@@ -167,9 +167,12 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 
 Si deux cases ou plus restent vides, une semaine de plus vaut mieux que de passer à la suite.
 
-**Pas dans ce plan :** smart pointers, threads et async (chapitres 15 à 17). Ce sera l'étape suivante, avant le temps réel.
+**Pas dans ce plan :** smart pointers, threads et async (chapitres 15 à 17).
 
-**Après ce plan :** approfondir la conception orientée objet en Rust (structs, traits, composition, découpage en modules) avant de commencer Cultissime. C'est mon point faible : ça peut prendre plus de temps que prévu, et ce n'est pas grave.
+**Après ce plan, avant tout code de Cultissime** (décidé le 22 déc.) : tout voir d'abord, en petits scripts.
+
+- approfondir la conception orientée objet en Rust (structs, traits, composition, découpage en modules). C'est mon point faible : ça peut prendre plus de temps que prévu, et ce n'est pas grave ;
+- smart pointers, threads, puis async avec Tokio (tâches, channels, timer).
 
 ## Ressources
 
