@@ -112,9 +112,9 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 | [x] | Lun 21 déc. | 19 déc. (1 h 05) | Ownership : qui possède quoi | 4.1 | Dessiner à la main trois exemples du livre | expliquer ce qu'est un *move* |
 | [x] | Mar 22 | 20 déc. (1 h 55) ; aussi RL `04` 1 à 3 | Move, `clone`, `Copy` | 4.1, survol de 8.1 | RL `05`, début de `06` | prévoir si une variable est encore utilisable |
 | [x] | Mer 23 | 20 déc. (1 h 30, de 15 h 08 à 16 h 38) ; RL `06` fini | Emprunts `&` et `&mut` | 4.2 | Fin de RL `06` ; 2 ou 3 petits scripts où le move arrive vraiment, puis les réécrire avec `&` | donner les deux règles des références |
-| [x] | Jeu 24 | 21 déc. (1 h 10, de 8 h 28 à 10 h 25, sans les 47 min de pause) ; fin de RL `04` ; 2e script (extension d'un fichier) pas fait | Slices, `&str` et `String` | 4.3 | RL `04` ; script : premier mot d'une phrase | choisir `&str` ou `String` en paramètre |
+| [x] | Jeu 24 | 21 déc. (1 h 10, de 8 h 28 à 10 h 25, sans les 47 min de pause) ; fin de RL `04` ; 2e script (extension d'un fichier) fait au début du jour 11 | Slices, `&str` et `String` | 4.3 | RL `04` ; script : premier mot d'une phrase | choisir `&str` ou `String` en paramètre |
 | | Ven 25 | | *Repos* | | | |
-| [ ] | Sam 26 | | Structs et méthodes | 5.1 à 5.3 | RL `07` ; script : rectangle (aire, comparaison) | choisir entre `self`, `&self` et `&mut self` |
+| [x] | Sam 26 | 21 déc. (2 h 20, de 13 h 22 à 19 h 00, sans les 3 h 18 de pause) ; avant : script extension d'un fichier ; après : scripts commande et rectangle | Structs et méthodes | 5.1 à 5.3 | RL `07` ; script : rectangle (aire, comparaison) | choisir entre `self`, `&self` et `&mut self` |
 | [ ] | Dim 27 | | **Révision** | | Script : compte bancaire (dépôt, retrait, solde) | expliquer chaque `&` de ton code |
 
 ### Semaine 3 : enums et collections

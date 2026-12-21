@@ -40,6 +40,14 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `texte.as_bytes()` : les mêmes octets, lisibles un par un (`&[u8]`, sans copie) ; `b' '` est la valeur de l'octet d'un espace. (21 déc.)
 - Un octet d'un `é` ne peut pas valoir `a` ou un espace : `é` donne `[195, 169]`, tous deux à 128 ou plus, alors que `b'a'` vaut 97 et `b' '` 32 (tout caractère sans accent est sous 128). (21 déc.)
 - Une fonction peut renvoyer un `&str` qui pointe dans le texte reçu ; avec deux paramètres liens, il faudra les lifetimes (semaine 4). (21 déc.)
+- `(0..n).rev()` parcourt à l'envers ; `&s[i..]` va jusqu'à la fin, `&s[..i]` part du début (`s[i:]`, `s[:i]`). (21 déc.)
+- Court-circuit : dans `a || b`, si `a` est vrai, `b` n'est jamais lu. `fifi.is_empty() || fifi[0] == b'.'` ne panique pas sur `""` ; dans l'autre ordre, si. (21 déc.)
+- `u8` qui dépasse 255 : panic avec `cargo run` (*attempt to add with overflow*), repart à 0 en `--release` (250 + 10 donne 4). (21 déc.)
+- `let nom = ada.pseudo;` ne move que ce champ : `ada.score` reste lisible. Une méthode `self`, elle, prend toute l'instance. (21 déc.)
+- `{:.2}` : 2 chiffres après la virgule sur un nombre, mais 2 caractères au maximum sur un texte (« Ticket de Go »). `{:x}` : hexadécimal. (21 déc.)
+- Vus dans RL `07` : struct tuple `struct Rgb(u8, u8, u8);` (`vert.1`), unit struct `struct Vide;`, `..ada` pour reprendre les autres champs (moved s'ils ne sont pas `Copy`), raccourci `Joueur { pseudo, score }`. (21 déc.)
+- Trait : une capacité qu'un type déclare, proche d'une interface Java. `#[derive(Debug)]` permet `{:?}` ; `{}` sur une struct demande le trait `Display`, semaine 4. (21 déc.)
+- Plusieurs liens lecteurs en même temps sur la même valeur : `r.peut_contenir(&r)` compile. (21 déc.)
 
 ---
 
@@ -165,3 +173,14 @@ for i in 0..phrase.len() {
 ```
 **Différence avec Python** : `phrase[0:7]` copie et compte des caractères ; `&phrase[0..7]` est un lien et compte des octets.
 **Piège** : `&phrase[0..6]` pour `Bonjour` (il faut `0..7`). Pour `&"Café crème"[0..4]`, j'hésitais entre « ne compile pas », « un truc bizarre » et `Caf` : c'est une panic. J'ai cru qu'on pouvait faire `push_str` pendant qu'une slice sert encore, comme une copie en Python (E0502). `phrase[i]` sur un `&str` : E0277. Et j'ai oublié d'appeler `premier_mot` sur le `String` : `println!` l'affichait entier.
+
+## 13. Structs et méthodes (21 déc.)
+**En bref** : avec mes mots, `&self` quand la méthode lit seulement, `&mut self` pour lui donner le droit de modifier (la variable doit alors être `let mut`), `self` pour que l'objet soit moved : on ne peut plus s'en servir après. Une instance est gelée par défaut, `let mut` dégèle tous ses champs d'un coup. Une struct n'est jamais `Copy` toute seule, même avec seulement des nombres : `#[derive(Clone, Copy)]`, possible si tous ses champs le sont. Pas de constructeur : une fonction `new` sans `self`, appelée avec `::`.
+```rust
+fn carre(cote: u32) -> Self { Self { largeur: cote, hauteur: cote } }   // Rectangle::carre(20)
+fn peut_contenir(&self, autre: &Rectangle) -> bool { self.largeur >= autre.largeur && self.hauteur >= autre.hauteur }
+fn agrandir(&mut self, n: u32) { self.largeur *= n; self.hauteur *= n; }
+fn payer(self) -> String { format!("Ticket de {}", self.client) }   // commande inutilisable après
+```
+**Différence avec Python** : `self` s'écrit aussi, mais le `&` dit comment la méthode reçoit l'objet. Avec un point (`ada.gagner(10)`), Rust ajoute lui-même le `&` ou le `&mut`.
+**Piège** : j'ai cru que `j.score += 10` marchait sans `mut` (« la taille ne change pas »), puis qu'un appel de méthode `&mut self` aussi : deux fois sans `let mut`. J'ai dit que `Point { x: i32, y: i32 }` était moved « parce qu'il peut grandir » : il lui manque `derive(Copy)`. `{:.2}` recopié sur un texte l'a coupé. `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`.

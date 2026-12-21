@@ -31,6 +31,12 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Le dessin des positions d'octets pour `as_bytes()` : « j'ai compris » tout de suite, après un blocage. (21 déc.)
 - Mon idée « `push_str` déplace peut-être en mémoire » reprise pour expliquer pourquoi la règle des prêts existe. (21 déc.)
 - Mon retour sur le jour 10 : « très très bonne séance, j'ai tout compris », juste la fin bizarre (le contre-exemple). (21 déc.)
+- Le `@dataclass(frozen=True)` de Python pour dire qu'une instance est gelée par défaut : le pari suivant (`lea`) était juste. (21 déc. après-midi)
+- Claude essaie des cas limites sur mes scripts (nom vide, `.profile`, `.config.json`) : deux vrais bugs trouvés, et une règle que j'ai choisie moi-même. (21 déc. après-midi)
+- Le script « extension d'un fichier » en début de séance : slices et `as_bytes()` retrouvés sans aide. (21 déc. après-midi)
+- Des consignes qui décrivent un comportement (« après le paiement, plus rien ») sans dire quel `self` mettre : trois choix justes, et le rectangle écrit de mémoire, « très gratifiant ». (21 déc. après-midi)
+- La syntaxe nouvelle dans un tableau avant Rustlings, et je redemande quand je ne m'en souviens plus : « c'était très bien ». (21 déc. après-midi)
+- Mon retour sur le jour 11 : « très bonne séance, j'ai beaucoup aimé ». (21 déc. après-midi)
 
 ## Ce qui ne marche pas
 
@@ -54,6 +60,7 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Trois relances sur « pourquoi pas de panic » alors que l'idée était là ; le contre-exemple `coupe_a_cinq` m'a paru artificiel (« tu le coupes exprès »). Une réponse juste sur le fond : la compléter moi-même. (21 déc.)
 - Le 2e script prévu n'a pas eu le temps d'arriver. (21 déc.)
 - Claude avait arrêté de me faire lancer le code moi-même : j'aimais bien de temps en temps. (20 déc. après-midi)
+- Une consigne qui laisse éviter la notion : `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`. (21 déc. après-midi)
 
 ## À essayer
 
@@ -61,7 +68,8 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une pause à mi-séance, proposée par Claude. (20 déc. après-midi)
 - Me faire lancer moi-même, de temps en temps, le code d'un pari. (20 déc. après-midi)
 - Au début des prochaines séances, un petit script qui mélange move, `&` et `&mut`, pour apprendre à tout retrouver seul. (20 déc. après-midi)
-- Commencer le jour 11 par le script « extension d'un fichier » (`"photo.vacances.jpg"` donne `"jpg"`) : slices et `as_bytes()` encore une fois, avant les structs. (21 déc.)
+- Pour imposer une notion dans un script, écrire l'appel dans la consigne (`grand.peut_contenir(&petit)` doit compiler) au lieu d'une règle à interpréter. (21 déc. après-midi)
+- Au début de la prochaine séance, retaper une struct et son `impl` de zéro, à froid, pour retenir la forme. (21 déc. après-midi)
 - Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
 - Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
 - Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.
