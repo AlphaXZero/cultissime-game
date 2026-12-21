@@ -22,6 +22,8 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 
+**Temps d'étude : 11 h 50** au 21 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre ; prochain palier : 20 h.
+
 Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
 
 Une séance peut se faire en plusieurs fois, sur un ou plusieurs jours : on s'arrête après une notion validée, jamais au milieu. Dans la grille, « Prévu » ne bouge pas ; « Fait le » donne la date réelle et la durée, et « en cours » indique où on s'est arrêté.
