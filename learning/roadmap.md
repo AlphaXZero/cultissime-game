@@ -27,11 +27,11 @@ Décidé le 22 décembre 2026 : **tout ce que Cultissime utilisera est vu ici d'
 | 8 | Base de données : SQL, PostgreSQL, SeaORM | salon de discussion : historique | 5 | 5 |
 | 9 | Comptes et sécurité | salon de discussion : connexion | 3 | 7 |
 | 10 | Interface Vue + TypeScript branchée sur Rust | salon de discussion : vrai client | 3 | 4, 6 |
-| 11 | Qualité et outillage | salon de discussion : tests et CI | 2 | 0 |
+| 11 | Qualité, CI et CD | salon de discussion : tests, CI, déploiement | 3 | 0 |
 
 Environ 40 séances après le plan, à prendre comme un ordre de grandeur.
 
-À la fin de la phase 11, j'écris la spécification de Cultissime (`docs/SPEC.md`), puis je commence l'étape 2 de `docs/analysis.md`.
+À la fin de la phase 11, j'écris la spécification de Cultissime (`docs/SPEC.md`) et j'apprends GitHub Issues et GitHub Project en même temps (voir la dernière section). Ensuite, je commence l'étape 2 de `docs/analysis.md`.
 
 ## Phase 1 : conception orientée objet (5 séances)
 
@@ -177,16 +177,19 @@ Je connais déjà un peu Vue. Cette phase porte seulement sur le lien avec Rust.
 - **Pratique** : le vrai client du salon de discussion, à la place de la page HTML minimale.
 - **Acquis si** : un message ajouté côté Rust se reflète côté TypeScript sans que je cherche longtemps où.
 
-## Phase 11 : qualité et outillage (2 séances)
+## Phase 11 : qualité, CI et CD (3 séances)
 
-- **Sert déjà** : tests (semaine 5), Clippy, `cargo fmt`.
+Claude doit m'apprendre à écrire une CI et une CD moi-même, pas seulement les mettre en place.
+
+- **Sert déjà** : tests (semaine 5), Clippy, `cargo fmt`, Docker Compose (phase 8).
 - **Nouveau** :
   - tests d'intégration dans `tests/` ;
   - tester un *handler* Axum ;
   - une crate bibliothèque et une crate exécutable dans le même projet ;
-  - GitHub Actions : `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`, comme dans `CONTRIBUTING.md`.
-- **Pratique** : sur le salon de discussion, dans un dépôt d'essai si je veux voir la CI tourner sur GitHub (à décider).
-- **Acquis si** : la CI passe, et je sais lire un échec de la CI.
+  - **CI** (intégration continue) avec GitHub Actions : un *workflow*, ses *jobs* et ses *steps*, le cache de Cargo, et lire un échec. On y lance `cargo fmt --check`, `cargo clippy -- -D warnings` et `cargo test`, comme dans `CONTRIBUTING.md`, puis les vérifications du client Vue ;
+  - **CD** (déploiement continu) : construire une image Docker du serveur, puis la déployer automatiquement quand `main` bouge. Les secrets de déploiement vont dans GitHub, jamais dans le code. L'hébergeur est à choisir à ce moment-là (voir `TODO.md`).
+- **Pratique** : sur le salon de discussion, dans un dépôt d'essai séparé, jamais celui de Cultissime. Le code reste dans `learning/exercises/`, et seul ce dépôt d'essai va sur GitHub (à décider en début de phase).
+- **Acquis si** : j'écris seul le *workflow* de CI, je comprends pourquoi un échec arrive, et une modification poussée sur le dépôt d'essai se retrouve déployée sans que j'intervienne.
 
 ## Ce que chaque étape de Cultissime réutilise
 
@@ -200,3 +203,15 @@ Je connais déjà un peu Vue. Cette phase porte seulement sur le lien avec Rust.
 | 7. Comptes | 9 |
 | 8. Packs et modération | 8, 9 |
 | CI (étape 0) | 11 |
+| CD | 11 |
+
+## Avec la spécification : GitHub Issues et GitHub Project
+
+Au moment d'écrire `docs/SPEC.md`, Claude m'apprend à organiser le travail sur GitHub, directement sur le vrai dépôt de Cultissime, puisqu'il n'y a pas encore de code à protéger.
+
+- une *issue* par tâche, avec des *labels* et un *milestone* par jalon (M0, M1…) ;
+- un GitHub Project en tableau (à faire, en cours, fait), relié aux *issues* ;
+- une Pull Request qui ferme son *issue* avec `Closes #12` ;
+- passer les tâches de `TODO.md` dans les *issues*.
+
+**Acquis si** : je crée seul une *issue*, je la range dans le Project et je la ferme par une Pull Request.

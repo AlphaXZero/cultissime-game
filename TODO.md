@@ -23,7 +23,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Repository layout: `server/` (Cargo) and `client/` (Vue). No Cargo workspace at the repository root: it would capture the projects in `learning/exercises/`
 - [ ] CI on GitHub Actions with the first line of code, plus the Pull Request title check
 - [ ] Create `CHANGELOG.md` with the first merge into `main`
-- [ ] Move the tasks to GitHub Issues and a GitHub Project when the code starts
+- [ ] Move the tasks to GitHub Issues and a GitHub Project while writing the spec; Claude teaches me how (`learning/roadmap.md`, last section)
 - [ ] Choose a licence (not needed for now)
 
 ## 2. Quiz engine in the terminal
@@ -84,7 +84,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 - [ ] Limit players per room and the number of rooms
 - [ ] Make private room codes hard to guess
 - [ ] Logs with `tracing` from the start, to debug the real-time part
-- [ ] Decide where to host the app once version 1 works
+- [ ] Decide where to host the app once version 1 works; CD is learned first on the practice chat server (`learning/roadmap.md`, phase 11)
 
 ## Portfolio, at the end
 
