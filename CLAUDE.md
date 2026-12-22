@@ -22,6 +22,8 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - I don't always use the right words (e.g. « réattribution » for a new `let`): correct my vocabulary each time, briefly.
 - Words I keep on purpose, don't correct them: « redéclarer » for a new `let` (shadowing).
 - Short variable names are fine in my exercises: don't flag them.
+- Use the Rust words in English even when a French one exists (variant, arm, field, shared reference): I like franglais.
+- Since 22 December I name things in English in my exercises: write the imposed `main` of a script with English names.
 - No fixed schedule: it depends on the day.
 - Reference session: 17 December (day 4). Use it as the model for every session:
   1. warm-up: one question on the previous session, one on « À revoir »;
