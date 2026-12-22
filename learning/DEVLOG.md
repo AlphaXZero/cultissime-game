@@ -4,7 +4,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- Rien pour l'instant.
+- Variants qui portent des données : où ranger la donnée (dans le variant, pas dans un field `Option` à côté) et comment elle y entre (`partir` fabrique `OnRoad { delivery_man: ... }`). Compris avec de l'aide dans `pizza` ; à refaire seul au début du jour 14. (22 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -52,6 +52,11 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Renvoyer un `&str` vers un texte fabriqué dans la fonction (`&format!(...)`) : E0515, son propriétaire meurt au `}`. Possible si le texte existe déjà ailleurs : `fn nom(&self) -> &str { &self.nom }`. `String` ou `&str`, c'est propriétaire ou lien, pas modifiable ou non. (22 déc.)
 - Séparer « demander » (`peut_retirer(&self)`) et « faire » (`retirer`) : mon idée, une vraie règle de conception. « Faire et signaler » (`if !ada.retirer(500)`) existe aussi, `Result` en semaine 4. L'important : la règle écrite une seule fois. (22 déc.)
 
+- Un enum de messages sert quand celui qui demande l'action (clavier, réseau) ne peut pas appeler mes méthodes : il envoie une donnée, traitée par un seul `match`. Ce sera le cœur des messages de Cultissime. (22 déc.)
+- `use crate::DeliveryStatus::{Kitchen, OnRoad, Delivered};` permet d'écrire `Kitchen` sans préfixe. Sans lui, `Kitchen =>` serait un nom de variable qui attrape tout : E0170. (22 déc.)
+- Une méthode `as_...` promet un lien vers ce qui existe déjà (`as_str`, `as_bytes`) ; si elle fabrique un `String`, un autre nom (`label`). `to_string` est en pratique celui du trait `Display`. (22 déc.)
+- Clippy `manual_map` : `Some(n) => Some(n), None => None` ouvre le colis pour le refaire pareil ; `self.rating` suffit (un `Option<u8>` est `Copy`). `.map(|n| ...)` : closures, semaine 5. (22 déc.)
+- `(0..=5).contains(&note)` : `contains` demande un `&u8` parce qu'elle lit seulement. Lien lecteur : *shared reference* ; lien éditeur : *mutable reference*. (22 déc.)
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)
@@ -187,3 +192,26 @@ fn payer(self) -> String { format!("Ticket de {}", self.client) }   // commande 
 ```
 **Différence avec Python** : `self` s'écrit aussi, mais le `&` dit comment la méthode reçoit l'objet. Avec un point (`ada.gagner(10)`), Rust ajoute lui-même le `&` ou le `&mut`.
 **Piège** : j'ai cru que `j.score += 10` marchait sans `mut` (« la taille ne change pas »), puis qu'un appel de méthode `&mut self` aussi : deux fois sans `let mut`. J'ai dit que `Point { x: i32, y: i32 }` était moved « parce qu'il peut grandir » : il lui manque `derive(Copy)`. `{:.2}` recopié sur un texte l'a coupé. `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`. Le 22 déc., `virer` recopiait la vérification de `retirer` avec `>= autre.solde` au lieu de `>= montant` : invisible avec mes valeurs, et en `i32` le solde passait en négatif sans bruit. Corrigé en réutilisant `retirer`, avec un `u32`.
+
+## 14. Enums et `match` (22 déc.)
+**En bref** : avec mes mots, un enum évite les fautes de frappe, et toute valeur hors de la liste est refusée ; si on ajoute un variant, chaque `match` qui ne le traite pas ne compile plus (ce n'est pas une panic). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'une question : un nouveau variant y passe en silence. Un variant peut porter ses données, rangées dans l'état lui-même.
+```rust
+enum DeliveryStatus { Kitchen, OnRoad { delivery_man: String }, Delivered }
+match self.delivery_status {
+    Kitchen | OnRoad { .. } => false,                    // | : plusieurs variants ; .. : fields ignorés
+    Delivered => { self.rating = Some(note); true }      // plusieurs lignes : des accolades
+}
+```
+**Différence avec Python** : le `match` de Python ne dit rien si aucun `case` ne correspond, et `etat = "bloque"` accepte n'importe quel texte.
+**Piège** : j'ai cru que `self.etat == Etat::Bloque` compilait sans `derive(PartialEq)` (E0369), et qu'ajouter `Suspendu` casserait aussi le `==` : il passe en silence. Dans `compte_etat`, `!= Etat::Bloque` laissait retirer un compte clôturé, et mon `match` finissait par `;` : sa valeur était jetée. Dans `noter`, `OnRoad { delivery_man: String::new }` : à gauche de `=>`, on sort les valeurs, on n'en donne pas.
+
+## 15. `Option` : pas de `null` (22 déc.)
+**En bref** : avec mes mots, en Python `moyenne(300, 3)` renvoie un `int` et `moyenne(0, 0)` un `None` ; en Rust, c'est toujours un `Option<u32>`, qu'il faut ouvrir avec un `match` qui fait quelque chose dans les deux cas. « Peut-être rien » est écrit dans le type : on ne peut pas l'oublier.
+```rust
+match moyenne(300, 3) {
+    Some(m) => println!("{}", m + 1),   // à gauche, Some(m) ouvre le colis
+    None => println!("Aucun dépôt"),
+}
+```
+**Différence avec Python** : `None` peut se glisser dans n'importe quelle variable ; un `Option<u32>` n'est jamais un `u32`.
+**Piège** : j'ai cru que `moyenne(300, 3) + 1` donnait 101 (E0369 : on n'ajoute rien à un colis). Puis `Some(0)` au départ pour « aucun retrait » : le `0` déguisé, et Léo affichait « Dernier retrait : 0 € ». Et `Some(delivery_man)` dans un `format!` emballait au lieu d'ouvrir.

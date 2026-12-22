@@ -21,7 +21,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 
 - `score = 20;` **réassigne** (il faut `mut`). `let score = 20;` crée une **nouvelle** variable qui cache l'ancienne (shadowing), **sans la libérer** : elle vit jusqu'au `}` de son bloc. Un `let`, une case.
 - `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
-- `read_line` **garde le `\n`** et **ajoute** à la fin du `String` : `trim()` avant `parse()` **et avant de comparer**, et un `String` neuf à chaque tour de boucle.
 - Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, pas un nombre en dur.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
 - Une fonction peut renvoyer **une autre valeur** que celle reçue (`to_uppercase()` en fabrique une neuve) : la reçue est libérée à la fin de la fonction.
@@ -35,7 +34,8 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui.
 - Une référence n'est pas « libérée » : **le prêt se termine**. Seul un propriétaire libère.
 - Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
-- Paramètre texte qu'on lit seulement : **`&str`**, qui accepte un `&String`, un `"texte"` et une slice.
 - Modifier un champ, ou appeler une méthode `&mut self` : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel.
-- Avant d'appeler une méthode, lire son `self` : `&self` lit, `&mut self` modifie, `self` prend l'instance (inutilisable après).
 - Une règle (« le solde suffit-il ? ») s'écrit **une seule fois** : `virer` réutilise `retirer`, sinon une des deux copies finit fausse.
+- **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
+- À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.
+- « Aucun » s'écrit **`None`**, jamais `0` ni `Some(0)`. Une donnée qui n'existe que dans un état va **dans son variant**, pas dans un field `Option` à côté.

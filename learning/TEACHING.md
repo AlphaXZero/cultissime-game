@@ -5,9 +5,6 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 
 ## Ce qui marche
 
-- Parier avant de lancer le code : mes erreurs de prévision deviennent les « Piège » du devlog. (16-17 déc.)
-- Les bugs réalistes : la taxe appliquée deux fois, `1..5` qui s'arrête à 4. (17 déc.)
-- Rustlings, et des séances d'environ 1 h. Plus long ne me gêne pas si la séance est bonne. (16-18 déc.)
 - Après une mauvaise prévision, une autre explication et un nouvel exemple : le `if` sans `else` est passé au deuxième essai. (17 déc.)
 - Un bug réaliste que je trouve moi-même en affichant la variable : `read_line` qui donne `"5\n8\n"`. (18 déc.)
 - Un dessin de la mémoire pour répondre à ma question sur le coût de `trim()`. (18 déc.)
@@ -16,12 +13,10 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une preuve tirée de mon propre code (la ligne `let input = input.trim();` du quiz), l'image du surligneur, puis le programme cassé E0597 : le shadowing en mémoire est passé au 2e essai. (19 déc.)
 - Le schéma Python et Rust côte à côte pour le move : « très bonne explication ». (19 déc.)
 - Un script qui fait retomber dans un ancien piège (`let` dans une boucle) : réparé grâce à mon propre piège du 16 déc. dans le devlog. (19 déc.)
-- Mon retour sur le jour 7 : « très bien, j'ai bien compris », malgré un endroit bruyant. (19 déc.)
 - E0597 enfin compris en lisant les flèches du message, avec l'image du lien de partage et la table `to_uppercase()` / `trim()` reliée à mon piège de `crier`. (20 déc.)
 - Une seule question pour classer les types (« possède-t-il quelque chose ailleurs ? »), appliquée à des types jamais vus (tableau, `Vec`) : prévision juste. (20 déc.)
 - Le bug réaliste du `.clone()` qui fait taire E0382 et perd le badge : prévu juste, puis corrigé seul. (20 déc.)
 - Une seule vérification en 3 étapes pour la notion du jour, « refaire » dans Rustlings (`move_semantics2`). (20 déc.)
-- Mon retour sur le jour 8 : « très bonne séance, j'ai appris beaucoup de trucs », même si c'est encore difficile à utiliser. (20 déc.)
 - L'image du lien de partage, lecteur ou éditeur, reprise de E0597 : `&` et `&mut` validés dans la même séance. (20 déc. après-midi)
 - Après chaque mauvaise prévision, un nouvel exemple : trois fois, la suivante était juste. (20 déc. après-midi)
 - Un « avant / après » où j'ai prévu exactement le résultat de Python : la différence est devenue claire. (20 déc. après-midi)
@@ -43,6 +38,10 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Un cas limite à tester (Ada 10 €, virer 50) au lieu de la correction : j'ai trouvé et corrigé le bug moi-même. (22 déc.)
 - Lancer moi-même le code d'un pari (`banque_bug`). (21 déc. soir)
 - Mon retour sur le jour 12 : « très bonne séance, j'ai beaucoup aimé » ; le `main` donné, avec tout le reste à écrire, était « très chouette ». (22 déc.)
+- Le vrai message après chaque pari : après le mauvais pari sur `Suspendu`, celui sur `Livraison` (`match` contre `==`) était juste. (22 déc.)
+- L'image du colis pour `Option`, puis une question concrète sur les types (« `int` ou `None` en Python, et en Rust ? ») quand mon explication restait vague. (22 déc.)
+- Le trajet de `"Léo"` dessiné de `main` à `as_str`, avec le tuple Python : « omg j'ai compris pourquoi ça marche ». (22 déc.)
+- Mon retour sur le jour 13 : « très bon cours, j'aime bien » ; je voudrais plus d'exercices sur les enums. (22 déc.)
 
 ## Ce qui ne marche pas
 
@@ -69,6 +68,9 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une consigne qui laisse éviter la notion : `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`. (21 déc. après-midi)
 - Me redemander d'expliquer chaque `&` alors que je venais de les choisir juste dans trois scripts : « j'ai déjà expliqué 10 fois ». Quand mon code montre déjà le critère, il est validé. (22 déc.)
 - M'expliquer `\n` : je le connais depuis Python. (21 déc. soir)
+- Une consigne ambiguë (« dernier retrait » lu comme « retrait final ») : j'ai vidé et clôturé le compte. (22 déc.)
+- Le script « refaire seul » demandait les variants avec données, vus une seule fois dans un pari : il m'a fallu cinq aides. (22 déc.)
+- Claude a dit « variante » et donné un `main` aux noms français, alors que je veux les termes et mes noms en anglais. (22 déc.)
 
 ## À essayer
 
@@ -80,3 +82,5 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Dire « au total » ou « en même temps » dans les questions sur la mémoire. (19 déc.)
 - Une pause proposée à 45 min n'a pas été prise : la proposer, sans insister. (21 déc. soir)
 - Semaine 3 : continuer les `main` imposés dans les consignes, et des questions de conception comme « demander ou faire » que j'ai soulevée seul. (22 déc.)
+- Pratiquer une notion dans un script guidé avant de la mettre dans le script « refaire seul ». (22 déc.)
+- Plus de petits scripts sur les enums, qui reviennent aux jours suivants, pas seulement le jour où on les voit. (22 déc.)

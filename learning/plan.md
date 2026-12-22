@@ -22,7 +22,7 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 
-**Temps d'étude : 13 h 10** au 22 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre ; prochain palier : 20 h.
+**Temps d'étude : 16 h 31** au 22 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre ; prochain palier : 20 h.
 
 Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
 
@@ -123,8 +123,8 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 
 | Fait | Prévu | Fait le | Objectif | Livre | Pratique | Acquis si tu sais… |
 |---|---|---|---|---|---|---|
-| [ ] | Lun 28 déc. | | Enums et `Option` | 6.1 | Début de RL `08` | dire pourquoi Rust n'a pas de `null` |
-| [ ] | Mar 29 | | `match`, `if let`, `let...else` | 6.2, 6.3 | Fin de RL `08` ; script : calculatrice | traiter tous les cas d'un enum |
+| [x] | Lun 28 déc. | 22 déc. (3 h 21, de 9 h 03 à 10 h 19 puis de 18 h 36 à 20 h 41, sans la pause) ; RL `08` fini ; scripts compte_etat et pizza ; premier `match` avancé du jour 14 ; variants avec données à revoir | Enums et `Option` | 6.1 | Début de RL `08` | dire pourquoi Rust n'a pas de `null` |
+| [ ] | Mar 29 | | `match`, `if let`, `let...else` | 6.2, 6.3 | D'abord 2 ou 3 petits scripts sur les variants avec données (RL `08` est déjà fini) ; script : calculatrice | traiter tous les cas d'un enum |
 | [ ] | Mer 30 | | Listes avec `Vec` | 8.1 | Script : moyenne, minimum et maximum de notes | parcourir et modifier une liste |
 | [ ] | Jeu 31 | | Textes | 8.2 | RL `09` | dire pourquoi `texte[0]` ne marche pas |
 | | Ven 1 janv. | | *Repos* | | | |
