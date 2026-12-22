@@ -73,6 +73,14 @@ Each session may start in a new conversation: nothing said only in the chat surv
 5. If the conversation covered more than its title says, rename it again.
 6. Commit, after checking `git status`, then push `dev` if it only holds docs and notes.
 
+**Once a week**, at the Sunday review session (or the first session after it), about 10 minutes:
+
+1. Read all of `learning/TEACHING.md`, my profile in this file, and the week's traces: « Piège » and « À revoir » in `learning/DEVLOG.md`, « Fait le » in `learning/plan.md`.
+2. Look for what repeats across sessions: the same mistake on several days, an « À essayer » never applied or that did not work, a method that always works, an « À revoir » that lingers.
+3. Move lasting preferences to my profile, remove from `TEACHING.md` what has become a habit, merge duplicates. Keep my quoted words and the dates. Only edit `TEACHING.md` and my profile: the devlog and the cheat sheet are read, not rewritten.
+4. Show me three or four findings, not a summary of each session. Ask me to settle any contradiction.
+5. Commit it on its own (`docs: review teaching notes`).
+
 ## Right now: learning, before any project code
 
 I follow `learning/plan.md` from 15 December 2026 to 17 January 2027, then `learning/roadmap.md`: everything Cultissime will use is learned there first, on practice projects. Its rules apply too: build on an existing project, never re-teach a validated notion. A session lasts about 2 h, breaks not counted. Two hours a day is a minimum I aim for, not a cap: I can do more than one session a day.
