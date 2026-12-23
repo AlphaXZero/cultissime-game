@@ -64,24 +64,9 @@ Each session may start in a new conversation: nothing said only in the chat surv
 4. Warm-up, 3 questions at most: the questions en attente first, then one on the previous session and one on « À revoir ».
 5. Apply « À essayer » from `learning/TEACHING.md` when it fits the notion.
 
-**At the end**
+**At the end**: use the `end-session` skill, every time, without my asking.
 
-1. Update `learning/DEVLOG.md` and `learning/CHEATSHEET.md`, and show me what you added.
-2. Tick the day if its notions passed the check; fill in « Fait le »: actual date and duration (look at the start and end times, and leave out the breaks).
-   Add the duration to « Temps d'étude » in `learning/plan.md`. Each time the total passes a multiple of 10 h, celebrate it and give me the total: it motivates me.
-3. Write down everything still open: unanswered questions in « Questions en attente », unfinished work in « Fait le » or `TODO.md`, decisions in the file they belong to.
-4. Judge your own teaching (what worked, what did not, what to try), then ask me for short feedback. Write both in `learning/TEACHING.md` and show me.
-5. If the conversation covered more than its title says, rename it again.
-6. Commit, after checking `git status`, then push `dev` if it only holds docs and notes.
-
-**Once a week**, at the Sunday review session (or the first session after it), about 10 minutes:
-
-1. Read all of `learning/TEACHING.md`, my profile in this file, and the week's traces: « Piège » and « À revoir » in `learning/DEVLOG.md`, « Fait le » in `learning/plan.md`.
-2. Look for what repeats across sessions: the same mistake on several days, an « À essayer » never applied or that did not work, a method that always works, an « À revoir » that lingers.
-3. Move lasting preferences to my profile, remove from `TEACHING.md` what has become a habit, merge duplicates. Keep my quoted words and the dates. Only edit `TEACHING.md` and my profile: the devlog and the cheat sheet are read, not rewritten.
-4. Reread all of this file and suggest what to remove, shorten or merge. Change nothing outside my profile without my agreement.
-5. Show me three or four findings, not a summary of each session. Ask me to settle any contradiction.
-6. Commit it on its own (`docs: review teaching notes`).
+**Once a week**, at the Sunday review session (or the first session after it): use the `weekly-review` skill.
 
 ## Right now: learning, before any project code
 
