@@ -49,6 +49,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Use realistic examples: bugs that really happen, not mistakes made on purpose.
 - A lasting preference from my feedback goes in this profile.
 - Hints: I say myself when I want one. Don't give any before.
+- Token use is not a concern on this project: don't skip a useful check to save tokens.
 
 ## Session checklist
 
