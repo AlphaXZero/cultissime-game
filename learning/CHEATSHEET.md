@@ -17,9 +17,8 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 
 ## À ne pas oublier
 
-- `score = 20;` **réassigne** (il faut `mut`). `let score = 20;` crée une **nouvelle** variable qui cache l'ancienne (shadowing), **sans la libérer** : elle vit jusqu'au `}` de son bloc. Un `let`, une case.
-- `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
-- Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, pas un nombre en dur.
+- Pas de ternaire : `let x = if ... { } else { };`. **Chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
+- Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, dernier indice `len() - 1`.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
 - Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie. **Sauf une struct** : jamais `Copy` toute seule, il faut `#[derive(Clone, Copy)]`.
 - `.clone()` seulement si je **donne** la valeur **et** que j'ai encore besoin de l'original. Un clone qui fait taire E0382 cache souvent un bug.
@@ -28,7 +27,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux. Un prêt dure jusqu'à sa **dernière utilisation**.
 - Ça compte aussi **dans un seul appel** : `r.agrandir_comme(&r)` avec `&mut self`, ce sont deux liens sur `r` (E0502 ; deux `&mut` : E0499).
 - `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui.
-- Une référence n'est pas « libérée » : **le prêt se termine**. Seul un propriétaire libère.
 - Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
 - Modifier un champ, ou appeler une méthode `&mut self` : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel.
 - Une règle (« le solde suffit-il ? ») s'écrit **une seule fois** : `virer` réutilise `retirer`, sinon une des deux copies finit fausse.
@@ -39,3 +37,8 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Sortir un `String` d'un variant derrière `&self` : `match &self.status` (sinon E0507). Un nombre est copié, pas besoin de `&`.
 - **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return`, `continue`, `break`). Valeur de remplacement : `match`.
 - `0` est la valeur du **bloc** ; `return 0;` quitte **toute la fonction**, pas seulement la boucle (`break`).
+- `for x in liste` **prend** la liste, `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
+- `liste[i]` **panique** si `i` n'existe pas ; `liste.get(i)` et `get_mut(i)` donnent un `Option`. Un indice est un `usize`.
+- `liste[0]` sur des `String` : E0507, **pas de trou** dans une liste. `&liste[0]`, `.clone()` ou `.remove(0)`.
+- Deux questions indépendantes (min **et** max) : deux `if`, pas un `else if`.
+- Un nouveau variant : penser aussi à la **conversion depuis le texte** (`match` avec `_`), que le compilateur ne signale pas.

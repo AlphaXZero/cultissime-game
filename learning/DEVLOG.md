@@ -4,7 +4,9 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- `let...else` : validé, mais après trois mauvais paris le même jour. À refaire à froid dans `calculator`, au début de la prochaine séance (consigne dans `plan.md`). (23 déc.)
+- `let...else` : dans `calculator`, j'ai dû relire la conversation de la veille pour retrouver `let Some(op) = ...` ; juste ensuite dans `quests`. À refaire à froid un autre jour. (23 déc.)
+- Refusé par le compilateur ou panic au lancement ? Je trouve la cause, mais pas toujours le moment : `scores[scores.len()]` compile, `let winner = players[0];` (un `String`) non. (23 déc.)
+- `u8` et débordement : j'ai prévu « terminée » pour 30 + 250, c'est une panic. À refaire sur un autre exemple. (23 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -24,7 +26,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Valeur en dur (*hardcoded*) : lui donner un nom quand elle revient à plusieurs endroits ou que son sens n'est pas évident. Le `5` écrit trois fois dans le quiz. (19 déc.)
 - `trim()` renvoie un `&str`, un lien vers une partie du `String`, sans copie. Le lien doit servir avant que le `String` soit libéré, sinon E0597 *does not live long enough*. Compris le 20 déc. en lisant les flèches du message ; deux corrections : copier (`String::from(texte.trim())`) ou garder le `String` vivant. Emprunts : jour 9. (18-20 déc.)
 - Tableau : `[12, 15, 9]` ou `[valeur; nombre]`, nombre connu à la compilation. `t.len()`, `t[i]` avec un indice `usize` qui part de 0, pas d'indice négatif. (20 déc.)
-- `Vec` : liste qui peut grandir. `vec![...]`, `Vec::from(a)` (comme `list(a)`), `.push(x)`. `vec![a]` donne une liste d'un seul élément, le tableau entier. Semaine 3. (20 déc.)
+- `Vec::from(a)` : une liste à partir d'un tableau (comme `list(a)`) ; `vec![a]` donne une liste d'un seul élément, le tableau entier. (20 déc.)
 - Un type commence par une majuscule (`Vec`), une variable est en minuscules (`vec`), la macro a un `!` (`vec!`). (20 déc.)
 - `println!("{}", manche + 1)` : une expression après la virgule ; entre les accolades, un nom seulement. (20 déc.)
 - Clippy `needless_range_loop` : `for i in 0..t.len()` avec `t[i]` ; il propose `.enumerate()`, semaine 5. (20 déc.)
@@ -59,6 +61,9 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `match` sur un texte : `"o" => ...`, et `_` pour tout le reste, obligatoire car il existe une infinité de textes. À éviter sur mes propres enums : un nouveau variant y tomberait en silence. (23 déc.)
 - `for code in codes` parcourt directement un tableau, sans indice ; `continue` passe au tour suivant, comme en Python. (23 déc.)
 - `let n = if let Some(n) = note { n } else { 0 };` : ici le `else` donne une valeur. Clippy propose `.unwrap_or_default()`, semaine 4. (23 déc.)
+- `liste.last()` : le dernier élément, dans un `Option`. Le min et le max existent aussi, avec les itérateurs, semaine 5. (23 déc.)
+- Pas de ternaire en Rust : `let s = if a { x } else { y };`. (23 déc.)
+- Un `u8` à la place d'un `u32` n'a rien économisé dans `Quest` : 32 octets dans les deux cas, car Rust arrondit la taille d'une struct. Utile dans une grande liste de nombres. (23 déc.)
 - `(0..=5).contains(&note)` : `contains` demande un `&u8` parce qu'elle lit seulement. Lien lecteur : *shared reference* ; lien éditeur : *mutable reference*. (22 déc.)
 ---
 
@@ -206,7 +211,7 @@ match self.delivery_status {
 }
 ```
 **Différence avec Python** : le `match` de Python ne dit rien si aucun `case` ne correspond, et `etat = "bloque"` accepte n'importe quel texte.
-**Piège** : j'ai cru que `self.etat == Etat::Bloque` compilait sans `derive(PartialEq)` (E0369), et qu'ajouter `Suspendu` casserait aussi le `==` : il passe en silence. Dans `compte_etat`, `!= Etat::Bloque` laissait retirer un compte clôturé, et mon `match` finissait par `;` : sa valeur était jetée. Dans `noter`, `OnRoad { delivery_man: String::new }` : à gauche de `=>`, on sort les valeurs, on n'en donne pas. Le 23 déc., j'ai prévu 80 pour un `match` dont l'arm `None` était un `println!` : tous les arms doivent donner le même type (E0308). Et dans `parking`, j'ai gardé un field `plate` à côté du variant, en `Option` puis en `String` : toujours vide, jamais lu.
+**Piège** : j'ai cru que `self.etat == Etat::Bloque` compilait sans `derive(PartialEq)` (E0369), et qu'ajouter `Suspendu` casserait aussi le `==` : il passe en silence. Dans `compte_etat`, `!= Etat::Bloque` laissait retirer un compte clôturé, et mon `match` finissait par `;` : sa valeur était jetée. Dans `noter`, `OnRoad { delivery_man: String::new }` : à gauche de `=>`, on sort les valeurs, on n'en donne pas. Le 23 déc., j'ai prévu 80 pour un `match` dont l'arm `None` était un `println!` : tous les arms doivent donner le même type (E0308). Et dans `parking`, j'ai gardé un field `plate` à côté du variant, en `Option` puis en `String` : toujours vide, jamais lu. Pour ajouter `Modulo` à `calculator`, j'ai oublié `parse_operator` : son `match` porte sur un texte, avec `_`, donc `%` restait « inconnu ». Seul indice : l'avertissement *variant is never constructed*.
 
 ## 15. `Option` : pas de `null` (22 déc.)
 **En bref** : avec mes mots, en Python `moyenne(300, 3)` renvoie un `int` et `moyenne(0, 0)` un `None` ; en Rust, c'est toujours un `Option<u32>`, qu'il faut ouvrir avec un `match` qui fait quelque chose dans les deux cas. « Peut-être rien » est écrit dans le type : on ne peut pas l'oublier.
@@ -230,3 +235,13 @@ let Some(n) = discount(code) else {
 ```
 **Différence avec Python** : `if note is None: return` ; un `return` oublié y passe inaperçu.
 **Piège** : j'ai cru qu'un `else` sans `return` compilait et risquait une panic, que `else { 0 }` donnait 0 à `n`, et que `continue` ne compilait pas. `0` est la valeur du bloc, `return 0;` quitte toute la fonction, même ce qui suit la boucle. Débloqué en partant du `match` : l'arm `None` devient le `else`.
+
+## 17. `Vec` : les listes (23 déc.)
+**En bref** : une liste qui peut grandir, avec des éléments du même type. Avec mes mots : `for x in liste`, on perd la liste après ; `for x in &liste`, `x` est seulement lu ; `for x in &mut liste`, `x` est un `&mut i32`, il faut `*` pour accéder à sa valeur et la modifier. Un indice est un `usize`. `liste[i]` panique s'il n'existe pas, `liste.get(i)` et `liste.get_mut(i)` donnent un `Option`. En paramètre : `&[i32]` pour lire, `&mut [i32]` pour modifier les éléments.
+```rust
+for i in li { *i += num; }              // li: &mut [i32]
+self.quests.push(Quest { title: String::from(title), status: QuestStatus::ToBegin });
+let Some(quest) = self.quests.get_mut(index) else { return; };   // quest : lien dans la liste
+```
+**Différence avec Python** : `for s in scores: s += 1` n'y change pas la liste, et `for` n'y prend jamais la liste.
+**Piège** : j'ai cru que `scores.len()` marchait après `for score in scores` (E0382, moved dans la boucle). J'ai écrit `for i in &mut li` alors que `li` était déjà un `&mut` : `&mut &mut Vec<i32>` ne se parcourt pas (E0277). `let winner = players[0];` sur des `String` : E0507, `&players[0]`, `.clone()` ou `.remove(0)`. Et dans `stats`, un `else if` entre max et min : sur une liste croissante, le min n'était jamais lu et restait à 1000.

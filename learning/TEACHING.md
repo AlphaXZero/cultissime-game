@@ -47,6 +47,9 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Ajouter un variant à mon propre script (`Paused`) comme pari : tout juste, avec mes mots. (23 déc.)
 - Pour `let...else`, après trois mauvais paris : écrire d'abord le `match`, puis le transformer. Réussi du premier coup. (23 déc.)
 - Mon retour sur le jour 14 : « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; la calculatrice « a l'air vraiment super chouette ». (23 déc.)
+- Mon retour sur le jour 15 : « trop bien », `quests` est « mon exo préféré je pense » ; assembler `&mut self`, `push`, une struct et un enum, « c'est tellement cool ». Un `main` de jeu et la sortie attendue, tout le reste à concevoir. (23 déc.)
+- Un cas limite réaliste (les notes d'un élève qui progresse) : bug du `else if` trouvé et corrigé tout de suite. (23 déc.)
+- Trier les erreurs du compilateur (normales, faciles, bloquante) et poser une question sur le type de `li` : j'ai trouvé seul, même l'erreur suivante. (23 déc.)
 
 ## Ce qui ne marche pas
 
@@ -79,6 +82,10 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - `if let` et `let...else` le même jour, avec leurs `else` qui se ressemblent : « wow c'est compliqué », « je n'ai pas tout compris ». (23 déc.)
 - Encore une consigne qui laisse éviter la notion : `price_to_pay` avec `let...else`, alors que `if let` y est meilleur. (23 déc.)
 - Proposer une pause alors que je venais d'en faire une, et ne pas noter son heure : la durée est estimée. (23 déc.)
+- Me demander de dire quand je pars en pause et quand je reviens. Règle corrigée dans mon profil. (23 déc.)
+- `print_last` pouvait se faire sans `.get()` : la 3e consigne qui laisse éviter la notion. (23 déc.)
+- La consigne de `quests` ne disait pas clairement qu'il fallait deux structs ; et « 20 à 30 min » en ont duré 45. (23 déc.)
+- Critiquer une règle écrite deux fois sans montrer l'autre version : « pas compris, tu voudrais faire comment ? ». (23 déc.)
 
 ## À essayer
 
@@ -94,5 +101,6 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Plus de petits scripts sur les enums, qui reviennent aux jours suivants, pas seulement le jour où on les voit. (22 déc.)
 - Une forme raccourcie : partir de la forme longue que je connais, dès le premier exemple. (23 déc.)
 - Avant de donner un exercice, vérifier qu'une forme déjà connue ne le résout pas aussi bien. (23 déc.)
-- Noter l'heure au début et à la fin de chaque pause. (23 déc.)
+- Mes mauvais paris du jour 15 portent sur le moment, pas sur la cause. Demander à chaque pari : « refusé à la compilation, panic au lancement, ou résultat faux ? » (23 déc.)
+- D'autres scripts comme `quests` : un petit jeu, une liste de structs avec un enum, à prolonger d'une séance à l'autre. (23 déc.)
 - J'ai peur de ne pas pouvoir ressortir toutes les notions pour faire quelque chose (déjà dit au jour 9). Régulièrement, un petit script qui en mélange plusieurs anciennes, d'abord sans notes, puis avec : ce que je dois chercher montre quoi revoir. (23 déc.)
