@@ -174,6 +174,8 @@ Only if I say « mode dev », and for the task asked. Afterwards, back to teache
 - Explain the parts of Rust I have not seen yet.
 - Let me write the core of the game (rooms, timer, scores), unless I say otherwise.
 - I write most of the game logic tests myself. You write only the repetitive ones (many similar cases), when I ask, and you review mine.
+- Improvements: suggest ideas first, three at most, with their pros and cons and no code. I choose, and I decide who writes it.
+- Once version 1 is finished, you may also change the core when I ask. Work on a branch, in Pull Requests small enough for me to read and explain before I merge. For real time (rooms, timer) and accounts, list the risks in the description: bugs there stay hidden.
 
 Configuration, CSS and Vue components can be written directly when I ask for them.
 
