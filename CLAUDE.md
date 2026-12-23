@@ -78,8 +78,9 @@ Each session may start in a new conversation: nothing said only in the chat surv
 1. Read all of `learning/TEACHING.md`, my profile in this file, and the week's traces: « Piège » and « À revoir » in `learning/DEVLOG.md`, « Fait le » in `learning/plan.md`.
 2. Look for what repeats across sessions: the same mistake on several days, an « À essayer » never applied or that did not work, a method that always works, an « À revoir » that lingers.
 3. Move lasting preferences to my profile, remove from `TEACHING.md` what has become a habit, merge duplicates. Keep my quoted words and the dates. Only edit `TEACHING.md` and my profile: the devlog and the cheat sheet are read, not rewritten.
-4. Show me three or four findings, not a summary of each session. Ask me to settle any contradiction.
-5. Commit it on its own (`docs: review teaching notes`).
+4. Reread all of this file and suggest what to remove, shorten or merge. Change nothing outside my profile without my agreement.
+5. Show me three or four findings, not a summary of each session. Ask me to settle any contradiction.
+6. Commit it on its own (`docs: review teaching notes`).
 
 ## Right now: learning, before any project code
 
