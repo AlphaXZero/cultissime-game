@@ -95,3 +95,4 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une forme raccourcie : partir de la forme longue que je connais, dès le premier exemple. (23 déc.)
 - Avant de donner un exercice, vérifier qu'une forme déjà connue ne le résout pas aussi bien. (23 déc.)
 - Noter l'heure au début et à la fin de chaque pause. (23 déc.)
+- J'ai peur de ne pas pouvoir ressortir toutes les notions pour faire quelque chose (déjà dit au jour 9). Régulièrement, un petit script qui en mélange plusieurs anciennes, d'abord sans notes, puis avec : ce que je dois chercher montre quoi revoir. (23 déc.)
