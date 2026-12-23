@@ -4,7 +4,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- Variants qui portent des données : où ranger la donnée (dans le variant, pas dans un field `Option` à côté) et comment elle y entre (`partir` fabrique `OnRoad { delivery_man: ... }`). Compris avec de l'aide dans `pizza` ; à refaire seul au début du jour 14. (22 déc.)
+- `let...else` : validé, mais après trois mauvais paris le même jour. À refaire à froid dans `calculator`, au début de la prochaine séance (consigne dans `plan.md`). (23 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -56,6 +56,9 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `use crate::DeliveryStatus::{Kitchen, OnRoad, Delivered};` permet d'écrire `Kitchen` sans préfixe. Sans lui, `Kitchen =>` serait un nom de variable qui attrape tout : E0170. (22 déc.)
 - Une méthode `as_...` promet un lien vers ce qui existe déjà (`as_str`, `as_bytes`) ; si elle fabrique un `String`, un autre nom (`label`). `to_string` est en pratique celui du trait `Display`. (22 déc.)
 - Clippy `manual_map` : `Some(n) => Some(n), None => None` ouvre le colis pour le refaire pareil ; `self.rating` suffit (un `Option<u8>` est `Copy`). `.map(|n| ...)` : closures, semaine 5. (22 déc.)
+- `match` sur un texte : `"o" => ...`, et `_` pour tout le reste, obligatoire car il existe une infinité de textes. À éviter sur mes propres enums : un nouveau variant y tomberait en silence. (23 déc.)
+- `for code in codes` parcourt directement un tableau, sans indice ; `continue` passe au tour suivant, comme en Python. (23 déc.)
+- `let n = if let Some(n) = note { n } else { 0 };` : ici le `else` donne une valeur. Clippy propose `.unwrap_or_default()`, semaine 4. (23 déc.)
 - `(0..=5).contains(&note)` : `contains` demande un `&u8` parce qu'elle lit seulement. Lien lecteur : *shared reference* ; lien éditeur : *mutable reference*. (22 déc.)
 ---
 
@@ -193,8 +196,8 @@ fn payer(self) -> String { format!("Ticket de {}", self.client) }   // commande 
 **Différence avec Python** : `self` s'écrit aussi, mais le `&` dit comment la méthode reçoit l'objet. Avec un point (`ada.gagner(10)`), Rust ajoute lui-même le `&` ou le `&mut`.
 **Piège** : j'ai cru que `j.score += 10` marchait sans `mut` (« la taille ne change pas »), puis qu'un appel de méthode `&mut self` aussi : deux fois sans `let mut`. J'ai dit que `Point { x: i32, y: i32 }` était moved « parce qu'il peut grandir » : il lui manque `derive(Copy)`. `{:.2}` recopié sur un texte l'a coupé. `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`. Le 22 déc., `virer` recopiait la vérification de `retirer` avec `>= autre.solde` au lieu de `>= montant` : invisible avec mes valeurs, et en `i32` le solde passait en négatif sans bruit. Corrigé en réutilisant `retirer`, avec un `u32`.
 
-## 14. Enums et `match` (22 déc.)
-**En bref** : avec mes mots, un enum évite les fautes de frappe, et toute valeur hors de la liste est refusée ; si on ajoute un variant, chaque `match` qui ne le traite pas ne compile plus (ce n'est pas une panic). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'une question : un nouveau variant y passe en silence. Un variant peut porter ses données, rangées dans l'état lui-même.
+## 14. Enums et `match` (22-23 déc.)
+**En bref** : avec mes mots, un enum évite les fautes de frappe, et toute valeur hors de la liste est refusée ; si on ajoute un variant, chaque `match` qui ne le traite pas ne compile plus (ce n'est pas une panic). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'une question : un nouveau variant y passe en silence. Un variant peut porter ses données, rangées dans l'état lui-même. Les sortir suit la règle habituelle : `Copy` (un `u32`), copiées ; un `String`, moved, donc interdit derrière `&self` (E0507) : j'écris `match &self.status`.
 ```rust
 enum DeliveryStatus { Kitchen, OnRoad { delivery_man: String }, Delivered }
 match self.delivery_status {
@@ -203,7 +206,7 @@ match self.delivery_status {
 }
 ```
 **Différence avec Python** : le `match` de Python ne dit rien si aucun `case` ne correspond, et `etat = "bloque"` accepte n'importe quel texte.
-**Piège** : j'ai cru que `self.etat == Etat::Bloque` compilait sans `derive(PartialEq)` (E0369), et qu'ajouter `Suspendu` casserait aussi le `==` : il passe en silence. Dans `compte_etat`, `!= Etat::Bloque` laissait retirer un compte clôturé, et mon `match` finissait par `;` : sa valeur était jetée. Dans `noter`, `OnRoad { delivery_man: String::new }` : à gauche de `=>`, on sort les valeurs, on n'en donne pas.
+**Piège** : j'ai cru que `self.etat == Etat::Bloque` compilait sans `derive(PartialEq)` (E0369), et qu'ajouter `Suspendu` casserait aussi le `==` : il passe en silence. Dans `compte_etat`, `!= Etat::Bloque` laissait retirer un compte clôturé, et mon `match` finissait par `;` : sa valeur était jetée. Dans `noter`, `OnRoad { delivery_man: String::new }` : à gauche de `=>`, on sort les valeurs, on n'en donne pas. Le 23 déc., j'ai prévu 80 pour un `match` dont l'arm `None` était un `println!` : tous les arms doivent donner le même type (E0308). Et dans `parking`, j'ai gardé un field `plate` à côté du variant, en `Option` puis en `String` : toujours vide, jamais lu.
 
 ## 15. `Option` : pas de `null` (22 déc.)
 **En bref** : avec mes mots, en Python `moyenne(300, 3)` renvoie un `int` et `moyenne(0, 0)` un `None` ; en Rust, c'est toujours un `Option<u32>`, qu'il faut ouvrir avec un `match` qui fait quelque chose dans les deux cas. « Peut-être rien » est écrit dans le type : on ne peut pas l'oublier.
@@ -215,3 +218,15 @@ match moyenne(300, 3) {
 ```
 **Différence avec Python** : `None` peut se glisser dans n'importe quelle variable ; un `Option<u32>` n'est jamais un `u32`.
 **Piège** : j'ai cru que `moyenne(300, 3) + 1` donnait 101 (E0369 : on n'ajoute rien à un colis). Puis `Some(0)` au départ pour « aucun retrait » : le `0` déguisé, et Léo affichait « Dernier retrait : 0 € ». Et `Some(delivery_man)` dans un `format!` emballait au lieu d'ouvrir.
+
+## 16. `if let` et `let...else` (23 déc.)
+**En bref** : avec mes mots, `if let` fait « un truc dans un cas, et on s'en fout qu'il y ait d'autres cas » : un nouveau variant y passe en silence, alors que `match` ne compile plus. C'est un vrai `let` : la forme à gauche, la valeur à droite. `let...else` ouvre la valeur pour toute la suite de la fonction ; son `else` doit partir (`return`, `continue`, `break`).
+```rust
+if let DownloadStatus::InProgress { .. } = self.download_status { /* seul cas utile */ }
+let Some(n) = discount(code) else {
+    println!("Code inconnu");
+    return;               // sans lui : E0308, does not diverge
+};                        // ici, n existe
+```
+**Différence avec Python** : `if note is None: return` ; un `return` oublié y passe inaperçu.
+**Piège** : j'ai cru qu'un `else` sans `return` compilait et risquait une panic, que `else { 0 }` donnait 0 à `n`, et que `continue` ne compilait pas. `0` est la valeur du bloc, `return 0;` quitte toute la fonction, même ce qui suit la boucle. Débloqué en partant du `match` : l'arm `None` devient le `else`.

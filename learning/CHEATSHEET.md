@@ -8,8 +8,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 |---|---|
 | `rustup update` | met Rust à jour |
 | `rustc --version` | affiche la version installée |
-| `rustc main.rs` | compile `main.rs` en un exécutable `main` |
-| `./main` | lance l'exécutable `main` du dossier courant (`./` = « ici ») |
 | `cargo new nom` | crée un projet dans le dossier `nom` |
 | `cargo run` | compile si le code a changé, puis lance |
 | `./target/debug/nom` | lance l'exécutable d'un projet Cargo, sans recompiler |
@@ -23,8 +21,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
 - Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, pas un nombre en dur.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
-- Une fonction peut renvoyer **une autre valeur** que celle reçue (`to_uppercase()` en fabrique une neuve) : la reçue est libérée à la fin de la fonction.
-- Récupérer une valeur dans une boucle : `x = f(x);` avec `mut`. Un `let x = f(x);` meurt au `}` du tour.
 - Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie. **Sauf une struct** : jamais `Copy` toute seule, il faut `#[derive(Clone, Copy)]`.
 - `.clone()` seulement si je **donne** la valeur **et** que j'ai encore besoin de l'original. Un clone qui fait taire E0382 cache souvent un bug.
 - Un `&str` (ce que renvoie `trim()`) est un **lien** : il doit servir **avant** que son `String` soit libéré (E0597).
@@ -39,3 +35,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
 - À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.
 - « Aucun » s'écrit **`None`**, jamais `0` ni `Some(0)`. Une donnée qui n'existe que dans un état va **dans son variant**, pas dans un field `Option` à côté.
+- Tous les arms d'un `match` donnent le **même type** : un arm qui finit par `println!` vaut `()`.
+- Sortir un `String` d'un variant derrière `&self` : `match &self.status` (sinon E0507). Un nombre est copié, pas besoin de `&`.
+- **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return`, `continue`, `break`). Valeur de remplacement : `match`.
+- `0` est la valeur du **bloc** ; `return 0;` quitte **toute la fonction**, pas seulement la boucle (`break`).

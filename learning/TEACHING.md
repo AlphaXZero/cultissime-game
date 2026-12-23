@@ -42,6 +42,11 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - L'image du colis pour `Option`, puis une question concrète sur les types (« `int` ou `None` en Python, et en Rust ? ») quand mon explication restait vague. (22 déc.)
 - Le trajet de `"Léo"` dessiné de `main` à `as_str`, avec le tuple Python : « omg j'ai compris pourquoi ça marche ». (22 déc.)
 - Mon retour sur le jour 13 : « très bon cours, j'aime bien » ; je voudrais plus d'exercices sur les enums. (22 déc.)
+- Trois petits scripts enchaînés sur les variants avec données : cinq aides la veille, aucune pour `download`, types compris. (23 déc.)
+- Un cas limite essayé par Claude (`fail` après « terminé ») qui sert d'exercice à la notion suivante (`if let`). (23 déc.)
+- Ajouter un variant à mon propre script (`Paused`) comme pari : tout juste, avec mes mots. (23 déc.)
+- Pour `let...else`, après trois mauvais paris : écrire d'abord le `match`, puis le transformer. Réussi du premier coup. (23 déc.)
+- Mon retour sur le jour 14 : « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; la calculatrice « a l'air vraiment super chouette ». (23 déc.)
 
 ## Ce qui ne marche pas
 
@@ -71,6 +76,9 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une consigne ambiguë (« dernier retrait » lu comme « retrait final ») : j'ai vidé et clôturé le compte. (22 déc.)
 - Le script « refaire seul » demandait les variants avec données, vus une seule fois dans un pari : il m'a fallu cinq aides. (22 déc.)
 - Claude a dit « variante » et donné un `main` aux noms français, alors que je veux les termes et mes noms en anglais. (22 déc.)
+- `if let` et `let...else` le même jour, avec leurs `else` qui se ressemblent : « wow c'est compliqué », « je n'ai pas tout compris ». (23 déc.)
+- Encore une consigne qui laisse éviter la notion : `price_to_pay` avec `let...else`, alors que `if let` y est meilleur. (23 déc.)
+- Proposer une pause alors que je venais d'en faire une, et ne pas noter son heure : la durée est estimée. (23 déc.)
 
 ## À essayer
 
@@ -84,3 +92,6 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Semaine 3 : continuer les `main` imposés dans les consignes, et des questions de conception comme « demander ou faire » que j'ai soulevée seul. (22 déc.)
 - Pratiquer une notion dans un script guidé avant de la mettre dans le script « refaire seul ». (22 déc.)
 - Plus de petits scripts sur les enums, qui reviennent aux jours suivants, pas seulement le jour où on les voit. (22 déc.)
+- Une forme raccourcie : partir de la forme longue que je connais, dès le premier exemple. (23 déc.)
+- Avant de donner un exercice, vérifier qu'une forme déjà connue ne le résout pas aussi bien. (23 déc.)
+- Noter l'heure au début et à la fin de chaque pause. (23 déc.)
