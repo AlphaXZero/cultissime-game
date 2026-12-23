@@ -81,6 +81,7 @@ Sections follow the steps of `docs/analysis.md`. Tick a task only when it works 
 
 - [ ] Check every client message on the server: never trust the browser
 - [ ] Limit attempts per second, so a player cannot flood answers
+- [ ] Decide how a guest who loses the connection is recognized when they come back: they have no account (`docs/analysis.md`, section 7)
 - [ ] Limit players per room and the number of rooms
 - [ ] Make private room codes hard to guess
 - [ ] Logs with `tracing` from the start, to debug the real-time part
