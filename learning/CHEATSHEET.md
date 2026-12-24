@@ -24,21 +24,19 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `.clone()` seulement si je **donne** la valeur **et** que j'ai encore besoin de l'original. Un clone qui fait taire E0382 cache souvent un bug.
 - Un `&str` (ce que renvoie `trim()`) est un **lien** : il doit servir **avant** que son `String` soit libéré (E0597).
 - `&x` : lien **lecteur**. `&mut x` : lien **éditeur**, à 3 endroits : `let mut x`, le type `&mut String`, l'appel `&mut x`.
-- À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux. Un prêt dure jusqu'à sa **dernière utilisation**.
-- Ça compte aussi **dans un seul appel** : `r.agrandir_comme(&r)` avec `&mut self`, ce sont deux liens sur `r` (E0502 ; deux `&mut` : E0499).
+- À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux, même dans un seul appel (`r.agrandir_comme(&r)` : E0502). Un prêt dure jusqu'à sa **dernière utilisation**.
 - `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui.
 - Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
+- Longueur d'un texte : `s.len()` compte des **octets**, `s.chars().count()` des **caractères** (`"Élodie"` : 7 et 6). Premier caractère : `s.chars().next()`, un `Option<char>`.
 - Modifier un champ, ou appeler une méthode `&mut self` : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel.
-- Une règle (« le solde suffit-il ? ») s'écrit **une seule fois** : `virer` réutilise `retirer`, sinon une des deux copies finit fausse.
+- Une règle s'écrit **une seule fois**, dans le type qui **possède les données** dont elle a besoin : `Quest` avance, `QuestLog` la trouve.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
 - À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.
 - « Aucun » s'écrit **`None`**, jamais `0` ni `Some(0)`. Une donnée qui n'existe que dans un état va **dans son variant**, pas dans un field `Option` à côté.
 - Tous les arms d'un `match` donnent le **même type** : un arm qui finit par `println!` vaut `()`.
 - Sortir un `String` d'un variant derrière `&self` : `match &self.status` (sinon E0507). Un nombre est copié, pas besoin de `&`.
-- **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return`, `continue`, `break`). Valeur de remplacement : `match`.
-- `0` est la valeur du **bloc** ; `return 0;` quitte **toute la fonction**, pas seulement la boucle (`break`).
+- **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return` quitte toute la fonction, `break` la boucle). Valeur de remplacement : `match`.
 - `for x in liste` **prend** la liste, `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
 - `liste[i]` **panique** si `i` n'existe pas ; `liste.get(i)` et `get_mut(i)` donnent un `Option`. Un indice est un `usize`.
 - `liste[0]` sur des `String` : E0507, **pas de trou** dans une liste. `&liste[0]`, `.clone()` ou `.remove(0)`.
-- Deux questions indépendantes (min **et** max) : deux `if`, pas un `else if`.
 - Un nouveau variant : penser aussi à la **conversion depuis le texte** (`match` avec `_`), que le compilateur ne signale pas.

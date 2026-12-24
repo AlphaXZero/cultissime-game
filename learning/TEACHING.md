@@ -50,6 +50,11 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Mon retour sur le jour 15 : « trop bien », `quests` est « mon exo préféré je pense » ; assembler `&mut self`, `push`, une struct et un enum, « c'est tellement cool ». Un `main` de jeu et la sortie attendue, tout le reste à concevoir. (23 déc.)
 - Un cas limite réaliste (les notes d'un élève qui progresse) : bug du `else if` trouvé et corrigé tout de suite. (23 déc.)
 - Trier les erreurs du compilateur (normales, faciles, bloquante) et poser une question sur le type de `li` : j'ai trouvé seul, même l'erreur suivante. (23 déc.)
+- L'image du livre et du marque-page, avec `iter` et `next` de Python, après un dessin d'octets qui n'avait pas suffi : `.next()` compris, puis réutilisé seul dans `hangman` avec deux marque-pages en parallèle. (24 déc.)
+- `hangman` : un `main` de jeu avec un mot accentué ; la notion ne pouvait pas s'éviter, et j'ai construit la solution moi-même. (24 déc.)
+- Un cas limite lancé par Claude (`o` proposé deux fois), sans la correction : j'ai vu la cause tout de suite. (24 déc.)
+- Ranger `quests` en deux petites étapes, avec la même sortie comme preuve que rien n'est cassé ; j'ai même raccourci le `match`. (24 déc.)
+- Mon retour sur le jour 16 : « très bonne séance, j'ai bien aimé comme d'hab », « je comprends beaucoup mieux tout, je pense ». (24 déc.)
 
 ## Ce qui ne marche pas
 
@@ -86,6 +91,7 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - `print_last` pouvait se faire sans `.get()` : la 3e consigne qui laisse éviter la notion. (23 déc.)
 - La consigne de `quests` ne disait pas clairement qu'il fallait deux structs ; et « 20 à 30 min » en ont duré 45. (23 déc.)
 - Critiquer une règle écrite deux fois sans montrer l'autre version : « pas compris, tu voudrais faire comment ? ». (23 déc.)
+- « Traite ce cas au début » sans exemple : j'ai cru que ça allongeait la fonction. Montrer tout de suite un autre cas. (24 déc.)
 
 ## À essayer
 
@@ -102,6 +108,8 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Une forme raccourcie : partir de la forme longue que je connais, dès le premier exemple. (23 déc.)
 - Avant de donner un exercice, vérifier qu'une forme déjà connue ne le résout pas aussi bien. (23 déc.)
 - Mes mauvais paris du jour 15 portent sur le moment, pas sur la cause. Demander à chaque pari : « refusé à la compilation, panic au lancement, ou résultat faux ? » (23 déc.)
-- D'autres scripts comme `quests` : un petit jeu, une liste de structs avec un enum, à prolonger d'une séance à l'autre. Pour `quests`, première suite : question de conception, déplacer la règle d'avancement dans `Quest` et le texte du statut dans `QuestStatus` (j'ai demandé les bonnes pratiques). (23 déc.)
+- D'autres scripts comme `quests` : un petit jeu, une liste de structs avec un enum, à prolonger d'une séance à l'autre. Première suite de `quests` faite le 24 déc. ; `hangman` peut aussi se prolonger. (23-24 déc.)
+- Échauffement du jour 17 : dans `Quest::advance`, peut-on garder `percentage` en `u8` sans panic ? Puis où ranger une règle, sur un nouvel exemple. (24 déc.)
+- Rustlings s'arrête maintenant sur `modules1`, mais le jour 17 demande `11` (HashMap) : montrer comment choisir un exercice dans la liste. (24 déc.)
 - J'ai peur de ne pas pouvoir ressortir toutes les notions pour faire quelque chose (déjà dit au jour 9). Régulièrement, un petit script qui en mélange plusieurs anciennes, d'abord sans notes, puis avec : ce que je dois chercher montre quoi revoir. (23 déc.)
-- Agent `exercise-checker` (`.claude/agents/`), à ma demande : lui donner la consigne de chaque script et la notion du jour, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Essayé sur deux consignes du jour 15 : il retrouve comment j'ai évité `.get()` dans `print_last`, mais pas que `quests` ne disait pas clairement « deux structs ». Claude trie ses remarques. Essai aux jours 16, 17 et 18 : noter ici ce qu'il a trouvé, puis le garder ou l'enlever. (23 déc.)
+- Agent `exercise-checker` (`.claude/agents/`), à ma demande : lui donner la consigne de chaque script et la notion du jour, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Essayé sur deux consignes du jour 15 : il retrouve comment j'ai évité `.get()` dans `print_last`, mais pas que `quests` ne disait pas clairement « deux structs ». Claude trie ses remarques. Essai aux jours 16, 17 et 18 : noter ici ce qu'il a trouvé, puis le garder ou l'enlever. Jour 16 : deux vrais défauts dans `hangman` (on pouvait éviter de construire un `String` avec `print!` ; rien sur une lettre proposée deux fois), corrigés avant de me donner la consigne. (23-24 déc.)

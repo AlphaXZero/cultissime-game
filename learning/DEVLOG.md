@@ -4,9 +4,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- `let...else` : dans `calculator`, j'ai dû relire la conversation de la veille pour retrouver `let Some(op) = ...` ; juste ensuite dans `quests`. À refaire à froid un autre jour. (23 déc.)
-- Refusé par le compilateur ou panic au lancement ? Je trouve la cause, mais pas toujours le moment : `scores[scores.len()]` compile, `let winner = players[0];` (un `String`) non. (23 déc.)
-- `u8` et débordement : j'ai prévu « terminée » pour 30 + 250, c'est une panic. À refaire sur un autre exemple. (23 déc.)
+- Refusé par le compilateur ou panic au lancement ? Je trouve la cause, mais pas toujours le moment : `scores[scores.len()]` compile, `let winner = players[0];` (un `String`) non. Le 24 déc., causes toutes justes, mais je dis encore « ça ne marche pas » ou « ça va casser » au lieu du moment. (23-24 déc.)
+- `u8` et débordement : prévu juste sur la potion (80 + 200), puis retrouvé dans `quests` (30 + 250). J'ai corrigé en passant tout en `u16` : ça repousse la limite sans la supprimer. À revoir : choisir le type d'après le plus grand total possible. (23-24 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -31,7 +30,6 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `println!("{}", manche + 1)` : une expression après la virgule ; entre les accolades, un nom seulement. (20 déc.)
 - Clippy `needless_range_loop` : `for i in 0..t.len()` avec `t[i]` ; il propose `.enumerate()`, semaine 5. (20 déc.)
 - Macro : remplacée par du code pendant la compilation. `println!` lit `"{} et {}"`, compte les `{}` et voit qu'il manque un argument ; une fonction ne reçoit ses valeurs qu'à l'exécution. (20 déc.)
-- `.len()` compte des **octets**, pas des caractères : un `é` en prend 2 (51 au lieu de 49 dans `journal_partie`). `.chars()` parcourt les vrais caractères. Jour « Textes ». (20 déc.)
 - `texte.push_str(" *")` ajoute à la fin d'un `String` (le `+=` de Python) ; il attend un `&str`, d'où `push_str(&format!(...))`. (20 déc.)
 - `"texte".to_string()` comme `String::from` ; `.unwrap()` déballe un `Option` ou plante, semaine 3. (20 déc.)
 - Paramètre `_journal` : « je ne m'en sers pas exprès ». Une fonction qui prend la valeur sans rien en faire la libère : c'est `drop(x)`. (20 déc.)
@@ -64,7 +62,11 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `liste.last()` : le dernier élément, dans un `Option`. Le min et le max existent aussi, avec les itérateurs, semaine 5. (23 déc.)
 - Pas de ternaire en Rust : `let s = if a { x } else { y };`. (23 déc.)
 - Un `u8` à la place d'un `u32` n'a rien économisé dans `Quest` : 32 octets dans les deux cas, car Rust arrondit la taille d'une struct. Utile dans une grande liste de nombres. (23 déc.)
-- `(0..=5).contains(&note)` : `contains` demande un `&u8` parce qu'elle lit seulement. Lien lecteur : *shared reference* ; lien éditeur : *mutable reference*. (22 déc.)
+- `(0..=5).contains(&note)` : `contains` demande un `&u8` parce qu'elle lit seulement. Lien lecteur : *shared reference* (partagé : plusieurs à la fois, donc personne ne modifie) ; lien éditeur : *mutable reference*. (22 déc.)
+- `.into()` convertit vers le type attendu, comme `.parse()`, mais seulement quand ça ne peut pas rater : `u8` vers `u32` oui, `"42"` vers `u32` non. `.to_owned()` : une copie que je possède. (24 déc.)
+- `"_".repeat(5)` : le `"_" * 5` de Python. `String::with_capacity(5)` est vide, avec de la place réservée. `texte.replace("chat", "chien")` fabrique un nouveau `String`. (24 déc.)
+- Une règle va dans le type qui possède les données dont elle a besoin : `QuestLog` trouve la quête, `Quest` avance, `QuestStatus` donne son texte (`label`). J'avais mis la recherche dans `Quest`, qui ne connaît pas la liste. (24 déc.)
+- Traiter le cas « terminé » au début de la fonction, avec `return` : le `println!` est déplacé, pas ajouté, et un `if` imbriqué disparaît. (24 déc.)
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)
@@ -245,3 +247,13 @@ let Some(quest) = self.quests.get_mut(index) else { return; };   // quest : lien
 ```
 **Différence avec Python** : `for s in scores: s += 1` n'y change pas la liste, et `for` n'y prend jamais la liste.
 **Piège** : j'ai cru que `scores.len()` marchait après `for score in scores` (E0382, moved dans la boucle). J'ai écrit `for i in &mut li` alors que `li` était déjà un `&mut` : `&mut &mut Vec<i32>` ne se parcourt pas (E0277). `let winner = players[0];` sur des `String` : E0507, `&players[0]`, `.clone()` ou `.remove(0)`. Et dans `stats`, un `else if` entre max et min : sur une liste croissante, le min n'était jamais lu et restait à 1000.
+
+## 18. Textes : octets, caractères et `.chars()` (24 déc.)
+**En bref** : avec mes mots, `É` est sur 2 octets, donc Rust refuse `name[0]` à la compilation : il ne veut pas couper un caractère en 2. `.len()` compte des octets, `.chars().count()` des caractères. `.chars()` est un marque-page dans le texte : ce qu'il reste à lire raccourcit à chaque `.next()`, qui donne un `Option<char>` ; le texte, lui, ne change pas. Un `char` fait 4 octets, mais 1 à 4 dans un texte.
+```rust
+let mut letters = self.current_guess.chars();   // mut : le marque-page avance
+let Some(c) = letters.next() else { return; };  // None si le texte est fini
+masked.push(c);                                 // push : un char ; push_str : un &str
+```
+**Différence avec Python** : `len("Élodie")` y donne 6 et `name[0]` marche. `.chars()` et `.next()` ressemblent à `iter(name)` et `next(letters)`.
+**Piège** : j'ai cru que `.next()` sortait la lettre du texte. Dans `hangman`, `secret.len()` affichait « 6 lettres » pour « forêt ». Et je comparais l'affichage avant et après au lieu de demander « la lettre est-elle dans le mot ? » : `o` proposé deux fois coûtait une vie.
