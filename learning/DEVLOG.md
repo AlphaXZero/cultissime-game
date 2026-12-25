@@ -4,8 +4,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- Refusé par le compilateur ou panic au lancement ? Je trouve la cause, mais pas toujours le moment : `scores[scores.len()]` compile, `let winner = players[0];` (un `String`) non. Le 24 déc., causes toutes justes, mais je dis encore « ça ne marche pas » ou « ça va casser » au lieu du moment. (23-24 déc.)
-- `u8` et débordement : prévu juste sur la potion (80 + 200), puis retrouvé dans `quests` (30 + 250). J'ai corrigé en passant tout en `u16` : ça repousse la limite sans la supprimer. À revoir : choisir le type d'après le plus grand total possible. (23-24 déc.)
+- Refusé par le compilateur ou panic au lancement ? Je trouve la cause, mais pas toujours le moment. Le 25 déc., `&players[2]` (un `Vec` de 2), `scores["Zoé"]` puis `stock["Poire"]` : j'ai dit « ça ne compile pas » ou « ça compile », et c'étaient trois panics. Repère : types, move et prêts, à la compilation ; clé ou indice entre crochets, toujours au lancement, car la clé peut venir du clavier. (23-25 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -67,6 +66,10 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `"_".repeat(5)` : le `"_" * 5` de Python. `String::with_capacity(5)` est vide, avec de la place réservée. `texte.replace("chat", "chien")` fabrique un nouveau `String`. (24 déc.)
 - Une règle va dans le type qui possède les données dont elle a besoin : `QuestLog` trouve la quête, `Quest` avance, `QuestStatus` donne son texte (`label`). J'avais mis la recherche dans `Quest`, qui ne connaît pas la liste. (24 déc.)
 - Traiter le cas « terminé » au début de la fonction, avec `return` : le `println!` est déplacé, pas ajouté, et un `if` imbriqué disparaît. (24 déc.)
+- `u8` qui déborde : la panic arrive pendant l'addition, donc vérifier le total après coup (`a + b <= 255`) ne sert à rien. `saturating_add` bloque au maximum (bien pour une quête : 255 ou 280, elle est finie), `checked_add` donne un `Option` (bien pour de l'argent : refuser le dépôt), `as u16` avant d'additionner donne le total exact. Se demander : « si ça dépasse, le nombre exact compte-t-il ? » (25 déc.)
+- `texte.split_whitespace()` : les mots un par un, le `split()` de Python. `texte.lines()` : ligne par ligne ; `ligne.split(',')` : les morceaux entre les virgules. (25 déc.)
+- Un `&str` dans le field d'une struct : E0106, *missing lifetime specifier* (semaine 4). Se demander si la struct possède la donnée ; si oui, `String`. (25 déc.)
+- `entry` renvoie un enum, `Entry`, avec les variants `Occupied` et `Vacant`. Un enum peut être une clé avec `#[derive(Hash, PartialEq, Eq)]`. (25 déc.)
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)
@@ -257,3 +260,13 @@ masked.push(c);                                 // push : un char ; push_str : u
 ```
 **Différence avec Python** : `len("Élodie")` y donne 6 et `name[0]` marche. `.chars()` et `.next()` ressemblent à `iter(name)` et `next(letters)`.
 **Piège** : j'ai cru que `.next()` sortait la lettre du texte. Dans `hangman`, `secret.len()` affichait « 6 lettres » pour « forêt ». Et je comparais l'affichage avant et après au lieu de demander « la lettre est-elle dans le mot ? » : `o` proposé deux fois coûtait une vie.
+
+## 19. `HashMap` : une clé, une valeur (25 déc.)
+**En bref** : le `dict` de Python. Avec mes mots, `insert` remplace la valeur si la clé existe déjà, `or_insert` garde l'ancienne. `or_insert` renvoie un `&mut` vers la valeur, donc il faut `*` pour y accéder ; sur une struct, le `.` suit déjà le lien (`team.goals_scored += 2`). `insert` garde la clé, donc il veut un `String` ; pour chercher, un `&str` suffit. `.get()` donne un `Option`, `map["Zoé"]` panique si la clé manque.
+```rust
+let count = self.word_count.entry(String::from(word)).or_insert(0);   // 0 : point de départ
+*count += 1;                                                          // toujours exécuté
+for (word, count) in &self.word_count { println!("{word} : {count}"); }
+```
+**Différence avec Python** : une `HashMap` n'a pas d'ordre, l'affichage change d'un lancement à l'autre ; toutes les clés ont le même type, toutes les valeurs aussi.
+**Piège** : dans `stock`, `or_insert(add_amount)` puis `+= add_amount` comptait la première livraison deux fois. J'ai cru que `lives += 1` marchait avec `lives` un `&mut u32` (E0368), et que deux `entry` à la suite compilaient : deux `&mut` sur la même map (E0499), il faut finir avec le premier avant de demander le second. Et `most_frequent` renvoyait `""` pour un compteur vide : encore un « aucun » déguisé, `Option<&str>`.

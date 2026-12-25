@@ -22,7 +22,7 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 
-**Temps d'étude : 23 h 26** au 24 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23 ; prochain palier : 30 h.
+**Temps d'étude : 25 h 52** au 25 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23 ; prochain palier : 30 h.
 
 Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
 
@@ -128,7 +128,7 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 | [x] | Mer 30 | 23 déc., 2e séance du jour (2 h 28, de 20 h 06 à 23 h 10, sans les 36 min de pause) ; scripts calculator, grades et quests | Listes avec `Vec` | 8.1 | Script : moyenne, minimum et maximum de notes | parcourir et modifier une liste |
 | [x] | Jeu 31 | 24 déc. (environ 2 h 12, de 18 h 59 à 22 h 36, sans une pause de 1 h 25) ; RL `09` fini ; scripts print_score, text_test et hangman ; `quests` rangé (`label`, `Quest::advance`). Reste dans hangman : sortir tôt quand la partie est finie, renommer `has_changed` | Textes | 8.2 | RL `09` | dire pourquoi `texte[0]` ne marche pas |
 | | Ven 1 janv. | | *Repos* | | | |
-| [ ] | Sam 2 | | `HashMap` | 8.3 | RL `11` ; script : compteur de mots | associer une clé à une valeur et la mettre à jour |
+| [x] | Sam 2 | 25 déc. (2 h 26, de 13 h 38 à 16 h 25, sans les 21 min de pause) ; RL `11` fini ; scripts stock, transfer et word_count ; `quests` repassé en `u8` avec `saturating_add`. Pas fait : le petit script qui mélange d'anciennes notions | `HashMap` | 8.3 | RL `11` ; script : compteur de mots | associer une clé à une valeur et la mettre à jour |
 | [ ] | Dim 3 | | **Révision** | | Script : répertoire de contacts (ajouter, chercher, supprimer) | choisir entre `Vec` et `HashMap` |
 
 ### Semaine 4 : erreurs, modules, traits

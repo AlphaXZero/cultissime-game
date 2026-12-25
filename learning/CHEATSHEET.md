@@ -6,8 +6,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 
 | Commande | Effet |
 |---|---|
-| `rustup update` | met Rust à jour |
-| `rustc --version` | affiche la version installée |
 | `cargo new nom` | crée un projet dans le dossier `nom` |
 | `cargo run` | compile si le code a changé, puis lance |
 | `./target/debug/nom` | lance l'exécutable d'un projet Cargo, sans recompiler |
@@ -17,7 +15,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 
 ## À ne pas oublier
 
-- Pas de ternaire : `let x = if ... { } else { };`. **Chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
+- `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
 - Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, dernier indice `len() - 1`.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
 - Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie. **Sauf une struct** : jamais `Copy` toute seule, il faut `#[derive(Clone, Copy)]`.
@@ -32,11 +30,13 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Une règle s'écrit **une seule fois**, dans le type qui **possède les données** dont elle a besoin : `Quest` avance, `QuestLog` la trouve.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
 - À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.
-- « Aucun » s'écrit **`None`**, jamais `0` ni `Some(0)`. Une donnée qui n'existe que dans un état va **dans son variant**, pas dans un field `Option` à côté.
+- « Aucun » s'écrit **`None`**, jamais `0`, `""` ni `Some(0)`. Une donnée qui n'existe que dans un état va **dans son variant**, pas dans un field `Option` à côté.
 - Tous les arms d'un `match` donnent le **même type** : un arm qui finit par `println!` vaut `()`.
 - Sortir un `String` d'un variant derrière `&self` : `match &self.status` (sinon E0507). Un nombre est copié, pas besoin de `&`.
 - **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return` quitte toute la fonction, `break` la boucle). Valeur de remplacement : `match`.
 - `for x in liste` **prend** la liste, `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
-- `liste[i]` **panique** si `i` n'existe pas ; `liste.get(i)` et `get_mut(i)` donnent un `Option`. Un indice est un `usize`.
+- **Quel moment ?** Types, move, prêts : **refusé à la compilation**. Clé ou indice entre crochets (`liste[i]`, `map["Zoé"]`) : **panic au lancement**. S'il peut manquer : `.get()` ou `.get_mut()`, un `Option`.
+- `HashMap` : `insert` **remplace** la valeur. Ajouter : `let n = map.entry(cle).or_insert(0); *n += 5;`. Entre parenthèses, le **point de départ**, pas la quantité.
+- Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
 - `liste[0]` sur des `String` : E0507, **pas de trou** dans une liste. `&liste[0]`, `.clone()` ou `.remove(0)`.
 - Un nouveau variant : penser aussi à la **conversion depuis le texte** (`match` avec `_`), que le compilateur ne signale pas.
