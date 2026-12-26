@@ -180,14 +180,9 @@ Configuration, CSS and Vue components can be written directly when I ask for the
 
 ## Progress
 
-Nothing of my level is remembered between conversations: it is all in these files. Read them at the start of a session.
+Nothing of my level is remembered between conversations: it is all in the files listed in « At the start ». Also:
 
 - Current step of `docs/analysis.md`: 1, learning (Rust basics, `learning/plan.md`)
-- Days done, with dates and durations: `learning/plan.md`
-- What comes after the plan, phase by phase: `learning/roadmap.md`
-- Acquired notions, my real mistakes, notions to review and open questions: `learning/DEVLOG.md`
-- Cheat sheet: `learning/CHEATSHEET.md`
-- What works in your teaching: `learning/TEACHING.md`
 - Rustlings progress: `learning/rustlings/.rustlings-state.txt` (read only, never edit it)
 - My code, to see my level and habits: `learning/exercises/` (on disk only, not in Git)
 - Project tasks: `TODO.md`

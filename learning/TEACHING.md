@@ -17,6 +17,11 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 
 **Paris et erreurs**
 
+- Un échauffement avec les bugs que le script du jour peut contenir : je les évite ensuite en l'écrivant. (19 déc.)
+- Faire retomber dans un ancien piège : réparé grâce à mon propre devlog (`let` dans une boucle). (19 déc.)
+- Lire les flèches du message : E0597 compris comme ça. (20 déc.)
+- Trier les erreurs du compilateur (normales, faciles, bloquante) avant de chercher. (23 déc.)
+- Un pari sur mon propre code : ajouter un variant à mon script (`Paused`), tout juste. (23 déc.)
 - Le vrai message du compilateur après chaque pari, puis un nouvel exemple : le suivant est presque toujours juste. (17 au 26 déc.)
 - Un programme cassé à réparer quand deux paris ont raté : `transfer`, réparé du premier coup. (25 déc.)
 - Une question précise sur une erreur (« quel est le type de `li` ? », « qui possède le contact ? ») : je trouve seul, même la suivante. (23 et 26 déc.)
@@ -24,6 +29,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 
 **Scripts**
 
+- Une seule vérification en 3 étapes, pour la notion du jour ; « refaire » peut être un exercice Rustlings. (20 déc.)
+- Un cas limite qui sert d'exercice à la notion suivante : `fail` après « terminé », puis `if let`. (23 déc.)
 - Un `main` de jeu imposé et la sortie attendue, tout le reste à concevoir : « très chouette » (22 déc.), `quests` « mon exo préféré je pense », « c'est tellement cool » (23 déc.), `hangman` (24 déc.), `contacts` (26 déc.).
 - Un cas limite sans la correction : je trouve et corrige à chaque fois (virer 50 avec 10 €, l'élève qui progresse, `o` proposé deux fois, deux « Ada »). (21 au 26 déc.)
 - Plusieurs petits scripts sur une même notion : cinq aides la veille, aucune pour `download`. (23 déc.)
@@ -39,6 +46,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - **Une consigne qui laisse éviter la notion** : quatre fois (`&` et `trim()`, `peut_contenir`, `price_to_pay`, `print_last`). (20 au 23 déc.)
 - **Une question ou une consigne ambiguë** : « combien de textes existent » (19 déc.), « dernier retrait » (22 déc.), deux structs pas annoncées dans `quests` (23 déc.), « les notes d'un élève » (26 déc.). Dire « au total » ou « en même temps », « un seul » ou « plusieurs ».
 - **Une remarque ou une précision sans exemple** : « pas compris, tu voudrais faire comment ? » (23 déc.), « traite ce cas au début » (24 déc.), « cette phrase n'a pas de sens ? » (26 déc.).
+- Une vérification en 3 étapes pour chaque petit morceau (`trim`, `parse`, crate). (18 déc.)
+- Me faire expliquer une faute d'inattention, ou `\n` que je connais depuis Python : ça m'agace. (18 et 21 déc.)
+- Une révision qui se limite au script : trop courte. (19 déc.)
 - Me faire redire ce que j'ai déjà montré : « j'ai déjà expliqué 10 fois » (22 déc.) ; trois relances alors que l'idée était là (21 déc.).
 - Les exemples artificiels : « tu le coupes exprès ». (21 déc.)
 - Deux formes qui se ressemblent le même jour (`if let` et `let...else`) : « wow c'est compliqué », « je n'ai pas tout compris ». (23 déc.) Pareil pour move, `Copy` et les liens : « ça devient compliqué ». (20 déc.)
@@ -49,10 +59,14 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 
 ## À essayer
 
+- Une faute de frappe : montrer le message du compilateur et passer à la suite. Les petites corrections : toutes dans une seule demande, et Claude relance lui-même. (18 déc.)
+- Une question de vérification compare avec un cas déjà vu (« comme `pseudo` tout à l'heure »). (20 déc.)
+- Corriger un mot de vocabulaire en donnant tout de suite la raison. (19 déc.)
+- Des questions de conception comme « demander ou faire », ou le nom écrit deux fois, que je soulève seul. (22 et 26 déc.)
 - Échauffement du jour 19 : trois lignes refusées, avec la raison de chacune (move, trou dans une liste, texte indexé) et le moment. (26 déc.)
 - À chaque pari, demander : « refusé à la compilation, panic au lancement, ou résultat faux ? » Mes erreurs portaient sur le moment ; mieux depuis le 26 déc. (23-26 déc.)
 - Les constantes : je les oublie « à chaque fois ». Une seule question en fin de script : « quels nombres ont un sens ? » (19 et 26 déc.)
 - J'ai peur de ne pas pouvoir ressortir toutes les notions (jour 9, puis 23 déc.) : régulièrement, un petit script qui en mélange plusieurs anciennes, sans notes puis avec. Premier essai avec `contacts`, réussi avec quelques aides sur `find` et `remove`. (26 déc.)
 - Prolonger `quests`, `hangman` ou `contacts` plutôt que repartir de zéro ; refaire passer les enums dans les scripts suivants. (22 au 26 déc.)
 - Rustlings s'ouvre sur `quiz2`, et les `modules` ont été sautés : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
-- Agent `exercise-checker`, essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`. Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
+- Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`. Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
