@@ -41,3 +41,4 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
 - `liste[0]` sur des `String` : E0507, **pas de trou** dans une liste. `&liste[0]`, `.clone()` ou `.remove(0)`.
 - Un nouveau variant : penser aussi à la **conversion depuis le texte** (`match` avec `_`), que le compilateur ne signale pas.
+- Un nombre qui a un **sens** (`10` chiffres, `5` questions) : `const PHONE_LENGTH: usize = 10;`, pas la valeur en dur. Je l'oublie à chaque fois : relire mes nombres avant de dire « fini ».
