@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Weekly review of the teaching notes, the learner profile and CLAUDE.md, about 10 minutes. Use it at the Sunday review session, or at the first learning session after it if it was missed.
+description: Weekly review of the teaching notes, the learner profile and CLAUDE.md, about 10 minutes. Use it about every 7 sessions, at the end of the plan's « Révision » session whatever the actual day, or at the first learning session after it if it was missed.
 ---
 
 # Weekly review

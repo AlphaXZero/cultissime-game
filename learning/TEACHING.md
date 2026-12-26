@@ -2,132 +2,57 @@
 
 Tenu par Claude à la fin de chaque séance : son propre bilan, plus mon retour. Relu au début de la séance suivante.
 Une ligne par observation, avec la date. Une page au maximum : on retire ce qui est devenu une habitude.
+Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 sont regroupées par méthode, et les préférences durables sont passées dans mon profil (`CLAUDE.md`).
 
 ## Ce qui marche
 
-- Après une mauvaise prévision, une autre explication et un nouvel exemple : le `if` sans `else` est passé au deuxième essai. (17 déc.)
-- Un bug réaliste que je trouve moi-même en affichant la variable : `read_line` qui donne `"5\n8\n"`. (18 déc.)
-- Un dessin de la mémoire pour répondre à ma question sur le coût de `trim()`. (18 déc.)
-- Un échauffement avec les bugs que le script du jour peut contenir : je les ai évités ensuite en l'écrivant (`1..5`, le `\n`). (19 déc.)
-- Une prévision sur une notion que j'ai trouvée seul (`const`). (19 déc.)
-- Une preuve tirée de mon propre code (la ligne `let input = input.trim();` du quiz), l'image du surligneur, puis le programme cassé E0597 : le shadowing en mémoire est passé au 2e essai. (19 déc.)
-- Le schéma Python et Rust côte à côte pour le move : « très bonne explication ». (19 déc.)
-- Un script qui fait retomber dans un ancien piège (`let` dans une boucle) : réparé grâce à mon propre piège du 16 déc. dans le devlog. (19 déc.)
-- E0597 enfin compris en lisant les flèches du message, avec l'image du lien de partage et la table `to_uppercase()` / `trim()` reliée à mon piège de `crier`. (20 déc.)
-- Une seule question pour classer les types (« possède-t-il quelque chose ailleurs ? »), appliquée à des types jamais vus (tableau, `Vec`) : prévision juste. (20 déc.)
-- Le bug réaliste du `.clone()` qui fait taire E0382 et perd le badge : prévu juste, puis corrigé seul. (20 déc.)
-- Une seule vérification en 3 étapes pour la notion du jour, « refaire » dans Rustlings (`move_semantics2`). (20 déc.)
-- L'image du lien de partage, lecteur ou éditeur, reprise de E0597 : `&` et `&mut` validés dans la même séance. (20 déc. après-midi)
-- Après chaque mauvaise prévision, un nouvel exemple : trois fois, la suivante était juste. (20 déc. après-midi)
-- Un « avant / après » où j'ai prévu exactement le résultat de Python : la différence est devenue claire. (20 déc. après-midi)
-- Des `String` dès le départ, une règle en une question après quelques pas, la syntaxe montrée avant Rustlings : deux scripts et deux exercices réussis seul. (20 déc. après-midi)
-- Mon retour sur le jour 9 : « bonne séance, j'y vois plus clair » ; j'aurais encore du mal à tout retrouver seul, ça viendra en répétant. (20 déc. après-midi)
-- Les vrais messages de panic et d'erreur montrés après chaque pari (`Café`, E0502) : après un mauvais pari, le suivant (`Léa` / `Zoé`, `Ada_92`) était juste. (21 déc.)
-- Le dessin des positions d'octets pour `as_bytes()` : « j'ai compris » tout de suite, après un blocage. (21 déc.)
-- Mon idée « `push_str` déplace peut-être en mémoire » reprise pour expliquer pourquoi la règle des prêts existe. (21 déc.)
-- Mon retour sur le jour 10 : « très très bonne séance, j'ai tout compris », juste la fin bizarre (le contre-exemple). (21 déc.)
-- Le `@dataclass(frozen=True)` de Python pour dire qu'une instance est gelée par défaut : le pari suivant (`lea`) était juste. (21 déc. après-midi)
-- Claude essaie des cas limites sur mes scripts (nom vide, `.profile`, `.config.json`) : deux vrais bugs trouvés, et une règle que j'ai choisie moi-même. (21 déc. après-midi)
-- Le script « extension d'un fichier » en début de séance : slices et `as_bytes()` retrouvés sans aide. (21 déc. après-midi)
-- Des consignes qui décrivent un comportement (« après le paiement, plus rien ») sans dire quel `self` mettre : trois choix justes, et le rectangle écrit de mémoire, « très gratifiant ». (21 déc. après-midi)
-- La syntaxe nouvelle dans un tableau avant Rustlings, et je redemande quand je ne m'en souviens plus : « c'était très bien ». (21 déc. après-midi)
-- Mon retour sur le jour 11 : « très bonne séance, j'ai beaucoup aimé ». (21 déc. après-midi)
-- Le thermostat retapé à froid, sans aide, avec les trois `self` justes : la forme d'une struct est retenue. (21 déc. soir)
-- Un `main` imposé sans aucun `&` à compléter (`lettre`), puis un `main` à faire compiler tel quel (compte bancaire) : la notion ne pouvait pas s'éviter, tout était juste. (21-22 déc.)
-- Le dessin « sa propre case » contre « une flèche », tiré de mes deux versions de `verser_salaire` : `mut` et `&mut` validés juste après, alors que je ne voyais pas la différence. (22 déc.)
-- Un cas limite à tester (Ada 10 €, virer 50) au lieu de la correction : j'ai trouvé et corrigé le bug moi-même. (22 déc.)
-- Lancer moi-même le code d'un pari (`banque_bug`). (21 déc. soir)
-- Mon retour sur le jour 12 : « très bonne séance, j'ai beaucoup aimé » ; le `main` donné, avec tout le reste à écrire, était « très chouette ». (22 déc.)
-- Le vrai message après chaque pari : après le mauvais pari sur `Suspendu`, celui sur `Livraison` (`match` contre `==`) était juste. (22 déc.)
-- L'image du colis pour `Option`, puis une question concrète sur les types (« `int` ou `None` en Python, et en Rust ? ») quand mon explication restait vague. (22 déc.)
-- Le trajet de `"Léo"` dessiné de `main` à `as_str`, avec le tuple Python : « omg j'ai compris pourquoi ça marche ». (22 déc.)
-- Mon retour sur le jour 13 : « très bon cours, j'aime bien » ; je voudrais plus d'exercices sur les enums. (22 déc.)
-- Trois petits scripts enchaînés sur les variants avec données : cinq aides la veille, aucune pour `download`, types compris. (23 déc.)
-- Un cas limite essayé par Claude (`fail` après « terminé ») qui sert d'exercice à la notion suivante (`if let`). (23 déc.)
-- Ajouter un variant à mon propre script (`Paused`) comme pari : tout juste, avec mes mots. (23 déc.)
-- Pour `let...else`, après trois mauvais paris : écrire d'abord le `match`, puis le transformer. Réussi du premier coup. (23 déc.)
-- Mon retour sur le jour 14 : « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; la calculatrice « a l'air vraiment super chouette ». (23 déc.)
-- Mon retour sur le jour 15 : « trop bien », `quests` est « mon exo préféré je pense » ; assembler `&mut self`, `push`, une struct et un enum, « c'est tellement cool ». Un `main` de jeu et la sortie attendue, tout le reste à concevoir. (23 déc.)
-- Un cas limite réaliste (les notes d'un élève qui progresse) : bug du `else if` trouvé et corrigé tout de suite. (23 déc.)
-- Trier les erreurs du compilateur (normales, faciles, bloquante) et poser une question sur le type de `li` : j'ai trouvé seul, même l'erreur suivante. (23 déc.)
-- L'image du livre et du marque-page, avec `iter` et `next` de Python, après un dessin d'octets qui n'avait pas suffi : `.next()` compris, puis réutilisé seul dans `hangman` avec deux marque-pages en parallèle. (24 déc.)
-- `hangman` : un `main` de jeu avec un mot accentué ; la notion ne pouvait pas s'éviter, et j'ai construit la solution moi-même. (24 déc.)
-- Un cas limite lancé par Claude (`o` proposé deux fois), sans la correction : j'ai vu la cause tout de suite. (24 déc.)
-- Ranger `quests` en deux petites étapes, avec la même sortie comme preuve que rien n'est cassé ; j'ai même raccourci le `match`. (24 déc.)
-- Mon retour sur le jour 16 : « très bonne séance, j'ai bien aimé comme d'hab », « je comprends beaucoup mieux tout, je pense ». (24 déc.)
-- Le programme cassé `transfer`, donné après deux mauvais paris (E0368 et E0499) : problème des deux `entry` vu avant de lancer, réparé du premier coup. (25 déc.)
-- Partir de ma forme longue (`match` puis `insert`) pour montrer `entry` et `or_insert`. (25 déc.)
-- `word_count` : cinq méthodes écrites seul, avec deux rappels de choses déjà vues. (25 déc.)
-- L'argument de la clé tapée au clavier, pour montrer que le compilateur ne peut pas savoir si une clé existe. À revérifier. (25 déc.)
-- Mon retour sur le jour 17 : « la séance était très bien comme d'hab ». (25 déc.)
+**Expliquer**
 
+- Python et Rust côte à côte : le move (« très bonne explication », 19 déc.), `frozen=True` pour une instance gelée (21 déc.), `iter` et `next` pour `.chars()` (24 déc.).
+- Un dessin relié à une chose que je connais : les octets (« j'ai compris », 21 déc.), « sa propre case » contre « une flèche » pour `mut` et `&mut`, le trajet de `"Léo"` (« omg j'ai compris pourquoi ça marche », 22 déc.), le livre et le marque-page (24 déc.).
+- Une image qui revient d'une notion à l'autre : le lien de partage, lecteur ou éditeur (20 déc.), le colis pour `Option` (22 déc.).
+- Une seule question pour trancher : « possède-t-il quelque chose ailleurs ? » (20 déc.).
+- Partir de ma forme longue pour montrer la courte : `match` puis `let...else` (23 déc.), `match` et `insert` puis `entry` (25 déc.).
+- Partir de mon idée ou de mon propre code : `push_str` qui déplace peut-être (21 déc.), la ligne du quiz (19 déc.).
+
+**Paris et erreurs**
+
+- Le vrai message du compilateur après chaque pari, puis un nouvel exemple : le suivant est presque toujours juste. (17 au 26 déc.)
+- Un programme cassé à réparer quand deux paris ont raté : `transfer`, réparé du premier coup. (25 déc.)
+- Une question précise sur une erreur (« quel est le type de `li` ? », « qui possède le contact ? ») : je trouve seul, même la suivante. (23 et 26 déc.)
 - Me laisser essayer ma mauvaise idée (`Vec` de `HashMap`) : « c'est nul et complexe je viens de comprendre ». (26 déc.)
-- Deux scripts presque pareils où un seul mot de la consigne (l'ordre) change le choix : j'ai trouvé la règle moi-même. (26 déc.)
-- Un cas limite réaliste (deux « Ada ») : prévu juste et corrigé en 4 minutes. (26 déc.)
-- Mettre `.remove()` dans un pari juste avant le script, au lieu de le glisser dans la consigne. (26 déc.)
-- Deux questions précises face à une erreur (« quel est le type de `name` ici ? », « qui possède le contact ? ») : `remove` et `find` réparés seul. (26 déc.)
-- Mon retour sur le jour 18 : « très bonne séance, j'ai beaucoup aimé le script » (`contacts`), et ce n'est pas grave si c'est plus long que prévu. J'ai demandé moi-même si mon code était propre. (26 déc.)
+
+**Scripts**
+
+- Un `main` de jeu imposé et la sortie attendue, tout le reste à concevoir : « très chouette » (22 déc.), `quests` « mon exo préféré je pense », « c'est tellement cool » (23 déc.), `hangman` (24 déc.), `contacts` (26 déc.).
+- Un cas limite sans la correction : je trouve et corrige à chaque fois (virer 50 avec 10 €, l'élève qui progresse, `o` proposé deux fois, deux « Ada »). (21 au 26 déc.)
+- Plusieurs petits scripts sur une même notion : cinq aides la veille, aucune pour `download`. (23 déc.)
+- Une consigne qui décrit un comportement sans dire quel outil prendre : trois `self` justes, « très gratifiant ». (21 déc.)
+- Refaire à froid (`thermostat`, 21 déc.), prolonger un script plusieurs jours après avec la même sortie comme preuve (`quests`, 24 déc.).
+- Deux scripts presque pareils où un seul mot de la consigne change le choix (l'ordre) : j'ai trouvé la règle moi-même. (26 déc.)
+- La syntaxe nouvelle dans un pari ou un tableau avant l'exercice : « c'était très bien » (21 déc.), `.remove()` (26 déc.).
+
+**Mes retours** : jour 9 « bonne séance, j'y vois plus clair » (20 déc.) ; jour 10 « très très bonne séance, j'ai tout compris » (21 déc.) ; jours 11 et 12 « très bonne séance, j'ai beaucoup aimé » (21-22 déc.) ; jour 13 « très bon cours, j'aime bien » (22 déc.) ; jour 14 « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; jour 15 « trop bien » (23 déc.) ; jour 16 « je comprends beaucoup mieux tout, je pense » (24 déc.) ; jour 17 « très bien comme d'hab » (25 déc.) ; jour 18 « très bonne séance », « j'ai beaucoup aimé le script » (26 déc.).
 
 ## Ce qui ne marche pas
 
-- Les exemples artificiels, avec une erreur qu'il faut faire exprès. (16 déc.)
-- Me renvoyer au livre au lieu d'expliquer. (17 déc.)
-- Comparer avec Java en dehors des types et des interfaces (`i++`). (17 déc.)
-- Trop de questions dans un message : certaines restent sans réponse. Cinq au maximum, souvent moins (3 le 17 déc., 5 depuis le 18 déc.).
-- Me faire expliquer une faute d'inattention, ou reposer une question d'« À revoir » à laquelle j'ai déjà répondu : ça m'agace. (18 déc.)
-- Trop de questions sur le code à la suite : une vérification en 3 étapes pour chaque petit morceau (`trim`, `parse`, crate). (18 déc.)
-- Une longue explication quand ma réponse est presque juste : corriger seulement mes petites erreurs d'expression. (19 déc.)
-- Une révision qui se limite au script : la séance a été trop courte. (19 déc.)
-- Un dessin de cases seul, sans lien avec une chose que je connais : j'ai répondu « une seule case ». (19 déc.)
-- Une question ambiguë de Claude : « combien de textes existent » (au total ou en même temps ?). (19 déc.)
-- Encore une question pas claire : « pourquoi `(a, v)` compile encore ? » après `Vec::from(a)`. Elle est passée en la comparant avec `pseudo`. (20 déc.)
-- Move, `Copy` et les liens enchaînés vite : « ça devient compliqué ». (20 déc.)
-- Un « indice pour chercher » donné sans que je le demande, sur l'erreur E0308 du script. (20 déc.)
-- Interdire `&` dans le script alors que `trim()` donne déjà un `&str` : le script ne m'a pas fait pratiquer le move. (20 déc.)
-- Il me manquait plein de choses pour bien faire les exercices (tableaux, `Vec`, `format!`) : je les découvrais en plein exercice. (20 déc.)
-- « La case existe encore » après un move : j'en ai déduit que le code compilait. Dire d'abord « ça ne compile pas ». (20 déc. après-midi)
-- Des mots inexacts de Claude : « caractères » pour `.len()`, qui compte des octets ; un avertissement Clippy annoncé qui n'est pas venu. (20 déc. après-midi)
-- Trois relances sur « pourquoi pas de panic » alors que l'idée était là ; le contre-exemple `coupe_a_cinq` m'a paru artificiel (« tu le coupes exprès »). Une réponse juste sur le fond : la compléter moi-même. (21 déc.)
-- Le 2e script prévu n'a pas eu le temps d'arriver. (21 déc.)
-- Claude avait arrêté de me faire lancer le code moi-même : j'aimais bien de temps en temps. (20 déc. après-midi)
-- Une consigne qui laisse éviter la notion : `peut_contenir` avec deux nombres au lieu d'un `&Rectangle`. (21 déc. après-midi)
-- Me redemander d'expliquer chaque `&` alors que je venais de les choisir juste dans trois scripts : « j'ai déjà expliqué 10 fois ». Quand mon code montre déjà le critère, il est validé. (22 déc.)
-- M'expliquer `\n` : je le connais depuis Python. (21 déc. soir)
-- Une consigne ambiguë (« dernier retrait » lu comme « retrait final ») : j'ai vidé et clôturé le compte. (22 déc.)
-- Le script « refaire seul » demandait les variants avec données, vus une seule fois dans un pari : il m'a fallu cinq aides. (22 déc.)
-- Claude a dit « variante » et donné un `main` aux noms français, alors que je veux les termes et mes noms en anglais. (22 déc.)
-- `if let` et `let...else` le même jour, avec leurs `else` qui se ressemblent : « wow c'est compliqué », « je n'ai pas tout compris ». (23 déc.)
-- Encore une consigne qui laisse éviter la notion : `price_to_pay` avec `let...else`, alors que `if let` y est meilleur. (23 déc.)
-- Proposer une pause alors que je venais d'en faire une, et ne pas noter son heure : la durée est estimée. (23 déc.)
-- Me demander de dire quand je pars en pause et quand je reviens. Règle corrigée dans mon profil. (23 déc.)
-- `print_last` pouvait se faire sans `.get()` : la 3e consigne qui laisse éviter la notion. (23 déc.)
-- La consigne de `quests` ne disait pas clairement qu'il fallait deux structs ; et « 20 à 30 min » en ont duré 45. (23 déc.)
-- Critiquer une règle écrite deux fois sans montrer l'autre version : « pas compris, tu voudrais faire comment ? ». (23 déc.)
-- « Traite ce cas au début » sans exemple : j'ai cru que ça allongeait la fonction. Montrer tout de suite un autre cas. (24 déc.)
-- Me faire remplir un tableau pour retrouver une cause que je venais d'expliquer : je demandais la solution la plus courte. Répondre d'abord à la question posée. (25 déc.)
-- La syntaxe utile (`split_whitespace`) glissée juste avant une longue consigne : je ne l'ai pas lue et je voulais découper le texte à la main. La faire essayer dans un pari avant. (25 déc.)
-
-- Une précision ajoutée sans exemple (« pas d'ordre ne suffit pas ») alors que je venais de comprendre : « cette phrase n'a pas de sens ? ». Le tableau des trois cas aurait dû venir en premier. (26 déc.)
-- « La map » pour parler de `self.contacts` : je ne savais pas ce que c'était. Dire le nom du field. (26 déc.)
-- « Les notes d'un élève » : j'ai lu « des élèves ». Encore une question ambiguë. (26 déc.)
+- **Une consigne qui laisse éviter la notion** : quatre fois (`&` et `trim()`, `peut_contenir`, `price_to_pay`, `print_last`). (20 au 23 déc.)
+- **Une question ou une consigne ambiguë** : « combien de textes existent » (19 déc.), « dernier retrait » (22 déc.), deux structs pas annoncées dans `quests` (23 déc.), « les notes d'un élève » (26 déc.). Dire « au total » ou « en même temps », « un seul » ou « plusieurs ».
+- **Une remarque ou une précision sans exemple** : « pas compris, tu voudrais faire comment ? » (23 déc.), « traite ce cas au début » (24 déc.), « cette phrase n'a pas de sens ? » (26 déc.).
+- Me faire redire ce que j'ai déjà montré : « j'ai déjà expliqué 10 fois » (22 déc.) ; trois relances alors que l'idée était là (21 déc.).
+- Les exemples artificiels : « tu le coupes exprès ». (21 déc.)
+- Deux formes qui se ressemblent le même jour (`if let` et `let...else`) : « wow c'est compliqué », « je n'ai pas tout compris ». (23 déc.) Pareil pour move, `Copy` et les liens : « ça devient compliqué ». (20 déc.)
+- Le script « refaire seul » sur une notion vue une seule fois dans un pari. (22 déc.)
+- Des mots inexacts de Claude : « caractères » pour `.len()` (20 déc.), « variante » (22 déc.), « la map » au lieu de `self.contacts` (26 déc.).
+- Dire « la case existe encore » avant « ça ne compile pas » : j'en ai déduit que ça compilait. (20 déc.)
+- Des durées annoncées trop courtes : « 20 à 30 min » en ont duré 45. (23 déc.)
 
 ## À essayer
 
-- Une question de vérification compare avec un cas déjà vu (« comme `pseudo` tout à l'heure »). (20 déc.)
-- Une faute de frappe : montrer le message du compilateur et passer à la suite. (18 déc.)
-- Regrouper les petites corrections en une seule demande : demandées une par une, je ne relance plus le code entre deux. Claude relance toujours lui-même. (18 déc.)
-- Donner un programme cassé à réparer, plutôt qu'une prévision, quand une notion bloque.
-- Corriger un mot de vocabulaire en donnant tout de suite la raison, sauf ceux que je garde exprès (« redéclarer », voir mon profil). (19 déc.)
-- Dire « au total » ou « en même temps » dans les questions sur la mémoire. (19 déc.)
-- Une pause proposée à 45 min n'a pas été prise : la proposer, sans insister. (21 déc. soir)
-- Semaine 3 : continuer les `main` imposés dans les consignes, et des questions de conception comme « demander ou faire » que j'ai soulevée seul. (22 déc.)
-- Pratiquer une notion dans un script guidé avant de la mettre dans le script « refaire seul ». (22 déc.)
-- Plus de petits scripts sur les enums, qui reviennent aux jours suivants, pas seulement le jour où on les voit. (22 déc.)
-- Une forme raccourcie : partir de la forme longue que je connais, dès le premier exemple. (23 déc.)
-- Avant de donner un exercice, vérifier qu'une forme déjà connue ne le résout pas aussi bien. (23 déc.)
-- Mes mauvais paris du jour 15 portent sur le moment, pas sur la cause. Demander à chaque pari : « refusé à la compilation, panic au lancement, ou résultat faux ? » (23 déc.)
-- D'autres scripts comme `quests` : un petit jeu, une liste de structs avec un enum, à prolonger d'une séance à l'autre. Première suite de `quests` faite le 24 déc. ; `hangman` peut aussi se prolonger. (23-24 déc.)
 - Échauffement du jour 19 : trois lignes refusées, avec la raison de chacune (move, trou dans une liste, texte indexé) et le moment. (26 déc.)
-- Rustlings s'ouvre maintenant sur `quiz2`, et les `modules` ont été sautés : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
-- J'ai peur de ne pas pouvoir ressortir toutes les notions pour faire quelque chose (déjà dit au jour 9). Régulièrement, un petit script qui en mélange plusieurs anciennes, d'abord sans notes, puis avec : ce que je dois chercher montre quoi revoir. (23 déc.)
-- Agent `exercise-checker` (`.claude/agents/`), à ma demande : lui donner la consigne de chaque script et la notion du jour, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Essayé sur deux consignes du jour 15 : il retrouve comment j'ai évité `.get()` dans `print_last`, mais pas que `quests` ne disait pas clairement « deux structs ». Claude trie ses remarques. Essai aux jours 16, 17 et 18 : noter ici ce qu'il a trouvé, puis le garder ou l'enlever. Jour 16 : deux vrais défauts dans `hangman` (on pouvait éviter de construire un `String` avec `print!` ; rien sur une lettre proposée deux fois), corrigés avant de me donner la consigne. Jour 17 (`word_count`) : consigne jugée bonne, sortie attendue confirmée ; mais il n'a pas signalé le compteur vide dans `most_frequent`, ni l'envie de mettre des `&str` comme clés (E0106). Jour 18 (`contacts`) : « genre » ambigu et un cas `léo` manquant, corrigés avant de me la donner ; mais il n'a pas prévu mon blocage sur `find`. Bilan : utile pour les consignes longues, on le garde. (23-26 déc.)
+- À chaque pari, demander : « refusé à la compilation, panic au lancement, ou résultat faux ? » Mes erreurs portaient sur le moment ; mieux depuis le 26 déc. (23-26 déc.)
+- Les constantes : je les oublie « à chaque fois ». Une seule question en fin de script : « quels nombres ont un sens ? » (19 et 26 déc.)
+- J'ai peur de ne pas pouvoir ressortir toutes les notions (jour 9, puis 23 déc.) : régulièrement, un petit script qui en mélange plusieurs anciennes, sans notes puis avec. Premier essai avec `contacts`, réussi avec quelques aides sur `find` et `remove`. (26 déc.)
+- Prolonger `quests`, `hangman` ou `contacts` plutôt que repartir de zéro ; refaire passer les enums dans les scripts suivants. (22 au 26 déc.)
+- Rustlings s'ouvre sur `quiz2`, et les `modules` ont été sautés : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
+- Agent `exercise-checker`, essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`. Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)

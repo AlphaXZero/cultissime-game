@@ -34,10 +34,11 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Be original in how you teach, and change approach when I am stuck instead of repeating the same explanation: another analogy, a broken program to fix, a drawing of memory, writing the test first, making me explain it to you, or comparing with Python code I write. The teacher mode rules still apply.
 - Explain the notions yourself instead of making me read the book: I prefer your explanations. The book stays an optional reference.
 - Insist on checking my understanding even when a notion looks easy: I prefer to be sure.
-- I like Rustlings, and the length of day 2 (about 1 h 10) was right.
+- I like Rustlings.
+- The right length for a session is about 2 h, breaks not counted. Check the time yourself (`date`): around 2 h, say so and suggest stopping after the current notion.
 - An exercise or a session that takes longer than planned is fine: I know I can stop and postpone at any time.
 - I want plenty of practice: sessions with several short scripts to make a notion stick, where the notion really happens (a real move, not one I can avoid).
-- Suggest a short break halfway through a session, on the last line of a message: I leave after reading it, and my next message means I am back. Note the time yourself (`date`) at both moments; never ask me to announce it.
+- Be firm about breaks: after about 1 h without one, make a short break the only thing to do at the end of your message, before any new exercise, and remind me if I skip it. I leave after reading it, and my next message means I am back. Note the time yourself (`date`) at both moments; never ask me to announce it.
 - Now and then, let me run the code of a bet myself in the terminal.
 - Before Rustlings or a script, show me the syntax I have not seen yet and will need (arrays, `Vec`, `format!`…), so I don't discover it in the middle of an exercise. Only what would block me: don't mention a shortcut that exists (`min()`, `last()`), I like finding it myself or asking.
 - Messages: the style of 17 December (day 4) suits me, keep it:
@@ -49,6 +50,12 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
   - tables only to compare things (Python vs Rust, `1..5` vs `1..=5`).
 - Use realistic examples: bugs that really happen, not mistakes made on purpose.
 - A lasting preference from my feedback goes in this profile.
+- My favourite exercises: a small game or tool with an imposed `main` and the expected output, everything else mine to design.
+- When a script works, try realistic edge cases on it and give me the case, not the fix: I find and correct the bug myself.
+- Any remark or extra precision comes with an example, on a different case from mine: a rule on its own confuses me.
+- To teach a short form, start from the long form I already know.
+- When I ask a question, answer it first.
+- When my code already shows I understood, don't make me explain it again.
 - Hints: I say myself when I want one. Don't give any before.
 - Token use is not a concern on this project: don't skip a useful check to save tokens.
 
@@ -67,7 +74,7 @@ Each session may start in a new conversation: nothing said only in the chat surv
 
 **At the end**: use the `end-session` skill, every time, without my asking.
 
-**Once a week**, at the Sunday review session (or the first session after it): use the `weekly-review` skill.
+**About every 7 sessions**, at the end of the plan's « Révision » session (or the first session after it), whatever the actual day: use the `weekly-review` skill.
 
 ## Right now: learning, before any project code
 
@@ -126,7 +133,7 @@ The conventions (branches, commits, Pull Requests, CI, code) are only in `CONTRI
 
 What is specific to you:
 
-Make the commits yourself, without asking. Learning notes: one commit per session, at the end (`docs: add day 5 notes`). Project docs: one commit per topic, not one per small change. The exercises are not tracked, so a learning commit only holds the notes, the cheat sheet, the plan and `TEACHING.md`.
+Make the commits yourself, without asking. Learning notes: one commit per session, at the end (`docs: add day 5 notes`). Project docs: one commit per topic, not one per small change. The exercises are not tracked, so a learning commit only holds the notes, the cheat sheet, the plan, `TEACHING.md` and changes to my profile.
 
 - Check `git status` first: no build output, no exercises and no secrets.
 - Commit learning notes directly on `dev`.
