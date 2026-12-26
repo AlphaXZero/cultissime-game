@@ -4,7 +4,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- Refusé par le compilateur ou panic au lancement ? Je trouve la cause, mais pas toujours le moment. Le 25 déc., `&players[2]` (un `Vec` de 2), `scores["Zoé"]` puis `stock["Poire"]` : j'ai dit « ça ne compile pas » ou « ça compile », et c'étaient trois panics. Repère : types, move et prêts, à la compilation ; clé ou indice entre crochets, toujours au lancement, car la clé peut venir du clavier. (23-25 déc.)
+- Refusé par le compilateur ou panic au lancement ? Le 26 déc., mes deux panics étaient justes (`loans["dune"]`, `names.remove(i)` dans un `for`). Mais quand c'est la compilation, je dis encore « ça ne marche pas » sans donner le moment. Repère : types, move et prêts, à la compilation ; clé ou indice entre crochets, au lancement. (23-26 déc.)
+- Trois refus que je mélange : lire une variable déjà moved (E0382), sortir un `String` d'une liste (E0507, le trou), indexer un texte (E0277, les octets). Pour `loans.insert(title, 3)` puis `{title}`, j'ai donné la raison du trou ; pour `waiting[0]` sur un `Vec<String>`, celle des octets. Se demander : « quel est le type de ce que j'indexe ? » (26 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -70,6 +71,10 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `texte.split_whitespace()` : les mots un par un, le `split()` de Python. `texte.lines()` : ligne par ligne ; `ligne.split(',')` : les morceaux entre les virgules. (25 déc.)
 - Un `&str` dans le field d'une struct : E0106, *missing lifetime specifier* (semaine 4). Se demander si la struct possède la donnée ; si oui, `String`. (25 déc.)
 - `entry` renvoie un enum, `Entry`, avec les variants `Occupied` et `Vacant`. Un enum peut être une clé avec `#[derive(Hash, PartialEq, Eq)]`. (25 déc.)
+- `.or_default()` : comme `.or_insert(0)` pour un nombre, sans rien entre les parenthèses. `map.values()` : seulement les valeurs, trouvé seul dans `contacts`. (26 déc.)
+- `Vec` d'enum : chaque élément est un seul cas parmi une liste fermée, par exemple l'historique d'un chat (un message **ou** une arrivée). (26 déc.)
+- Une information écrite deux fois (le nom dans la clé et dans `Contact`) peut finir par se contredire. Ma question. Ici il le fallait, car `contact.label()` affiche le nom. (26 déc.)
+- `Contact::new` peut renvoyer un `Option<Contact>` pour refuser un mauvais numéro : mon idée. `Result` dira aussi pourquoi, semaine 4. (26 déc.)
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)
@@ -249,7 +254,7 @@ self.quests.push(Quest { title: String::from(title), status: QuestStatus::ToBegi
 let Some(quest) = self.quests.get_mut(index) else { return; };   // quest : lien dans la liste
 ```
 **Différence avec Python** : `for s in scores: s += 1` n'y change pas la liste, et `for` n'y prend jamais la liste.
-**Piège** : j'ai cru que `scores.len()` marchait après `for score in scores` (E0382, moved dans la boucle). J'ai écrit `for i in &mut li` alors que `li` était déjà un `&mut` : `&mut &mut Vec<i32>` ne se parcourt pas (E0277). `let winner = players[0];` sur des `String` : E0507, `&players[0]`, `.clone()` ou `.remove(0)`. Et dans `stats`, un `else if` entre max et min : sur une liste croissante, le min n'était jamais lu et restait à 1000.
+**Piège** : j'ai cru que `scores.len()` marchait après `for score in scores` (E0382, moved dans la boucle). J'ai écrit `for i in &mut li` alors que `li` était déjà un `&mut` : `&mut &mut Vec<i32>` ne se parcourt pas (E0277). `let winner = players[0];` sur des `String` : E0507, `&players[0]`, `.clone()` ou `.remove(0)`. Et dans `stats`, un `else if` entre max et min : sur une liste croissante, le min n'était jamais lu et restait à 1000. Prévu juste le 26 déc. : `liste.remove(i)` dans `for i in 0..liste.len()` panique, car la fin de l'intervalle est calculée une seule fois.
 
 ## 18. Textes : octets, caractères et `.chars()` (24 déc.)
 **En bref** : avec mes mots, `É` est sur 2 octets, donc Rust refuse `name[0]` à la compilation : il ne veut pas couper un caractère en 2. `.len()` compte des octets, `.chars().count()` des caractères. `.chars()` est un marque-page dans le texte : ce qu'il reste à lire raccourcit à chaque `.next()`, qui donne un `Option<char>` ; le texte, lui, ne change pas. Un `char` fait 4 octets, mais 1 à 4 dans un texte.
@@ -269,4 +274,14 @@ let count = self.word_count.entry(String::from(word)).or_insert(0);   // 0 : poi
 for (word, count) in &self.word_count { println!("{word} : {count}"); }
 ```
 **Différence avec Python** : une `HashMap` n'a pas d'ordre, l'affichage change d'un lancement à l'autre ; toutes les clés ont le même type, toutes les valeurs aussi.
-**Piège** : dans `stock`, `or_insert(add_amount)` puis `+= add_amount` comptait la première livraison deux fois. J'ai cru que `lives += 1` marchait avec `lives` un `&mut u32` (E0368), et que deux `entry` à la suite compilaient : deux `&mut` sur la même map (E0499), il faut finir avec le premier avant de demander le second. Et `most_frequent` renvoyait `""` pour un compteur vide : encore un « aucun » déguisé, `Option<&str>`.
+**Piège** : dans `stock`, `or_insert(add_amount)` puis `+= add_amount` comptait la première livraison deux fois. J'ai cru que `lives += 1` marchait avec `lives` un `&mut u32` (E0368), et que deux `entry` à la suite compilaient : deux `&mut` sur la même map (E0499), il faut finir avec le premier avant de demander le second. Et `most_frequent` renvoyait `""` pour un compteur vide : encore un « aucun » déguisé, `Option<&str>`. Le 26 déc., `let Some(name) = self.contacts.get_mut(name)` redéclarait `name`, devenu un `&mut Contact` : `remove(name)` cherchait avec un contact (`Hash` *is not satisfied*). `.remove(cle)` donne déjà un `Option`, un seul `match` suffit. Et `find` promettait `Option<Contact>`, un don, d'où mes essais de `clone` : pour prêter, `Option<&Contact>`.
+
+## 20. Choisir entre `Vec`, `HashMap` et struct (26 déc.)
+**En bref** : deux questions séparées. Comment décrire **un** élément ? Une struct, s'il a plusieurs infos. Comment ranger **tous** les éléments ? Avec mes mots : « ordre => `Vec` ». Une `HashMap` demande deux choses : je cherche par une clé unique, et l'ordre ne compte pas.
+```rust
+players: Vec<Player>,                  // quiz : affichés dans l'ordre d'arrivée
+contacts: HashMap<String, Contact>,    // répertoire : cherchés par nom, sans ordre
+grades: Vec<u32>,                      // ni ordre ni clé : un Vec aussi
+```
+**Différence avec Python** : une liste de `dict` y est courante ; en Rust, un `dict` qui a toujours les mêmes clés devient une struct, et une faute sur le nom d'un field est refusée à la compilation.
+**Piège** : pour le quiz, j'ai commencé avec un `Vec<HashMap<String, i32>>` : plus de place pour les bonnes réponses. « C'est nul et complexe », une `HashMap` n'est pas faite pour décrire une seule chose. Et pour `contacts`, j'ai choisi `Vec` « parce qu'il y a 3 infos » : c'est la raison de prendre une struct.

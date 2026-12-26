@@ -25,7 +25,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux, même dans un seul appel (`r.agrandir_comme(&r)` : E0502). Un prêt dure jusqu'à sa **dernière utilisation**.
 - `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui.
 - Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
-- Longueur d'un texte : `s.len()` compte des **octets**, `s.chars().count()` des **caractères** (`"Élodie"` : 7 et 6). Premier caractère : `s.chars().next()`, un `Option<char>`.
 - Modifier un champ, ou appeler une méthode `&mut self` : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel.
 - Une règle s'écrit **une seule fois**, dans le type qui **possède les données** dont elle a besoin : `Quest` avance, `QuestLog` la trouve.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
@@ -36,6 +35,8 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return` quitte toute la fonction, `break` la boucle). Valeur de remplacement : `match`.
 - `for x in liste` **prend** la liste, `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
 - **Quel moment ?** Types, move, prêts : **refusé à la compilation**. Clé ou indice entre crochets (`liste[i]`, `map["Zoé"]`) : **panic au lancement**. S'il peut manquer : `.get()` ou `.get_mut()`, un `Option`.
+- **`HashMap`** si je cherche par une **clé unique** et que l'**ordre ne compte pas** ; sinon **`Vec`**. Plusieurs infos sur **un** élément : une **struct**, qui se range dans les deux.
+- Chercher sans donner : `fn find(&self, ...) -> Option<&Contact>`. `Option<Contact>` promet un **don**, donc une copie ou un trou.
 - `HashMap` : `insert` **remplace** la valeur. Ajouter : `let n = map.entry(cle).or_insert(0); *n += 5;`. Entre parenthèses, le **point de départ**, pas la quantité.
 - Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
 - `liste[0]` sur des `String` : E0507, **pas de trou** dans une liste. `&liste[0]`, `.clone()` ou `.remove(0)`.

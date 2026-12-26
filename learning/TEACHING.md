@@ -61,6 +61,13 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - L'argument de la clé tapée au clavier, pour montrer que le compilateur ne peut pas savoir si une clé existe. À revérifier. (25 déc.)
 - Mon retour sur le jour 17 : « la séance était très bien comme d'hab ». (25 déc.)
 
+- Me laisser essayer ma mauvaise idée (`Vec` de `HashMap`) : « c'est nul et complexe je viens de comprendre ». (26 déc.)
+- Deux scripts presque pareils où un seul mot de la consigne (l'ordre) change le choix : j'ai trouvé la règle moi-même. (26 déc.)
+- Un cas limite réaliste (deux « Ada ») : prévu juste et corrigé en 4 minutes. (26 déc.)
+- Mettre `.remove()` dans un pari juste avant le script, au lieu de le glisser dans la consigne. (26 déc.)
+- Deux questions précises face à une erreur (« quel est le type de `name` ici ? », « qui possède le contact ? ») : `remove` et `find` réparés seul. (26 déc.)
+- Mon retour sur le jour 18 : « très bonne séance, j'ai beaucoup aimé le script » (`contacts`), et ce n'est pas grave si c'est plus long que prévu. J'ai demandé moi-même si mon code était propre. (26 déc.)
+
 ## Ce qui ne marche pas
 
 - Les exemples artificiels, avec une erreur qu'il faut faire exprès. (16 déc.)
@@ -100,6 +107,10 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Me faire remplir un tableau pour retrouver une cause que je venais d'expliquer : je demandais la solution la plus courte. Répondre d'abord à la question posée. (25 déc.)
 - La syntaxe utile (`split_whitespace`) glissée juste avant une longue consigne : je ne l'ai pas lue et je voulais découper le texte à la main. La faire essayer dans un pari avant. (25 déc.)
 
+- Une précision ajoutée sans exemple (« pas d'ordre ne suffit pas ») alors que je venais de comprendre : « cette phrase n'a pas de sens ? ». Le tableau des trois cas aurait dû venir en premier. (26 déc.)
+- « La map » pour parler de `self.contacts` : je ne savais pas ce que c'était. Dire le nom du field. (26 déc.)
+- « Les notes d'un élève » : j'ai lu « des élèves ». Encore une question ambiguë. (26 déc.)
+
 ## À essayer
 
 - Une question de vérification compare avec un cas déjà vu (« comme `pseudo` tout à l'heure »). (20 déc.)
@@ -116,7 +127,7 @@ Une ligne par observation, avec la date. Une page au maximum : on retire ce qui 
 - Avant de donner un exercice, vérifier qu'une forme déjà connue ne le résout pas aussi bien. (23 déc.)
 - Mes mauvais paris du jour 15 portent sur le moment, pas sur la cause. Demander à chaque pari : « refusé à la compilation, panic au lancement, ou résultat faux ? » (23 déc.)
 - D'autres scripts comme `quests` : un petit jeu, une liste de structs avec un enum, à prolonger d'une séance à l'autre. Première suite de `quests` faite le 24 déc. ; `hangman` peut aussi se prolonger. (23-24 déc.)
-- Échauffement du jour 18 : le moment (compilation ou lancement) sur un nouvel exemple avec une `HashMap`, puis où ranger une règle. (24-25 déc.)
+- Échauffement du jour 19 : trois lignes refusées, avec la raison de chacune (move, trou dans une liste, texte indexé) et le moment. (26 déc.)
 - Rustlings s'ouvre maintenant sur `quiz2`, et les `modules` ont été sautés : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
 - J'ai peur de ne pas pouvoir ressortir toutes les notions pour faire quelque chose (déjà dit au jour 9). Régulièrement, un petit script qui en mélange plusieurs anciennes, d'abord sans notes, puis avec : ce que je dois chercher montre quoi revoir. (23 déc.)
-- Agent `exercise-checker` (`.claude/agents/`), à ma demande : lui donner la consigne de chaque script et la notion du jour, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Essayé sur deux consignes du jour 15 : il retrouve comment j'ai évité `.get()` dans `print_last`, mais pas que `quests` ne disait pas clairement « deux structs ». Claude trie ses remarques. Essai aux jours 16, 17 et 18 : noter ici ce qu'il a trouvé, puis le garder ou l'enlever. Jour 16 : deux vrais défauts dans `hangman` (on pouvait éviter de construire un `String` avec `print!` ; rien sur une lettre proposée deux fois), corrigés avant de me donner la consigne. Jour 17 (`word_count`) : consigne jugée bonne, sortie attendue confirmée ; mais il n'a pas signalé le compteur vide dans `most_frequent`, ni l'envie de mettre des `&str` comme clés (E0106). (23-25 déc.)
+- Agent `exercise-checker` (`.claude/agents/`), à ma demande : lui donner la consigne de chaque script et la notion du jour, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Essayé sur deux consignes du jour 15 : il retrouve comment j'ai évité `.get()` dans `print_last`, mais pas que `quests` ne disait pas clairement « deux structs ». Claude trie ses remarques. Essai aux jours 16, 17 et 18 : noter ici ce qu'il a trouvé, puis le garder ou l'enlever. Jour 16 : deux vrais défauts dans `hangman` (on pouvait éviter de construire un `String` avec `print!` ; rien sur une lettre proposée deux fois), corrigés avant de me donner la consigne. Jour 17 (`word_count`) : consigne jugée bonne, sortie attendue confirmée ; mais il n'a pas signalé le compteur vide dans `most_frequent`, ni l'envie de mettre des `&str` comme clés (E0106). Jour 18 (`contacts`) : « genre » ambigu et un cas `léo` manquant, corrigés avant de me la donner ; mais il n'a pas prévu mon blocage sur `find`. Bilan : utile pour les consignes longues, on le garde. (23-26 déc.)
