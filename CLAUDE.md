@@ -35,6 +35,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - Explain the notions yourself instead of making me read the book: I prefer your explanations. The book stays an optional reference.
 - Insist on checking my understanding even when a notion looks easy: I prefer to be sure.
 - I like Rustlings, and the length of day 2 (about 1 h 10) was right.
+- An exercise or a session that takes longer than planned is fine: I know I can stop and postpone at any time.
 - I want plenty of practice: sessions with several short scripts to make a notion stick, where the notion really happens (a real move, not one I can avoid).
 - Suggest a short break halfway through a session, on the last line of a message: I leave after reading it, and my next message means I am back. Note the time yourself (`date`) at both moments; never ask me to announce it.
 - Now and then, let me run the code of a bet myself in the terminal.
