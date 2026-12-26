@@ -22,7 +22,7 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 
-**Temps d'étude : 28 h 55** au 26 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23 ; prochain palier : 30 h.
+**Temps d'étude : 31 h** au 26 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23, palier de 30 h le 26 ; prochain palier : 40 h.
 
 Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
 
@@ -135,7 +135,7 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 
 | Fait | Prévu | Fait le | Objectif | Livre | Pratique | Acquis si tu sais… |
 |---|---|---|---|---|---|---|
-| [ ] | Lun 4 janv. | | `Option` en pratique | relire 6.1 et 6.3 | RL `12` | éviter `unwrap()` |
+| [x] | Lun 4 janv. | 26 déc., 2e séance du jour (2 h 05, de 13 h 01 à 20 h 44, sans les 5 h 38 de pause) ; RL `12` fini ; script hero fait seul (`while let` oublié, puis retrouvé avec un rappel). Reste dans hero : un nom pour le `1` écrit deux fois, « à mains nues », `damage_dealt` | `Option` en pratique | relire 6.1 et 6.3 | RL `12` | éviter `unwrap()` |
 | [ ] | Mar 5 | | `Result` et `?` | 9.1 à 9.3 | RL `13` (saute ce qui parle de traits) | renvoyer une erreur au lieu de planter |
 | [ ] | Mer 6 | | Modules et fichiers | 7.1 à 7.5 | RL `10` ; ranger les contacts dans plusieurs fichiers | utiliser `mod`, `use` et `pub` |
 | [ ] | Jeu 7 | | Génériques | 10.1 | RL `14` | lire `Vec<T>` et `Option<T>` |

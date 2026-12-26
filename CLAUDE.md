@@ -52,6 +52,8 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - A lasting preference from my feedback goes in this profile.
 - My favourite exercises: a small game or tool with an imposed `main` and the expected output, everything else mine to design.
 - When a script works, try realistic edge cases on it and give me the case, not the fix: I find and correct the bug myself.
+- After every script, also look for what could be written better using only notions I already know, and tell me where, not how.
+- Typos (a text, a variable name): give me the correction directly, don't make me look for them.
 - Any remark or extra precision comes with an example, on a different case from mine: a rule on its own confuses me.
 - To teach a short form, start from the long form I already know.
 - When I ask a question, answer it first.

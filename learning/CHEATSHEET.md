@@ -15,7 +15,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 
 ## À ne pas oublier
 
-- `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`.
+- `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`. Pareil pour les arms d'un `match`.
 - Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, dernier indice `len() - 1`.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
 - Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie. **Sauf une struct** : jamais `Copy` toute seule, il faut `#[derive(Clone, Copy)]`.
@@ -30,15 +30,16 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
 - À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.
 - « Aucun » s'écrit **`None`**, jamais `0`, `""` ni `Some(0)`. Une donnée qui n'existe que dans un état va **dans son variant**, pas dans un field `Option` à côté.
-- Tous les arms d'un `match` donnent le **même type** : un arm qui finit par `println!` vaut `()`.
-- Sortir un `String` d'un variant derrière `&self` : `match &self.status` (sinon E0507). Un nombre est copié, pas besoin de `&`.
-- **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return` quitte toute la fonction, `break` la boucle). Valeur de remplacement : `match`.
+- **Lire sans prendre** : `match &x`, le `&` sur la valeur donnée, pas dans `Some(&p)`. Sinon, un `String` sorti est moved (E0382, ou E0507 derrière `&self`). Un nombre est copié, pas besoin de `&`.
+- **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return` quitte toute la fonction, `break` la boucle). Valeur de remplacement : `match`, ou `x.unwrap_or(0)` si `0` a le bon **sens**.
+- `unwrap()` et `expect("…")` **arrêtent tout** si c'est `None` : bien dans un test, à éviter ailleurs.
+- **`while let Some(x) = liste.pop()`** : tant qu'il y en a. `pop()` donne le **dernier**, dans un `Option`.
 - `for x in liste` **prend** la liste, `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
-- **Quel moment ?** Types, move, prêts : **refusé à la compilation**. Clé ou indice entre crochets (`liste[i]`, `map["Zoé"]`) : **panic au lancement**. S'il peut manquer : `.get()` ou `.get_mut()`, un `Option`.
+- **Quel moment ?** « Faut-il connaître les valeurs pour voir le problème ? » Types, move, prêts : **refusé à la compilation**. Clé ou indice entre crochets (`liste[i]`, `map["Zoé"]`) : **panic au lancement**. S'il peut manquer : `.get()` ou `.get_mut()`, un `Option`.
 - **`HashMap`** si je cherche par une **clé unique** et que l'**ordre ne compte pas** ; sinon **`Vec`**. Plusieurs infos sur **un** élément : une **struct**, qui se range dans les deux.
 - Chercher sans donner : `fn find(&self, ...) -> Option<&Contact>`. `Option<Contact>` promet un **don**, donc une copie ou un trou.
 - `HashMap` : `insert` **remplace** la valeur. Ajouter : `let n = map.entry(cle).or_insert(0); *n += 5;`. Entre parenthèses, le **point de départ**, pas la quantité.
 - Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
-- `liste[0]` sur des `String` : E0507, **pas de trou** dans une liste. `&liste[0]`, `.clone()` ou `.remove(0)`.
+- `liste[0]` sur des `String` : E0507, **pas de trou**. `&liste[0]`, `.clone()` ou `.remove(0)`.
 - Un nouveau variant : penser aussi à la **conversion depuis le texte** (`match` avec `_`), que le compilateur ne signale pas.
 - Un nombre qui a un **sens** (`10` chiffres, `5` questions) : `const PHONE_LENGTH: usize = 10;`, pas la valeur en dur. Je l'oublie à chaque fois : relire mes nombres avant de dire « fini ».

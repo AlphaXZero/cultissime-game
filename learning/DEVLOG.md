@@ -4,8 +4,9 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- Refusé par le compilateur ou panic au lancement ? Le 26 déc., mes deux panics étaient justes (`loans["dune"]`, `names.remove(i)` dans un `for`). Mais quand c'est la compilation, je dis encore « ça ne marche pas » sans donner le moment. Repère : types, move et prêts, à la compilation ; clé ou indice entre crochets, au lancement. (23-26 déc.)
-- Trois refus que je mélange : lire une variable déjà moved (E0382), sortir un `String` d'une liste (E0507, le trou), indexer un texte (E0277, les octets). Pour `loans.insert(title, 3)` puis `{title}`, j'ai donné la raison du trou ; pour `waiting[0]` sur un `Vec<String>`, celle des octets. Se demander : « quel est le type de ce que j'indexe ? » (26 déc.)
+- Refusé par le compilateur ou panic au lancement ? Le 26 déc. au soir, mes raisons étaient justes (sortir un `String` d'une liste, texte indexé, variable moved), mais j'ai dit deux fois « panic » pour un refus, et j'ai cru que `names.len()` marchait après `let team = names;`. Se demander : « faut-il connaître les valeurs pour voir le problème ? » Non : refusé. Oui : panic. (23-26 déc.)
+- Un `Option` dans un `Option` : `[None].pop()` donne `Some(None)`, `[].pop()` donne `None`. J'ai trouvé `while let Some(Some(integer))` seul, mais ça me paraît encore étrange : à reprendre reposé, sur un exemple concret. (26 déc.)
+- `unwrap_or` : compris, mais pas encore écrit moi-même dans un script. (26 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -31,7 +32,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Clippy `needless_range_loop` : `for i in 0..t.len()` avec `t[i]` ; il propose `.enumerate()`, semaine 5. (20 déc.)
 - Macro : remplacée par du code pendant la compilation. `println!` lit `"{} et {}"`, compte les `{}` et voit qu'il manque un argument ; une fonction ne reçoit ses valeurs qu'à l'exécution. (20 déc.)
 - `texte.push_str(" *")` ajoute à la fin d'un `String` (le `+=` de Python) ; il attend un `&str`, d'où `push_str(&format!(...))`. (20 déc.)
-- `"texte".to_string()` comme `String::from` ; `.unwrap()` déballe un `Option` ou plante, semaine 3. (20 déc.)
+- `"texte".to_string()` comme `String::from`. (20 déc.)
 - Paramètre `_journal` : « je ne m'en sers pas exprès ». Une fonction qui prend la valeur sans rien en faire la libère : c'est `drop(x)`. (20 déc.)
 - Clippy `ptr_arg` : propose `&str` au lieu de `&String` en paramètre. Compris au jour 10, voir la section 12. (20 déc.)
 - Tuple : `let j = ("Ada", 12);`, `j.0` pour lire (pas de crochets), `let (pseudo, score) = j;` pour déballer. Modifiable avec `mut`, contrairement à Python, mais jamais sa taille ni ses types. `&j.1` donne un `&i32`, qu'on ne peut pas comparer à `2` (E0277). (21 déc.)
@@ -75,6 +76,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `Vec` d'enum : chaque élément est un seul cas parmi une liste fermée, par exemple l'historique d'un chat (un message **ou** une arrivée). (26 déc.)
 - Une information écrite deux fois (le nom dans la clé et dans `Contact`) peut finir par se contredire. Ma question. Ici il le fallait, car `contact.label()` affiche le nom. (26 déc.)
 - `Contact::new` peut renvoyer un `Option<Contact>` pour refuser un mauvais numéro : mon idée. `Result` dira aussi pourquoi, semaine 4. (26 déc.)
+- Un nombre comme `5` prend le type que le contexte demande, `i32` si rien ne le décide : dans `Some(5)` comparé à un `Option<u16>`, c'est déjà un `u16`, donc `5 as u16` est en trop. (26 déc.)
+- `assert_eq!(a, b)` panique si les deux valeurs sont différentes ; deux types différents sont refusés à la compilation. Tests : semaine 5. (26 déc.)
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)
@@ -285,3 +288,13 @@ grades: Vec<u32>,                      // ni ordre ni clé : un Vec aussi
 ```
 **Différence avec Python** : une liste de `dict` y est courante ; en Rust, un `dict` qui a toujours les mêmes clés devient une struct, et une faute sur le nom d'un field est refusée à la compilation.
 **Piège** : pour le quiz, j'ai commencé avec un `Vec<HashMap<String, i32>>` : plus de place pour les bonnes réponses. « C'est nul et complexe », une `HashMap` n'est pas faite pour décrire une seule chose. Et pour `contacts`, j'ai choisi `Vec` « parce qu'il y a 3 infos » : c'est la raison de prendre une struct.
+
+## 21. Ouvrir un `Option` en pratique : `unwrap`, `unwrap_or`, `while let` (26 déc.)
+**En bref** : `unwrap()` et `expect("…")` ouvrent le colis et arrêtent tout le programme si c'est `None`. `unwrap_or(0)` donne une valeur de remplacement, du même type, seulement si elle a le bon sens : `0` veut dire « pas de remise », mais avec mes mots, pour une note, « aucun défaut en int n'est bien ». Dans un test, la panic est mieux : on veut être prévenu. `while let` : tant que ça donne un `Some`, continue.
+```rust
+let price = 100 - discount("ETE").unwrap_or(0);          // 100
+while let Some(weapon) = self.weapons.pop() { /* … */ }  // pop : le dernier, dans un Option
+match &self.current_weapon { Some(w) => w.damage, None => 1 };   // & : lire sans prendre
+```
+**Différence avec Python** : `unwrap_or` ressemble à `d.get(cle, 0)`. `[].pop()` y lève une `IndexError`, ici c'est `None`.
+**Piège** : j'ai cru que `expect("pas un nombre")` mettait ce texte à la place de la valeur : il plante avec ce message. `unwrap_or(0)` sur un restaurant jamais noté affichait « 0/5 ». J'ai cru que `match winner { Some(Player { name, score }) => … }` laissait `winner` utilisable : `name` est un `String`, donc moved (E0382, *partially moved*). Et j'ai mis le `&` dans `Some(&p)` : il va sur la valeur donnée, `match &winner`.

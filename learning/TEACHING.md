@@ -14,6 +14,7 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Une seule question pour trancher : « possède-t-il quelque chose ailleurs ? » (20 déc.).
 - Partir de ma forme longue pour montrer la courte : `match` puis `let...else` (23 déc.), `match` et `insert` puis `entry` (25 déc.).
 - Partir de mon idée ou de mon propre code : `push_str` qui déplace peut-être (21 déc.), la ligne du quiz (19 déc.).
+- Comparer une forme nouvelle à un appel de fonction : `length(&journal)`, puis `match &optional_point` (« oh oui merci, j'ai compris »). (26 déc.)
 
 **Paris et erreurs**
 
@@ -39,7 +40,7 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Deux scripts presque pareils où un seul mot de la consigne change le choix (l'ordre) : j'ai trouvé la règle moi-même. (26 déc.)
 - La syntaxe nouvelle dans un pari ou un tableau avant l'exercice : « c'était très bien » (21 déc.), `.remove()` (26 déc.).
 
-**Mes retours** : jour 9 « bonne séance, j'y vois plus clair » (20 déc.) ; jour 10 « très très bonne séance, j'ai tout compris » (21 déc.) ; jours 11 et 12 « très bonne séance, j'ai beaucoup aimé » (21-22 déc.) ; jour 13 « très bon cours, j'aime bien » (22 déc.) ; jour 14 « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; jour 15 « trop bien » (23 déc.) ; jour 16 « je comprends beaucoup mieux tout, je pense » (24 déc.) ; jour 17 « très bien comme d'hab » (25 déc.) ; jour 18 « très bonne séance », « j'ai beaucoup aimé le script » (26 déc.).
+**Mes retours** : jour 9 « bonne séance, j'y vois plus clair » (20 déc.) ; jour 10 « très très bonne séance, j'ai tout compris » (21 déc.) ; jours 11 et 12 « très bonne séance, j'ai beaucoup aimé » (21-22 déc.) ; jour 13 « très bon cours, j'aime bien » (22 déc.) ; jour 14 « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; jour 15 « trop bien » (23 déc.) ; jour 16 « je comprends beaucoup mieux tout, je pense » (24 déc.) ; jour 17 « très bien comme d'hab » (25 déc.) ; jour 18 « très bonne séance », « j'ai beaucoup aimé le script » (26 déc.) ; jour 19 « c'était super », mais « pas très en forme », des « erreurs bêtes », et « j'ai quand même bien réussi le dernier script » (26 déc.).
 
 ## Ce qui ne marche pas
 
@@ -55,6 +56,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Le script « refaire seul » sur une notion vue une seule fois dans un pari. (22 déc.)
 - Des mots inexacts de Claude : « caractères » pour `.len()` (20 déc.), « variante » (22 déc.), « la map » au lieu de `self.contacts` (26 déc.).
 - Dire « la case existe encore » avant « ça ne compile pas » : j'en ai déduit que ça compilait. (20 déc.)
+- Me proposer un autre programme au milieu d'un Rustlings : « je ne vais pas changer de truc en plein rustling ». Finir l'exercice d'abord. (26 déc.)
+- Expliquer une étourderie comme une confusion : pour un `else` de trop, « j'avais pas vu le else ». Montrer le mot, sans théorie. (26 déc.)
+- Dérouler une boucle à la main quand je suis fatigué : « comment faire ? ». Afficher chaque `pop()` avec `{:?}` allait mieux. (26 déc.)
 - Des durées annoncées trop courtes : « 20 à 30 min » en ont duré 45. (23 déc.)
 
 ## À essayer
@@ -63,10 +67,10 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Une question de vérification compare avec un cas déjà vu (« comme `pseudo` tout à l'heure »). (20 déc.)
 - Corriger un mot de vocabulaire en donnant tout de suite la raison. (19 déc.)
 - Des questions de conception comme « demander ou faire », ou le nom écrit deux fois, que je soulève seul. (22 et 26 déc.)
-- Échauffement du jour 19 : trois lignes refusées, avec la raison de chacune (move, trou dans une liste, texte indexé) et le moment. (26 déc.)
-- À chaque pari, demander : « refusé à la compilation, panic au lancement, ou résultat faux ? » Mes erreurs portaient sur le moment ; mieux depuis le 26 déc. (23-26 déc.)
+- `Some(Some(x))` : le reprendre à froid sur un exemple concret (un élève présent qui n'a pas répondu). Faire écrire `unwrap_or` dans un script. (26 déc.)
+- À chaque pari, demander : « refusé à la compilation, panic au lancement, ou résultat faux ? », puis « faut-il connaître les valeurs pour le voir ? ». Mes raisons sont justes, le moment encore non. (23-26 déc.)
 - Les constantes : je les oublie « à chaque fois ». Une seule question en fin de script : « quels nombres ont un sens ? » (19 et 26 déc.)
 - J'ai peur de ne pas pouvoir ressortir toutes les notions (jour 9, puis 23 déc.) : régulièrement, un petit script qui en mélange plusieurs anciennes, sans notes puis avec. Premier essai avec `contacts`, réussi avec quelques aides sur `find` et `remove`. (26 déc.)
 - Prolonger `quests`, `hangman` ou `contacts` plutôt que repartir de zéro ; refaire passer les enums dans les scripts suivants. (22 au 26 déc.)
 - Rustlings s'ouvre sur `quiz2`, et les `modules` ont été sautés : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
-- Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`. Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
+- Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`, une façon d'éviter la notion dans `hero`. « C'est trop bien » (26 déc.). Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
