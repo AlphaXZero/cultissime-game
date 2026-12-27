@@ -8,7 +8,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 |---|---|
 | `cargo new nom` | crée un projet dans le dossier `nom` |
 | `cargo run` | compile si le code a changé, puis lance |
-| `./target/debug/nom` | lance l'exécutable d'un projet Cargo, sans recompiler |
 | `cargo clippy` | donne des conseils sur le code |
 | `cargo add rand` | ajoute la crate `rand` dans `Cargo.toml` |
 | `Ctrl+C` | arrête un programme bloqué |
@@ -20,12 +19,11 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
 - Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie. **Sauf une struct** : jamais `Copy` toute seule, il faut `#[derive(Clone, Copy)]`.
 - `.clone()` seulement si je **donne** la valeur **et** que j'ai encore besoin de l'original. Un clone qui fait taire E0382 cache souvent un bug.
-- Un `&str` (ce que renvoie `trim()`) est un **lien** : il doit servir **avant** que son `String` soit libéré (E0597).
 - `&x` : lien **lecteur**. `&mut x` : lien **éditeur**, à 3 endroits : `let mut x`, le type `&mut String`, l'appel `&mut x`.
 - À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux, même dans un seul appel (`r.agrandir_comme(&r)` : E0502). Un prêt dure jusqu'à sa **dernière utilisation**.
 - `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui.
 - Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
-- Modifier un champ, ou appeler une méthode `&mut self` : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel.
+- Modifier un champ, appeler une méthode `&mut self` **ou `.next()`** : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel (E0596). La ligne `help:` du message montre où l'ajouter.
 - Une règle s'écrit **une seule fois**, dans le type qui **possède les données** dont elle a besoin : `Quest` avance, `QuestLog` la trouve.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
 - À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.
@@ -34,6 +32,9 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return` quitte toute la fonction, `break` la boucle). Valeur de remplacement : `match`, ou `x.unwrap_or(0)` si `0` a le bon **sens**.
 - `unwrap()` et `expect("…")` **arrêtent tout** si c'est `None` : bien dans un test, à éviter ailleurs.
 - **`while let Some(x) = liste.pop()`** : tant qu'il y en a. `pop()` donne le **dernier**, dans un `Option`.
+- **`Result`** : `Ok(valeur)` ou `Err(raison)`. Si le programme doit réagir selon la raison, un **enum d'erreur**, avec la donnée du message dans le variant.
+- **`?`** : sur `Ok`, donne la valeur ; sur `Err`, **quitte la fonction** avec l'erreur. La fonction doit renvoyer un `Result` avec le même type d'erreur.
+- `?` **n'annule rien** : d'abord toutes les vérifications, ensuite toutes les modifications.
 - `for x in liste` **prend** la liste, `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
 - **Quel moment ?** « Faut-il connaître les valeurs pour voir le problème ? » Types, move, prêts : **refusé à la compilation**. Clé ou indice entre crochets (`liste[i]`, `map["Zoé"]`) : **panic au lancement**. S'il peut manquer : `.get()` ou `.get_mut()`, un `Option`.
 - **`HashMap`** si je cherche par une **clé unique** et que l'**ordre ne compte pas** ; sinon **`Vec`**. Plusieurs infos sur **un** élément : une **struct**, qui se range dans les deux.
@@ -41,5 +42,4 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `HashMap` : `insert` **remplace** la valeur. Ajouter : `let n = map.entry(cle).or_insert(0); *n += 5;`. Entre parenthèses, le **point de départ**, pas la quantité.
 - Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
 - `liste[0]` sur des `String` : E0507, **pas de trou**. `&liste[0]`, `.clone()` ou `.remove(0)`.
-- Un nouveau variant : penser aussi à la **conversion depuis le texte** (`match` avec `_`), que le compilateur ne signale pas.
 - Un nombre qui a un **sens** (`10` chiffres, `5` questions) : `const PHONE_LENGTH: usize = 10;`, pas la valeur en dur. Je l'oublie à chaque fois : relire mes nombres avant de dire « fini ».

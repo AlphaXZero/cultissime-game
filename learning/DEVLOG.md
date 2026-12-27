@@ -4,9 +4,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- Refusé par le compilateur ou panic au lancement ? Le 26 déc. au soir, mes raisons étaient justes (sortir un `String` d'une liste, texte indexé, variable moved), mais j'ai dit deux fois « panic » pour un refus, et j'ai cru que `names.len()` marchait après `let team = names;`. Se demander : « faut-il connaître les valeurs pour voir le problème ? » Non : refusé. Oui : panic. (23-26 déc.)
-- Un `Option` dans un `Option` : `[None].pop()` donne `Some(None)`, `[].pop()` donne `None`. J'ai trouvé `while let Some(Some(integer))` seul, mais ça me paraît encore étrange : à reprendre reposé, sur un exemple concret. (26 déc.)
-- `unwrap_or` : compris, mais pas encore écrit moi-même dans un script. (26 déc.)
+- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.)
+- `for name in names` prend la liste **entière** : j'ai donné la raison du trou, qui est celle de `let first = names[0];`. Le verdict était juste. (27 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -20,7 +19,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `format!` et `String` : pour fabriquer un texte avec `{vies}` dedans et le garder dans une variable. Utilisé dans `fiche_joueur` (20 déc.). (17 déc.)
 - `&mut` : une fonction ne peut modifier ma variable que si c'est écrit à l'appel. Semaine 2. (17 déc.)
 - `{saisie:?}` affiche en mode debug (guillemets, `\n` visibles) ; `{total:.2}` arrondit à 2 décimales. (18 déc.)
-- Redemander quand la saisie n'est pas un nombre : `expect` plante, il faudra `match`. Semaine 3. (18 déc.)
+- Redemander quand la saisie n'est pas un nombre : `expect` plante. `match` sur le `Result` de `parse()` est étudié (section 22), il reste à le mettre dans une boucle de saisie. (18 et 27 déc.)
 - Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). (18 déc.)
 - `const NOM: i32 = 30;` : valeur connue à la compilation (pas de hasard ni de saisie), type obligatoire, jamais `mut`, possible hors de `main`. Je l'ai trouvé seul pour le quiz. (19 déc.)
 - Valeur en dur (*hardcoded*) : lui donner un nom quand elle revient à plusieurs endroits ou que son sens n'est pas évident. Le `5` écrit trois fois dans le quiz. (19 déc.)
@@ -75,7 +74,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `.or_default()` : comme `.or_insert(0)` pour un nombre, sans rien entre les parenthèses. `map.values()` : seulement les valeurs, trouvé seul dans `contacts`. (26 déc.)
 - `Vec` d'enum : chaque élément est un seul cas parmi une liste fermée, par exemple l'historique d'un chat (un message **ou** une arrivée). (26 déc.)
 - Une information écrite deux fois (le nom dans la clé et dans `Contact`) peut finir par se contredire. Ma question. Ici il le fallait, car `contact.label()` affiche le nom. (26 déc.)
-- `Contact::new` peut renvoyer un `Option<Contact>` pour refuser un mauvais numéro : mon idée. `Result` dira aussi pourquoi, semaine 4. (26 déc.)
+- `parse::<u32>()` : le type visé écrit dans l'appel, quand il n'y a pas de `let x: u32`. (27 déc.)
+- `insert` d'une `HashMap` renvoie l'**ancienne** valeur dans un `Option` : `None` pour une clé neuve. Mon `.expect("Le produit existe déjà")` aurait planté dès le premier produit. (27 déc.)
 - Un nombre comme `5` prend le type que le contexte demande, `i32` si rien ne le décide : dans `Some(5)` comparé à un `Option<u16>`, c'est déjà un `u16`, donc `5 as u16` est en trop. (26 déc.)
 - `assert_eq!(a, b)` panique si les deux valeurs sont différentes ; deux types différents sont refusés à la compilation. Tests : semaine 5. (26 déc.)
 ---
@@ -297,4 +297,25 @@ while let Some(weapon) = self.weapons.pop() { /* … */ }  // pop : le dernier, 
 match &self.current_weapon { Some(w) => w.damage, None => 1 };   // & : lire sans prendre
 ```
 **Différence avec Python** : `unwrap_or` ressemble à `d.get(cle, 0)`. `[].pop()` y lève une `IndexError`, ici c'est `None`.
-**Piège** : j'ai cru que `expect("pas un nombre")` mettait ce texte à la place de la valeur : il plante avec ce message. `unwrap_or(0)` sur un restaurant jamais noté affichait « 0/5 ». J'ai cru que `match winner { Some(Player { name, score }) => … }` laissait `winner` utilisable : `name` est un `String`, donc moved (E0382, *partially moved*). Et j'ai mis le `&` dans `Some(&p)` : il va sur la valeur donnée, `match &winner`.
+Un `Option` dans un `Option` : avec mes mots, sur une pile de copies, `None` veut dire « il n'y a plus de copie », et `Some(None)` « il y a une copie blanche ». (27 déc.)
+**Piège** : j'ai cru que `expect("pas un nombre")` mettait ce texte à la place de la valeur : il plante avec ce message. `unwrap_or(0)` sur un restaurant jamais noté affichait « 0/5 ». J'ai cru que `match winner { Some(Player { name, score }) => … }` laissait `winner` utilisable : `name` est un `String`, donc moved (E0382, *partially moved*). Et j'ai mis le `&` dans `Some(&p)` : il va sur la valeur donnée, `match &winner`. Le 27 déc., pour une quantité absente, j'ai essayé `let q = words.next() else { Some(1) };` : le `else` d'un `let...else` doit partir. C'était `unwrap_or("1")`, un texte, car `next()` donne un `&str`.
+
+## 22. `Result` : un échec avec sa raison (27 déc.)
+**En bref** : un enum comme `Option`, mais les deux variants contiennent quelque chose : `Ok(valeur)` ou `Err(raison)`. On l'ouvre avec un `match`. `parse()` en renvoie un depuis le début, c'est `expect` qui plantait. La raison peut être un enum à moi : chaque variant porte la donnée utile à son message.
+```rust
+let Ok(qty) = text.parse::<u32>() else {
+    return Err(OrderError::QuantityError { n: String::from(text) });   // mon erreur à la place
+};
+// et dans message(), un arm du match :
+OrderError::InsufficientStockError { n } => format!("stock insuffisant, reste {n}"),
+```
+**Différence avec Python** : une exception ne se voit pas dans la signature ; ici, « peut rater » est écrit dans le type de retour, et on ne peut pas utiliser la valeur sans ouvrir le colis.
+**Piège** : `Err(ParseIntError)` : E0423, c'est un type, pas une valeur. La vraie erreur existe déjà, dans le `Err` renvoyé par `parse()` : `Err(er) => return Err(er)`.
+
+## 23. `?` : passer l'erreur à celui qui appelle (27 déc.)
+**En bref** : avec mes mots, « ça met ce qu'il y a dans le `Result`, et sinon ça renvoie l'erreur ». C'est mon `match` avec `Err(er) => return Err(er)`, en un caractère. La fonction doit donc renvoyer un `Result` : « `main` ne retournait rien, du coup `?` ne marchait pas ». Rien à renvoyer quand tout va bien : `Result<(), E>` et `Ok(())`.
+```rust
+let item_order = self.read_order(command)?;   // Err : on quitte order ici
+```
+**Différence avec Python** : une exception remonte sans rien d'écrit ; ici, chaque endroit d'où une erreur peut partir porte un `?`.
+**Piège** : `?` quitte la fonction, mais n'annule rien. `self.pay(price)?;` puis `self.store(item)?;` : sac plein, et l'or est déjà dépensé. J'ai voulu inverser les deux lignes : sans assez d'or, l'objet devenait gratuit. Il faut tout vérifier d'abord, puis tout modifier. Et avec exactement le prix en poche, c'est `>=`, pas `>`.
