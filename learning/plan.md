@@ -136,8 +136,8 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 | Fait | Prévu | Fait le | Objectif | Livre | Pratique | Acquis si tu sais… |
 |---|---|---|---|---|---|---|
 | [x] | Lun 4 janv. | 26 déc., 2e séance du jour (2 h 05, de 13 h 01 à 20 h 44, sans les 5 h 38 de pause) ; RL `12` fini ; script hero fait seul (`while let` oublié, puis retrouvé avec un rappel). Reste dans hero : un nom pour le `1` écrit deux fois, « à mains nues », `damage_dealt` | `Option` en pratique | relire 6.1 et 6.3 | RL `12` | éviter `unwrap()` |
-| [x] | Mar 5 | 27 déc. (2 h 30, durée donnée par moi : séance coupée entre 10 h 00 et 16 h 02) ; RL `13` : `errors1` à `errors4` ; script cafe. Reste dans cafe : `read_order` cherche aussi l'`Item` et vérifie le stock, d'où un `DevError` impossible (à déplacer dans `order`, au début du jour 21) ; « café 0 » est accepté ; deux fautes de frappe dans les messages. Pas fait : la suite de contacts, prévue le 10 janv. | `Result` et `?` | 9.1 à 9.3 | RL `13` (saute ce qui parle de traits) | renvoyer une erreur au lieu de planter |
-| [ ] | Mer 6 | | Modules et fichiers | 7.1 à 7.5 | RL `10` ; ranger les contacts dans plusieurs fichiers | utiliser `mod`, `use` et `pub` |
+| [x] | Mar 5 | 27 déc. (2 h 30, durée donnée par moi : séance coupée entre 10 h 00 et 16 h 02) ; RL `13` : `errors1` à `errors4` ; script cafe. cafe est laissé tel quel, à ma demande : je préfère repartir sur du neuf. Pas fait : la suite de contacts, prévue le 10 janv. | `Result` et `?` | 9.1 à 9.3 | RL `13` (saute ce qui parle de traits) | renvoyer une erreur au lieu de planter |
+| [ ] | Mer 6 | | Modules et fichiers | 7.1 à 7.5 | RL `10` ; un petit programme neuf à ranger dans plusieurs fichiers (à la place des contacts, à ma demande) | utiliser `mod`, `use` et `pub` |
 | [ ] | Jeu 7 | | Génériques | 10.1 | RL `14` | lire `Vec<T>` et `Option<T>` |
 | [ ] | Ven 8 | | Traits | 10.2 | RL `15`, puis `errors5` et `errors6` du RL `13` ; script : formes avec un trait `Aire` | définir un trait et l'implémenter |
 | [ ] | Sam 9 | | Lifetimes, l'idée générale | 10.3 | RL `16` | dire quel problème elles évitent |

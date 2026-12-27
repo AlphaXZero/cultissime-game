@@ -74,7 +74,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `.or_default()` : comme `.or_insert(0)` pour un nombre, sans rien entre les parenthèses. `map.values()` : seulement les valeurs, trouvé seul dans `contacts`. (26 déc.)
 - `Vec` d'enum : chaque élément est un seul cas parmi une liste fermée, par exemple l'historique d'un chat (un message **ou** une arrivée). (26 déc.)
 - Une information écrite deux fois (le nom dans la clé et dans `Contact`) peut finir par se contredire. Ma question. Ici il le fallait, car `contact.label()` affiche le nom. (26 déc.)
-- Une fonction fait ce que dit son nom : « ça me semble bizarre que `read_order` fasse autre chose que read ». Une erreur « impossible » (`DevError`) veut souvent dire qu'une vérification est faite loin de l'endroit où on utilise son résultat. À appliquer dans `cafe` au jour 21. (27 déc.)
+- Une fonction fait ce que dit son nom : « ça me semble bizarre que `read_order` fasse autre chose que read ». Une erreur « impossible » (`DevError`) veut souvent dire qu'une vérification est faite loin de l'endroit où on utilise son résultat. Pour moi, vérifier le stock n'est pas de la lecture, mais vérifier que le nom est à la carte, si : ça se défend, au prix de chercher le produit deux fois. (27 déc.)
 - `parse::<u32>()` : le type visé écrit dans l'appel, quand il n'y a pas de `let x: u32`. (27 déc.)
 - `insert` d'une `HashMap` renvoie l'**ancienne** valeur dans un `Option` : `None` pour une clé neuve. Mon `.expect("Le produit existe déjà")` aurait planté dès le premier produit. (27 déc.)
 - Un nombre comme `5` prend le type que le contexte demande, `i32` si rien ne le décide : dans `Some(5)` comparé à un `Option<u16>`, c'est déjà un `u16`, donc `5 as u16` est en trop. (26 déc.)
