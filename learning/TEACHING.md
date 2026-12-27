@@ -42,7 +42,7 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Deux scripts presque pareils où un seul mot de la consigne change le choix (l'ordre) : j'ai trouvé la règle moi-même. (26 déc.)
 - La syntaxe nouvelle dans un pari ou un tableau avant l'exercice : « c'était très bien » (21 déc.), `.remove()` (26 déc.).
 
-**Mes retours** : jour 9 « bonne séance, j'y vois plus clair » (20 déc.) ; jour 10 « très très bonne séance, j'ai tout compris » (21 déc.) ; jours 11 et 12 « très bonne séance, j'ai beaucoup aimé » (21-22 déc.) ; jour 13 « très bon cours, j'aime bien » (22 déc.) ; jour 14 « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; jour 15 « trop bien » (23 déc.) ; jour 16 « je comprends beaucoup mieux tout, je pense » (24 déc.) ; jour 17 « très bien comme d'hab » (25 déc.) ; jour 18 « très bonne séance », « j'ai beaucoup aimé le script » (26 déc.) ; jour 19 « c'était super », mais « pas très en forme », des « erreurs bêtes », et « j'ai quand même bien réussi le dernier script » (26 déc.) ; jour 20 « pas focus », en faisant autre chose à côté, « mais c'était vraiment super cool » (27 déc.).
+**Mes retours** : jour 9 « bonne séance, j'y vois plus clair » (20 déc.) ; jour 10 « très très bonne séance, j'ai tout compris » (21 déc.) ; jours 11 et 12 « très bonne séance, j'ai beaucoup aimé » (21-22 déc.) ; jour 13 « très bon cours, j'aime bien » (22 déc.) ; jour 14 « j'ai vu beaucoup de trucs aujourd'hui, c'était chouette » ; jour 15 « trop bien » (23 déc.) ; jour 16 « je comprends beaucoup mieux tout, je pense » (24 déc.) ; jour 17 « très bien comme d'hab » (25 déc.) ; jour 18 « très bonne séance », « j'ai beaucoup aimé le script » (26 déc.) ; jour 19 « c'était super », mais « pas très en forme », des « erreurs bêtes », et « j'ai quand même bien réussi le dernier script » (26 déc.) ; jour 20 « pas focus », en faisant autre chose à côté, « mais c'était vraiment super cool », « rien ne m'a agacé, c'était parfait » (27 déc.).
 
 ## Ce qui ne marche pas
 
@@ -62,7 +62,7 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Expliquer une étourderie comme une confusion : pour un `else` de trop, « j'avais pas vu le else ». Montrer le mot, sans théorie. (26 déc.)
 - Dérouler une boucle à la main quand je suis fatigué : « comment faire ? ». Afficher chaque `pop()` avec `{:?}` allait mieux. (26 déc.)
 - Une fonction d'exemple aux noms flous (`book`, `free`), sans dire qu'elle est écrite en entier : « que fait la fonction book ? ». Le dire, et choisir des noms évidents. (27 déc.)
-- Un `main` imposé dont la sortie cache un bug : dans `cafe`, `+` au lieu de `*` donnait quand même 13 €. Choisir des nombres où une erreur de calcul se voit. (27 déc.)
+- Un `main` imposé dont la sortie cache un bug : dans `cafe`, `+` au lieu de `*` donnait quand même 13 €. Pour moi, ce n'est pas grave, c'était ma faute ; Claude choisira quand même des nombres où une erreur de calcul se voit. (27 déc.)
 - « Lire le texte » sans dire que cette fonction ne connaît pas la carte : elle a aussi vérifié le stock, d'où `DevError`. (27 déc.)
 - Des durées annoncées trop courtes : « 20 à 30 min » en ont duré 45. (23 déc.)
 
