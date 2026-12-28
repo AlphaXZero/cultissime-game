@@ -17,6 +17,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Partir de mon idée ou de mon propre code : `push_str` qui déplace peut-être (21 déc.), la ligne du quiz (19 déc.).
 - Comparer une forme nouvelle à un appel de fonction : `length(&journal)`, puis `match &optional_point` (« oh oui merci, j'ai compris »). (26 déc.)
 
+- L'image des portes d'un chemin (`hotel::staff::salary()`) : après un pari raté, quatre sur quatre au suivant. (28 déc.)
+- Mes questions de conception pendant le script (« un nouveau fichier ou pas ? ») : répondre avec un avis et son critère, sur un ancien script à moi. (28 déc.)
+
 **Paris et erreurs**
 
 - Un échauffement avec les bugs que le script du jour peut contenir : je les évite ensuite en l'écrivant. (19 déc.)
@@ -25,7 +28,7 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Trier les erreurs du compilateur (normales, faciles, bloquante) avant de chercher. (23 déc.)
 - Un pari sur mon propre code : ajouter un variant à mon script (`Paused`), tout juste. (23 déc.)
 - Le vrai message du compilateur après chaque pari, puis un nouvel exemple : le suivant est presque toujours juste. (17 au 26 déc.)
-- Un programme cassé à réparer quand deux paris ont raté : `transfer`, réparé du premier coup. (25 déc.)
+- Un programme cassé à réparer quand deux paris ont raté : `transfer` (25 déc.), `clinic`, « très chouette de revoir ça » (28 déc.). Réparés du premier coup.
 - Une question précise sur une erreur (« quel est le type de `li` ? », « qui possède le contact ? ») : je trouve seul, même la suivante. (23 et 26 déc.)
 - Un bug sans erreur visible, puis un nouveau cas à chaque correction proposée : le héros qui paie une potion refusée, puis l'armure gratuite. La règle « vérifier, puis modifier » était dans `cafe` ensuite, sans rappel. (27 déc.)
 - Me laisser essayer ma mauvaise idée (`Vec` de `HashMap`) : « c'est nul et complexe je viens de comprendre ». (26 déc.)
@@ -64,6 +67,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Une fonction d'exemple aux noms flous (`book`, `free`), sans dire qu'elle est écrite en entier : « que fait la fonction book ? ». Le dire, et choisir des noms évidents. (27 déc.)
 - Un `main` imposé dont la sortie cache un bug : dans `cafe`, `+` au lieu de `*` donnait quand même 13 €. Pour moi, ce n'est pas grave, c'était ma faute ; Claude choisira quand même des nombres où une erreur de calcul se voit. (27 déc.)
 - « Lire le texte » sans dire que cette fonction ne connaît pas la carte : elle a aussi vérifié le stock, d'où `DevError`. (27 déc.)
+- Me faire découper un programme que je n'ai pas écrit : « ça me paraît bizarre, je ne vois pas trop le but ». Dire à quoi sert la notion **avant** l'exercice, et partir de mon code. (28 déc.)
+- Me faire choisir des fichiers sans m'avoir dit comment on découpe en Rust : j'ai découpé par moments (`init`, `setup`, `play`). Le critère donné ensuite (« seul, il ne veut rien dire ») était faux, je l'ai démonté. (28 déc.)
+- Un jeu trop gros pour le temps restant : `escape`, lancé à 1 h 10 de séance, à moitié fait à la fin, et « je suis lent ». (28 déc.)
 - Des durées annoncées trop courtes : « 20 à 30 min » en ont duré 45. (23 déc.)
 
 ## À essayer
@@ -77,5 +83,6 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Les constantes : je les oublie « à chaque fois ». Une seule question en fin de script : « quels nombres ont un sens ? » (19 et 26 déc.)
 - J'ai peur de ne pas pouvoir ressortir toutes les notions (jour 9, puis 23 déc.) : régulièrement, un petit script qui en mélange plusieurs anciennes, sans notes puis avec. Premier essai avec `contacts`, réussi avec quelques aides sur `find` et `remove`. (26 déc.)
 - Prolonger `quests`, `hangman` ou `contacts` plutôt que repartir de zéro (mais pas au jour 21 : après `cafe`, j'ai demandé du neuf, 27 déc.) ; refaire passer les enums dans les scripts suivants. (22 au 26 déc.)
-- Rustlings s'ouvre sur `quiz2`, et les `modules` ont été sautés : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
+- Rustlings s'ouvre sur `quiz2` : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
+- Demander mon heure de départ au début, et choisir la taille du script avec. (28 déc.)
 - Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`, une façon d'éviter la notion dans `hero`, un message illisible du compilateur évité dans `cafe` (mais pas le total qui cachait un bug). « C'est trop bien » (26 déc.). Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)

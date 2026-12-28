@@ -4,12 +4,13 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.)
-- `for name in names` prend la liste **entière** : j'ai donné la raison du trou, qui est celle de `let first = names[0];`. Le verdict était juste. (27 déc.)
+- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste.
+- `for name in names` prend la liste **entière** : j'ai donné la raison du trou, qui est celle de `let first = names[0];`. Le verdict était juste. (27 déc.) Le 28, encore la même confusion, et « panic » au lieu de « refusé à la compilation » ; mais `clinic` (les deux erreurs dans un programme cassé) réparé seul, du premier coup.
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
-- Aucune pour l'instant.
+- Modules dans des fichiers : m'expliquer, avec mes mots, à quoi servent `mod` et `use`, et ce qui se passe si l'un des deux manque. Utilisés dans `escape`, pas encore réexpliqués.
+- `verify_code` dans `escape` : que doit-elle répondre pour une porte qui n'a pas de code ? Et `Ok(false)` arrive-t-il un jour ?
 
 **Croisé en passant** (vu une fois, pas encore étudié ni vérifié)
 
@@ -79,6 +80,11 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `insert` d'une `HashMap` renvoie l'**ancienne** valeur dans un `Option` : `None` pour une clé neuve. Mon `.expect("Le produit existe déjà")` aurait planté dès le premier produit. (27 déc.)
 - Un nombre comme `5` prend le type que le contexte demande, `i32` si rien ne le décide : dans `Some(5)` comparé à un `Option<u16>`, c'est déjà un `u16`, donc `5 as u16` est en trop. (26 déc.)
 - `assert_eq!(a, b)` panique si les deux valeurs sont différentes ; deux types différents sont refusés à la compilation. Tests : semaine 5. (26 déc.)
+- Un module dans son fichier : `mod door;` dans `main.rs`, le contenu dans `src/door.rs`, sans accolades autour. Fait dans `escape`, à réexpliquer. (28 déc.)
+- `mod door;` écrit dans `house.rs` cherche `src/house/door.rs`, pas `src/door.rs` (E0583). Ma question. (28 déc.)
+- `crate::` : en partant de la racine du projet. `self::` : en partant du module où je suis, rien à voir avec le `self` d'une méthode. (28 déc.)
+- `private` en Java protège la classe ; en Rust, privé veut dire « réservé au module » : deux structs du même fichier voient leurs fields. (28 déc.)
+- Quel fichier pour quel type ? Un fichier par **chose** (`door.rs`), pas par moment (`setup.rs`, `play.rs`) : sinon il faut rendre les fields `pub`. Un type utilisé par un seul autre reste à côté de lui, un type utilisé par plusieurs va dans son fichier. (28 déc.)
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)
@@ -320,3 +326,15 @@ let item_order = self.read_order(command)?;   // Err : on quitte order ici
 ```
 **Différence avec Python** : une exception remonte sans rien d'écrit ; ici, chaque endroit d'où une erreur peut partir porte un `?`.
 **Piège** : `?` quitte la fonction, mais n'annule rien. `self.pay(price)?;` puis `self.store(item)?;` : sac plein, et l'or est déjà dépensé. J'ai voulu inverser les deux lignes : sans assez d'or, l'objet devenait gratuit. Il faut tout vérifier d'abord, puis tout modifier. Et avec exactement le prix en poche, c'est `>=`, pas `>`.
+
+## 24. Modules : `mod`, `pub` et `use` (28 déc.)
+**En bref** : un module est une boîte avec un nom. Tout y est privé, sauf ce qui a `pub`. Avec mes mots, une ligne est refusée « car `staff` est privé » : dans `hotel::staff::salary()`, chaque porte du chemin doit être ouverte. Un code voit tout ce qui est dans son module et dans ceux qui l'entourent.
+```rust
+mod bank {
+    pub struct Account { pub owner: String, balance: u32 }   // balance : réservé à bank
+    impl Account { pub fn new(owner: &str) -> Account { /* … */ } }
+}
+let ada = bank::Account::new("Ada");   // Account { … } est refusé ici : un field est privé
+```
+**Différence avec Python** : `_balance` y est une politesse ; ici, le compilateur refuse (E0603 pour une fonction ou un module, E0616 pour un field).
+**Piège** : j'ai cru que `shop::drinks::tea_price()` passait, parce que la fonction est `pub` : le module `drinks`, au milieu du chemin, ne l'était pas. Et un `use` est privé lui aussi : `pub use` pour le partager (trouvé seul dans `modules2`).

@@ -14,7 +14,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 
 ## À ne pas oublier
 
-- `let x = if ... { } else { };` : **chaque chemin** donne une valeur du même type. Sans `else`, le chemin caché vaut `()`. Pareil pour les arms d'un `match`.
 - Un intervalle ou une comparaison : vérifier **les deux bouts**. Un dé, c'est `1..=6` ; « atteint 30 », c'est `>= 30`. Pour un tableau : `0..t.len()`, dernier indice `len() - 1`.
 - Move : `let b = a;` ou `f(a)` **donne** la valeur, `a` devient invalide. Seul le **dernier propriétaire** la libère, à son `}`.
 - Move ou copie ? Se demander **« possède-t-il quelque chose ailleurs ? »** Oui (`String`, `Vec`) : move. Non (nombres, `bool`, `char`, `&str`, tableau de nombres) : copie. **Sauf une struct** : jamais `Copy` toute seule, il faut `#[derive(Clone, Copy)]`.
@@ -43,3 +42,4 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
 - `liste[0]` sur des `String` : E0507, **pas de trou**. `&liste[0]`, `.clone()` ou `.remove(0)`.
 - Un nombre qui a un **sens** (`10` chiffres, `5` questions) : `const PHONE_LENGTH: usize = 10;`, pas la valeur en dur. Je l'oublie à chaque fois : relire mes nombres avant de dire « fini ».
+- **Modules** : tout est privé sauf `pub`. Dans `a::b::c()`, **chaque** porte doit être ouverte, pas seulement la dernière. `pub struct` n'ouvre pas ses fields : chacun a son `pub`.
