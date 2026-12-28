@@ -10,7 +10,6 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 **Questions en attente** (à poser au début de la prochaine séance)
 
 - Modules dans des fichiers : m'expliquer, avec mes mots, à quoi servent `mod` et `use`, et ce qui se passe si l'un des deux manque. Utilisés dans `escape`, pas encore réexpliqués.
-- `verify_code` dans `escape` : que doit-elle répondre pour une porte qui n'a pas de code ? Et `Ok(false)` arrive-t-il un jour ?
 
 **Croisé en passant** (vu une fois, pas encore étudié ni vérifié)
 
@@ -85,6 +84,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `crate::` : en partant de la racine du projet. `self::` : en partant du module où je suis, rien à voir avec le `self` d'une méthode. (28 déc.)
 - `private` en Java protège la classe ; en Rust, privé veut dire « réservé au module » : deux structs du même fichier voient leurs fields. (28 déc.)
 - Quel fichier pour quel type ? Un fichier par **chose** (`door.rs`), pas par moment (`setup.rs`, `play.rs`) : sinon il faut rendre les fields `pub`. Un type utilisé par un seul autre reste à côté de lui, un type utilisé par plusieurs va dans son fichier. (28 déc.)
+- Pas de paramètre optionnel ni de valeur par défaut : un `Option`, et `None` ou `Some(17)` à l'appel. (28 déc.)
+- Un `impl` se met sur l'enum entier, jamais sur un seul variant. Si un variant a beaucoup de règles, il peut contenir une struct, qui a son `impl`. Ma question. (28 déc.)
 ---
 
 ## 1. `rustc` et `cargo` (15 déc.)
