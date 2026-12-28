@@ -53,7 +53,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - My favourite exercises: a small game or tool with an imposed `main` and the expected output, everything else mine to design.
 - When a script works, try realistic edge cases on it and give me the case, not the fix: I find and correct the bug myself.
 - After every script, also look for what could be written better using only notions I already know, and tell me where, not how.
-- Once a script works, I usually prefer a new one to polishing it: say everything left to improve in the same review, not at the next session, and practise it again in the next program.
+- Once a script works, whether I polish it or move on depends on the script (many changes left: I prefer a new one). Say everything left to improve in the same review, let me choose, and practise it again in the next program.
 - Typos (a text, a variable name): give me the correction directly, don't make me look for them.
 - Any remark or extra precision comes with an example, on a different case from mine: a rule on its own confuses me.
 - To teach a short form, start from the long form I already know.
