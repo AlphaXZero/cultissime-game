@@ -20,6 +20,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - L'image des portes d'un chemin (`hotel::staff::salary()`) : après un pari raté, quatre sur quatre au suivant. (28 déc.)
 - Mes questions de conception pendant le script (« un nouveau fichier ou pas ? ») : répondre avec un avis et son critère, sur un ancien script à moi. (28 déc.)
 
+- Pour un fichier, `mod timer;` relu comme `mod timer { … }`, le module écrit la veille : la réparation suivante était juste. (29 déc.)
+- Un générique comparé à un paramètre de fonction, et « fabriquer » contre « utiliser » : « ah mais what c'était si simple, donc T veut dire type ». (29 déc.)
+
 **Paris et erreurs**
 
 - Un échauffement avec les bugs que le script du jour peut contenir : je les évite ensuite en l'écrivant. (19 déc.)
@@ -32,6 +35,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Une question précise sur une erreur (« quel est le type de `li` ? », « qui possède le contact ? ») : je trouve seul, même la suivante. (23 et 26 déc.)
 - Un bug sans erreur visible, puis un nouveau cas à chaque correction proposée : le héros qui paie une potion refusée, puis l'armure gratuite. La règle « vérifier, puis modifier » était dans `cafe` ensuite, sans rappel. (27 déc.)
 - Me laisser essayer ma mauvaise idée (`Vec` de `HashMap`) : « c'est nul et complexe je viens de comprendre ». (26 déc.)
+- Après trois réponses ratées sur le papier, passer au terminal, une correction à la fois : `content` trouvé en dix minutes, avec une seule précision (« rien à convertir »). (29 déc.)
+- Trois lignes courtes à trier, sur une seule idée (`self.score`, `self.name`, `&self.name`) : tout juste, alors que la même idée ratait dans un exemple plus long. (29 déc.)
 
 **Scripts**
 
@@ -72,6 +77,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Un jeu trop gros pour le temps restant : `escape`, lancé à 1 h 10 de séance, à moitié fait à la fin, et « je suis lent ». Pour moi, ce n'est pas grave : un long programme qui me plaît peut continuer le lendemain. Mais aussi « un peu trop long », « pas encore totalement le niveau pour faire un truc propre » : prévoir des étapes qui marchent chacune (`ouvrir`, puis le code, puis les objets). (28 déc.)
 - Une règle visible seulement dans la sortie attendue : j'ai cru qu'il fallait nommer l'objet pour ouvrir la porte. L'écrire dans la consigne. (28 déc.)
 - Des durées annoncées trop courtes : « 20 à 30 min » en ont duré 45. (23 déc.)
+- Deux difficultés dans la même question : `T` et « pas de trou » (`fn content(&self) -> T`). Trois ratés de suite, alors que chacune seule passe. Et un code de départ avec `-> String` m'a fait croire qu'il fallait convertir `T` en `String`. (29 déc.)
+- Laisser un message trompeur du compilateur sans prévenir : dans `generics1`, il propose `Vec<T>`, à ne pas recopier. (29 déc.)
+- Créer les projets à ma place : je veux taper `cargo new` moi-même. (29 déc.)
 
 ## À essayer
 
@@ -87,3 +95,5 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Rustlings s'ouvre sur `quiz2` : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
 - Demander mon heure de départ au début, et choisir la taille du script avec. (28 déc.)
 - Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`, une façon d'éviter la notion dans `hero`, un message illisible du compilateur évité dans `cafe` (mais pas le total qui cachait un bug). « C'est trop bien » (26 déc.). Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
+- « Pas de trou » : rouvrir une séance avec trois ou quatre lignes à trier (liste et struct, `Copy` ou non), jamais mélangées à une notion nouvelle. (29 déc.)
+- Traits : partir des deux paris de `settings` que `T` refusait (`is_loud`, `reset`) ; j'ai déjà vu à quoi ils serviront. (29 déc.)

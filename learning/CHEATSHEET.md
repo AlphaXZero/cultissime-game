@@ -7,10 +7,8 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 | Commande | Effet |
 |---|---|
 | `cargo new nom` | crée un projet dans le dossier `nom` |
-| `cargo run` | compile si le code a changé, puis lance |
 | `cargo clippy` | donne des conseils sur le code |
 | `cargo add rand` | ajoute la crate `rand` dans `Cargo.toml` |
-| `Ctrl+C` | arrête un programme bloqué |
 
 ## À ne pas oublier
 
@@ -40,6 +38,8 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - Chercher sans donner : `fn find(&self, ...) -> Option<&Contact>`. `Option<Contact>` promet un **don**, donc une copie ou un trou.
 - `HashMap` : `insert` **remplace** la valeur. Ajouter : `let n = map.entry(cle).or_insert(0); *n += 5;`. Entre parenthèses, le **point de départ**, pas la quantité.
 - Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
-- `liste[0]` sur des `String` : E0507, **pas de trou**. `&liste[0]`, `.clone()` ou `.remove(0)`.
+- **Pas de trou** (E0507) : `liste[0]` sur des `String`, ou `self.name` depuis `&self`. Pour lire : `&liste[0]`, et `fn name(&self) -> &String { &self.name }`, un `&` dans le type **et** un dans le corps.
 - Un nombre qui a un **sens** (`10` chiffres, `5` questions) : `const PHONE_LENGTH: usize = 10;`, pas la valeur en dur. Je l'oublie à chaque fois : relire mes nombres avant de dire « fini ».
 - **Modules** : tout est privé sauf `pub`. Dans `a::b::c()`, **chaque** porte doit être ouverte, pas seulement la dernière. `pub struct` n'ouvre pas ses fields : chacun a son `pub`.
+- **Fichiers** : `mod door;` dans `main.rs` **ajoute** `door.rs` ; `use` ne fait que **raccourcir** un nom. Sans `mod`, le fichier n'existe pas.
+- **Génériques** : je **fabrique** avec `<T>` (`impl<T> Boite<T>`), j'**utilise** avec un vrai type (`Vec<i32>`). Si `T` m'embrouille, le remplacer par `String` et relire la ligne.

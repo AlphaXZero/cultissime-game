@@ -22,7 +22,7 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 
-**Temps d'étude : 37 h 10** au 28 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23, palier de 30 h le 26 ; prochain palier : 40 h.
+**Temps d'étude : 38 h 55** au 29 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23, palier de 30 h le 26 ; prochain palier : 40 h.
 
 Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
 
@@ -137,8 +137,8 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 |---|---|---|---|---|---|---|
 | [x] | Lun 4 janv. | 26 déc., 2e séance du jour (2 h 05, de 13 h 01 à 20 h 44, sans les 5 h 38 de pause) ; RL `12` fini ; script hero fait seul (`while let` oublié, puis retrouvé avec un rappel). Reste dans hero : un nom pour le `1` écrit deux fois, « à mains nues », `damage_dealt` | `Option` en pratique | relire 6.1 et 6.3 | RL `12` | éviter `unwrap()` |
 | [x] | Mar 5 | 27 déc. (2 h 30, durée donnée par moi : séance coupée entre 10 h 00 et 16 h 02) ; RL `13` : `errors1` à `errors4` ; script cafe. cafe est laissé tel quel, à ma demande : je préfère repartir sur du neuf. Pas fait : la suite de contacts, prévue le 10 janv. | `Result` et `?` | 9.1 à 9.3 | RL `13` (saute ce qui parle de traits) | renvoyer une erreur au lieu de planter |
-| [ ] | Mer 6 | 28 déc. (2 h 10, de 17 h 17 à 19 h 58, sans les 31 min de pause, puis 1 h 30, de 23 h 04 à 0 h 33) ; RL `10` fini ; script clinic. **En cours** : modules, `pub` et `use` validés ; il reste à réexpliquer les fichiers (`mod` et `use`). escape marche et la triche depuis `main` est refusée (vérifié par Claude) ; il est laissé tel quel, à ma demande : `play` pas découpé en `open` et `take`, objet pris mais pas retiré de la maison. La prochaine fois, du neuf. `book_loans` abandonné, à ma demande | Modules et fichiers | 7.1 à 7.5 | RL `10` ; un petit programme neuf à ranger dans plusieurs fichiers (à la place des contacts, à ma demande) | utiliser `mod`, `use` et `pub` |
-| [ ] | Jeu 7 | | Génériques | 10.1 | RL `14` | lire `Vec<T>` et `Option<T>` |
+| [x] | Mer 6 | 28 déc. (2 h 10, de 17 h 17 à 19 h 58, sans les 31 min de pause, puis 1 h 30, de 23 h 04 à 0 h 33) ; RL `10` fini ; script clinic. Fichiers (`mod` et `use`) validés au début du jour 22. escape marche et la triche depuis `main` est refusée (vérifié par Claude) ; il est laissé tel quel, à ma demande : `play` pas découpé en `open` et `take`, objet pris mais pas retiré de la maison. La prochaine fois, du neuf. `book_loans` abandonné, à ma demande | Modules et fichiers | 7.1 à 7.5 | RL `10` ; un petit programme neuf à ranger dans plusieurs fichiers (à la place des contacts, à ma demande) | utiliser `mod`, `use` et `pub` |
+| [x] | Jeu 7 | 29 déc. (1 h 45, de 15 h 14 à 20 h 27, sans les pauses) ; fin des modules (`mod` et `use` dans plusieurs fichiers) ; RL `14` fini ; scripts dated et settings. Pas fait : le script history, prêt dans `exercises/history_instructions.md`, pour commencer la prochaine séance | Génériques | 10.1 | RL `14` ; script : réglages d'un jeu | lire `Vec<T>` et `Option<T>` |
 | [ ] | Ven 8 | | Traits | 10.2 | RL `15`, puis `errors5` et `errors6` du RL `13` ; script : formes avec un trait `Aire` | définir un trait et l'implémenter |
 | [ ] | Sam 9 | | Lifetimes, l'idée générale | 10.3 | RL `16` | dire quel problème elles évitent |
 | [ ] | Dim 10 | | **Révision** | | Contacts : remplacer les `unwrap()` par de vraies erreurs | saisir n'importe quoi sans planter le programme |

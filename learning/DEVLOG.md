@@ -5,11 +5,11 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 ## À revoir
 
 - « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste.
-- `for name in names` prend la liste **entière** : j'ai donné la raison du trou, qui est celle de `let first = names[0];`. Le verdict était juste. (27 déc.) Le 28, encore la même confusion, et « panic » au lieu de « refusé à la compilation » ; mais `clinic` (les deux erreurs dans un programme cassé) réparé seul, du premier coup.
+- `for name in names` prend la liste **entière** : j'ai donné la raison du trou, qui est celle de `let first = names[0];`. Le verdict était juste. (27 déc.) Le 28, encore la même confusion, et « panic » au lieu de « refusé à la compilation » ; mais `clinic` (les deux erreurs dans un programme cassé) réparé seul, du premier coup. Le 29, toujours pas : « 0 invités » affichés après la boucle, « le vec est vide » pour `guests[0]`, puis deux essais ratés pour lire un field `String` depuis `&self`. En fin de séance, trois lignes à trier (`self.score`, `self.name`, `&self.name`) : tout juste, avec les bonnes raisons. À reposer à froid.
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
-- Modules dans des fichiers : m'expliquer, avec mes mots, à quoi servent `mod` et `use`, et ce qui se passe si l'un des deux manque. Utilisés dans `escape`, pas encore réexpliqués.
+- Aucune.
 
 **Croisé en passant** (vu une fois, pas encore étudié ni vérifié)
 
@@ -87,6 +87,9 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Pas de paramètre optionnel ni de valeur par défaut : un `Option`, et `None` ou `Some(17)` à l'appel. (28 déc.)
 - Un `impl` se met sur l'enum entier, jamais sur un seul variant. Si un variant a beaucoup de règles, il peut contenir une struct, qui a son `impl`. Ma question. (28 déc.)
 ---
+- `-> Self` : le type de l'`impl`, écrit en court (`Setting<T>` dans `impl<T> Setting<T>`). Jamais obligatoire. (29 déc.)
+- Pour un générique, Rust fabrique à la compilation une version de la méthode par type utilisé. Pas de `match` sur un type : `match` trie des valeurs. (29 déc.)
+- `T` ne peut être ni comparé (`self.value > 50`, E0369) ni copié (`self.value = self.default`, E0507), car ce serait impossible pour certains types. Il faudra les traits, prochaine séance. (29 déc.)
 
 ## 1. `rustc` et `cargo` (15 déc.)
 **En bref** : `rustc` compile le code en un exécutable. `cargo` est un outil comme `uv` : il gère le projet et appelle `rustc` si quelque chose a changé, puis lance le programme.
@@ -339,3 +342,26 @@ let ada = bank::Account::new("Ada");   // Account { … } est refusé ici : un f
 ```
 **Différence avec Python** : `_balance` y est une politesse ; ici, le compilateur refuse (E0603 pour une fonction ou un module, E0616 pour un field).
 **Piège** : j'ai cru que `shop::drinks::tea_price()` passait, parce que la fonction est `pub` : le module `drinks`, au milieu du chemin, ne l'était pas. Et un `use` est privé lui aussi : `pub use` pour le partager (trouvé seul dans `modules2`).
+
+## 25. Modules dans plusieurs fichiers (29 déc.)
+**En bref** : `mod door;` ajoute le fichier `door.rs` au programme, une seule fois, dans `main.rs` : comme si son contenu était collé dans `mod door { … }`. `use` donne seulement un nom court à ce qui existe déjà ; sans lui, le chemin complet marche aussi.
+```rust
+// main.rs
+mod player;
+mod game;
+// game.rs
+use crate::player::Player;   // crate:: part de la racine, self:: du module où je suis
+```
+**Différence avec Python** : `import door` ouvre le fichier et donne le nom ; en Rust, ce sont deux gestes.
+**Piège** : j'ai cru que `timer::Timer::new(30)` était refusé sans `use`, et que `use crate::timer::Timer;` suffisait sans `mod timer;`. C'est l'inverse : *could not find `timer` in the crate root*.
+
+## 26. Génériques : `<T>` (29 déc.)
+**En bref** : `T` veut dire type. C'est un type à remplir, comme un paramètre de fonction, mais pour un type. Avec mes mots, une fois que la valeur est créée avec un `i32`, « on est sûr que ce sera un int à chaque fois après ».
+```rust
+struct Dated<T> { day: u8, content: T }
+impl<T> Dated<T> {                                   // impl<T> annonce T, Dated<T> s'en sert
+    fn content(&self) -> &T { &self.content }        // lire, pour n'importe quel type
+}
+```
+**Différence avec Python** : une liste y mélange tout sans rien vérifier ; ici, `1.0 + b.content()` est refusé à la compilation si `b` contient un texte. Pour mélanger dans un `Vec`, c'est un enum.
+**Piège** : dans `main`, j'ai recopié le `Vec<T>` proposé par le compilateur : *cannot find type `T`*. Quand j'utilise un générique, j'écris un vrai type, `Vec<i32>`. Et dans l'`impl`, c'était l'inverse : `percent: u8` au lieu de `T`.

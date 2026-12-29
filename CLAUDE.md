@@ -50,6 +50,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
   - tables only to compare things (Python vs Rust, `1..5` vs `1..=5`).
 - Use realistic examples: bugs that really happen, not mistakes made on purpose.
 - A lasting preference from my feedback goes in this profile.
+- I create the projects myself (`cargo new`, pasting the imposed `main`), even when I ask you to prepare the scripts: repeating the commands makes them stick.
 - My favourite exercises: a small game or tool with an imposed `main` and the expected output, everything else mine to design.
 - When a script works, try realistic edge cases on it and give me the case, not the fix: I find and correct the bug myself.
 - After every script, also look for what could be written better using only notions I already know, and tell me where, not how.
