@@ -47,7 +47,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `let nom = ada.pseudo;` ne move que ce champ : `ada.score` reste lisible. Une méthode `self`, elle, prend toute l'instance. (21 déc.)
 - `{:.2}` : 2 chiffres après la virgule sur un nombre, mais 2 caractères au maximum sur un texte (« Ticket de Go »). `{:x}` : hexadécimal. (21 déc.)
 - Vus dans RL `07` : struct tuple `struct Rgb(u8, u8, u8);` (`vert.1`), unit struct `struct Vide;`, `..ada` pour reprendre les autres champs (moved s'ils ne sont pas `Copy`), raccourci `Joueur { pseudo, score }`. (21 déc.)
-- Trait : une capacité qu'un type déclare, proche d'une interface Java. `#[derive(Debug)]` permet `{:?}` ; `{}` sur une struct demande le trait `Display`, semaine 4. (21 déc.)
+- `#[derive(Debug)]` permet `{:?}` ; `{}` sur une struct demande le trait `Display`, semaine 4. (21 déc.)
 - Plusieurs liens lecteurs en même temps sur la même valeur : `r.peut_contenir(&r)` compile. (21 déc.)
 - `String::from("{oui}")` garde les accolades : seules les macros (avec `!`) lisent les `{}`. `String::from` pour un texte fixe, `format!` pour insérer une valeur ; `format!` sans valeur : Clippy `useless_format`. (21 déc.)
 - Renvoyer un `&str` vers un texte fabriqué dans la fonction (`&format!(...)`) : E0515, son propriétaire meurt au `}`. Possible si le texte existe déjà ailleurs : `fn nom(&self) -> &str { &self.nom }`. `String` ou `&str`, c'est propriétaire ou lien, pas modifiable ou non. (22 déc.)
@@ -367,3 +367,15 @@ impl<T> Dated<T> {                                   // impl<T> annonce T, Dated
 **Différence avec Python** : une liste y mélange tout sans rien vérifier ; ici, `1.0 + b.content()` est refusé à la compilation si `b` contient un texte. Pour mélanger dans un `Vec`, c'est un enum.
 **Piège** : dans `main`, j'ai recopié le `Vec<T>` proposé par le compilateur : *cannot find type `T`*. Quand j'utilise un générique, j'écris un vrai type, `Vec<i32>`. Et dans l'`impl`, c'était l'inverse : `percent: u8` au lieu de `T`. Dans `history`, je rangeais l'état actuel à deux endroits (`name` et la liste) : `name` moved, E0382. Un seul endroit, et plus besoin de `clone`. (30 déc.)
 `T` prend le type exact, sans convertir : `History::new("salut")` donne un `History<&str>`, pas un `String` (trouvé seul). (30 déc.)
+
+## 27. Traits (30 déc.)
+**En bref** : avec mes mots, « un peu comme une classe abstraite qui oblige des structs à implémenter des trucs, et qui permet aussi des méthodes par défaut ». Plus exactement, une interface : un trait n'a aucun field, et un type peut en implémenter plusieurs, même `String` ou `Vec<String>`.
+```rust
+trait Enemy {
+    fn name(&self) -> &str;                   // obligatoire : pas de corps
+    fn is_boss(&self) -> bool { false }       // par défaut : remplaçable
+}
+impl Enemy for Zombie { fn name(&self) -> &str { "Zombie" } }
+```
+**Différence avec Python** : il suffit là-bas que la méthode existe au moment de l'appel ; ici, la promesse est écrite, et vérifiée même si personne n'appelle la méthode.
+**Piège** : j'ai cru qu'un `impl` sans la méthode `title` marchait, parce que `main` ne l'appelait pas : E0046, *missing `title` in implementation*.
