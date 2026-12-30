@@ -22,6 +22,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 
 - Pour un fichier, `mod timer;` relu comme `mod timer { … }`, le module écrit la veille : la réparation suivante était juste. (29 déc.)
 - Un générique comparé à un paramètre de fonction, et « fabriquer » contre « utiliser » : « ah mais what c'était si simple, donc T veut dire type ». (29 déc.)
+- Réécrire la forme courte en forme longue : `fn append_bar(self) -> Self` relu comme `fn append_bar(self: String) -> String`, quand `self` me paraissait « mystique ». (30 déc.)
+- Attendre ma remarque pour montrer un raccourci : « ça m'a l'air étrange de devoir faire une nouvelle var », puis `mut self`. (30 déc.)
 
 **Paris et erreurs**
 
@@ -37,6 +39,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Me laisser essayer ma mauvaise idée (`Vec` de `HashMap`) : « c'est nul et complexe je viens de comprendre ». (26 déc.)
 - Après trois réponses ratées sur le papier, passer au terminal, une correction à la fois : `content` trouvé en dix minutes, avec une seule précision (« rien à convertir »). (29 déc.)
 - Trois lignes courtes à trier, sur une seule idée (`self.score`, `self.name`, `&self.name`) : tout juste, alors que la même idée ratait dans un exemple plus long. (29 déc.)
+- Après deux paris ratés sur `&impl Playable`, l'image de l'offre d'emploi (« cherche quelqu'un qui a le permis »), une pause, puis un programme à réparer : juste du premier coup, « très chouette, j'ai bien compris ». (30 déc.)
+- Une question sur ma struct plutôt que sur l'erreur (« à combien d'endroits l'état actuel est-il rangé ? ») : « aaaah oui, j'ai juste besoin de history en fait ». (30 déc.)
 
 **Scripts**
 
@@ -80,6 +84,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Deux difficultés dans la même question : `T` et « pas de trou » (`fn content(&self) -> T`). Trois ratés de suite, alors que chacune seule passe. Et un code de départ avec `-> String` m'a fait croire qu'il fallait convertir `T` en `String`. (29 déc.)
 - Laisser un message trompeur du compilateur sans prévenir : dans `generics1`, il propose `Vec<T>`, à ne pas recopier. (29 déc.)
 - Créer les projets à ma place : je veux taper `cargo new` moi-même. (29 déc.)
+- Une forme nouvelle, puis tout de suite un pari où tout est refusé : « wow, j'ai un peu de mal à visualiser ». Me la faire d'abord utiliser une fois quand ça marche. (30 déc.)
+- Me renvoyer vers un fichier pour copier le `main` : « dis-moi ce que je dois copier ». Le mettre directement dans le message. (30 déc.)
 
 ## À essayer
 
@@ -96,5 +102,5 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Alterner un script court et un long d'une séance à l'autre. (29 déc.)
 - Demander mon heure de départ au début, et choisir la taille du script avec. (28 déc.)
 - Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`, une façon d'éviter la notion dans `hero`, un message illisible du compilateur évité dans `cafe` (mais pas le total qui cachait un bug). « C'est trop bien » (26 déc.). Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
-- « Pas de trou » : rouvrir une séance avec trois ou quatre lignes à trier (liste et struct, `Copy` ou non), jamais mélangées à une notion nouvelle. (29 déc.)
-- Traits : partir des deux paris de `settings` que `T` refusait (`is_loud`, `reset`) ; j'ai déjà vu à quoi ils serviront. (29 déc.)
+- Traits : rouvrir avec un petit script en partant de zéro (un trait, deux types, une fonction qui accepte les deux), sans notes. (30 déc.)
+- `T: Playable` ressemble à `impl Playable` : pas le même jour, seulement quand `impl` est solide. (30 déc.)

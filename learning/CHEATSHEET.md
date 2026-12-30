@@ -18,7 +18,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `.clone()` seulement si je **donne** la valeur **et** que j'ai encore besoin de l'original. Un clone qui fait taire E0382 cache souvent un bug.
 - `&x` : lien **lecteur**. `&mut x` : lien **éditeur**, à 3 endroits : `let mut x`, le type `&mut String`, l'appel `&mut x`.
 - À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux, même dans un seul appel (`r.agrandir_comme(&r)` : E0502). Un prêt dure jusqu'à sa **dernière utilisation**.
-- `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui.
+- `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui. Pareil dans une méthode : `mut self` prend, `&mut self` emprunte.
 - Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
 - Modifier un champ, appeler une méthode `&mut self` **ou `.next()`** : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel (E0596). La ligne `help:` du message montre où l'ajouter.
 - Une règle s'écrit **une seule fois**, dans le type qui **possède les données** dont elle a besoin : `Quest` avance, `QuestLog` la trouve.
@@ -27,12 +27,11 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - « Aucun » s'écrit **`None`**, jamais `0`, `""` ni `Some(0)`. Une donnée qui n'existe que dans un état va **dans son variant**, pas dans un field `Option` à côté.
 - **Lire sans prendre** : `match &x`, le `&` sur la valeur donnée, pas dans `Some(&p)`. Sinon, un `String` sorti est moved (E0382, ou E0507 derrière `&self`). Un nombre est copié, pas besoin de `&`.
 - **`if let`** : un seul cas compte. **`let Some(n) = x else { return; };`** : sinon, je **pars** (`return` quitte toute la fonction, `break` la boucle). Valeur de remplacement : `match`, ou `x.unwrap_or(0)` si `0` a le bon **sens**.
-- `unwrap()` et `expect("…")` **arrêtent tout** si c'est `None` : bien dans un test, à éviter ailleurs.
 - **`while let Some(x) = liste.pop()`** : tant qu'il y en a. `pop()` donne le **dernier**, dans un `Option`.
 - **`Result`** : `Ok(valeur)` ou `Err(raison)`. Si le programme doit réagir selon la raison, un **enum d'erreur**, avec la donnée du message dans le variant.
 - **`?`** : sur `Ok`, donne la valeur ; sur `Err`, **quitte la fonction** avec l'erreur. La fonction doit renvoyer un `Result` avec le même type d'erreur.
 - `?` **n'annule rien** : d'abord toutes les vérifications, ensuite toutes les modifications.
-- `for x in liste` **prend** la liste, `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
+- `for x in liste` **prend** la liste (après, elle n'est pas vide : elle est moved, `liste.len()` est refusé), `&liste` la **lit**, `&mut liste` la **modifie** avec `*x += 1`. Si `li` est déjà un `&mut`, écrire `for x in li`.
 - **Quel moment ?** « Faut-il connaître les valeurs pour voir le problème ? » Types, move, prêts : **refusé à la compilation**. Clé ou indice entre crochets (`liste[i]`, `map["Zoé"]`) : **panic au lancement**. S'il peut manquer : `.get()` ou `.get_mut()`, un `Option`.
 - **`HashMap`** si je cherche par une **clé unique** et que l'**ordre ne compte pas** ; sinon **`Vec`**. Plusieurs infos sur **un** élément : une **struct**, qui se range dans les deux.
 - Chercher sans donner : `fn find(&self, ...) -> Option<&Contact>`. `Option<Contact>` promet un **don**, donc une copie ou un trou.
@@ -43,3 +42,4 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - **Modules** : tout est privé sauf `pub`. Dans `a::b::c()`, **chaque** porte doit être ouverte, pas seulement la dernière. `pub struct` n'ouvre pas ses fields : chacun a son `pub`.
 - **Fichiers** : `mod door;` dans `main.rs` **ajoute** `door.rs` ; `use` ne fait que **raccourcir** un nom. Sans `mod`, le fichier n'existe pas.
 - **Génériques** : je **fabrique** avec `<T>` (`impl<T> Boite<T>`), j'**utilise** avec un vrai type (`Vec<i32>`). Si `T` m'embrouille, le remplacer par `String` et relire la ligne.
+- **`item: &impl Playable`** : tout type qui a son `impl Playable for …`. Dans la fonction, seulement les méthodes du trait, jamais un field.
