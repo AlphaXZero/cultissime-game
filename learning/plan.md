@@ -11,6 +11,27 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 | 4 | Erreurs, modules, traits | gérer les erreurs proprement et organiser ton code |
 | 5 | Tests et projet test | construire seul un petit programme complet |
 
+## L'objectif
+
+**Pour le dimanche 28 février 2027 : mon propre jeu 2D, jouable**, dont je sais expliquer chaque struct et chaque trait. Il correspond aux phases 1 à 4 de la [feuille de route](roadmap.md).
+
+| Étape | Date visée | Fait |
+|---|---|---|
+| Un petit script de traits en partant de zéro, sans aide | 3 janv. | |
+| Le gros programme de révision, qui ne plante sur aucune saisie | 10 janv. | |
+| Le carnet de dépenses, écrit seul et expliqué sans notes | 17 janv. | |
+| Le carnet dans une fenêtre (egui) | début févr. | |
+| Le jeu 2D | 28 févr. | |
+
+Point sur l'objectif à chaque révision. Comprendre passe avant les dates.
+
+## Les petits tests
+
+À chaque révision, à la place de l'échauffement : 15 min, sans la fiche ni le devlog. Quatre codes à prévoir (refusé, panic, ou ce qui s'affiche), dont au moins un ancien piège de « À revoir », puis une petite fonction à écrire de zéro. Le score sert à voir ce qui progresse : ce qui est raté va dans « À revoir ».
+
+| Date | Prévoir (sur 4) | Écrire de zéro | Solide | À revoir |
+|---|---|---|---|---|
+
 ## Une séance (environ 2 h, sans les pauses)
 
 2 h par jour est un minimum visé, pas un plafond : je peux faire plus d'une séance dans la journée.
@@ -141,7 +162,7 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 | [x] | Jeu 7 | 29 déc. (1 h 45, de 15 h 14 à 20 h 27, sans les pauses) ; fin des modules (`mod` et `use` dans plusieurs fichiers) ; RL `14` fini ; scripts dated et settings. Pas fait : le script history, prêt dans `exercises/history_instructions.md`, pour commencer la prochaine séance | Génériques | 10.1 | RL `14` ; script : réglages d'un jeu | lire `Vec<T>` et `Option<T>` |
 | [ ] | Ven 8 | en cours : jusqu'à `traits4` (30 déc., 2 h 00, de 11 h 57 à 12 h 47 puis de 19 h 31 à 20 h 58, sans la pause) ; au début, étape 1 du script history (l'étape 2, `redo`, reste possible) ; scripts playlist et show_minute (programmes à réparer). Reste : un petit script de traits en partant de zéro, `traits5`, `errors5`, `errors6` et le script formes | Traits | 10.2 | RL `15`, puis `errors5` et `errors6` du RL `13` ; script : formes avec un trait `Aire` | définir un trait et l'implémenter |
 | [ ] | Sam 9 | | Lifetimes, l'idée générale | 10.3 | RL `16` | dire quel problème elles évitent |
-| [ ] | Dim 10 | | **Révision** | | RL `quiz2` et `quiz3` ; un gros programme neuf, par étapes, qui mélange erreurs, modules, génériques et traits (ou la suite de contacts, si je préfère) | saisir n'importe quoi sans planter le programme |
+| [ ] | Dim 10 | | **Révision** | | Premier petit test ; RL `quiz2` et `quiz3` ; un gros programme neuf, par étapes, qui mélange erreurs, modules, génériques et traits (ou la suite de contacts, si je préfère) | saisir n'importe quoi sans planter le programme |
 
 ### Semaine 5 : tests et projet test
 
