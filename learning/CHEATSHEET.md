@@ -19,7 +19,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `&x` : lien **lecteur**. `&mut x` : lien **éditeur**, à 3 endroits : `let mut x`, le type `&mut String`, l'appel `&mut x`.
 - À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux, même dans un seul appel (`r.agrandir_comme(&r)` : E0502). Un prêt dure jusqu'à sa **dernière utilisation**.
 - `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui. Pareil dans une méthode : `mut self` prend, `&mut self` emprunte.
-- Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
+- Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`. `s.len()` compte aussi des octets ; des caractères : `s.chars().count()`.
 - Une règle s'écrit **une seule fois**, dans le type qui **possède les données** dont elle a besoin : `Quest` avance, `QuestLog` la trouve.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
 - À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.

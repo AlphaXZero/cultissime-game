@@ -24,5 +24,6 @@ Du `cargo new` à la dernière modification, pauses connues retirées. La relect
 | fireworks | 31 déc. | 109 | 61 | trait (étape 1 : 91 lignes en 28 min ; le reste : corriger la conception de `Show`, puis l'étape 2) |
 | plant | 31 déc. | 58 | 20 | trait de mémoire (premier type : 8 min ; un 2e type et une méthode ajoutés ensuite, relectures comprises) |
 | moderation | 31 déc. | 20 | 4 | une fonction avec `'a` |
+| chat_log | 31 déc. | 83 | 39 | struct avec un lien, toute neuve (corrections après relecture : 10 min de plus) |
 
 `escape` (28-29 déc., 207 lignes, plusieurs fichiers) : plus de 2 h, sur deux séances.

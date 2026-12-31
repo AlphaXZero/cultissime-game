@@ -4,7 +4,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste. Le 31, dans `plant`, 2 et 4 jours inversés entre petite et grande pelouse, envoyé sans avoir vu l'erreur : comparer ma sortie à la consigne, ligne par ligne, avant de dire « fini ». (31 déc.)
+- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste. Le 31, dans `plant`, 2 et 4 jours inversés entre petite et grande pelouse, envoyé sans avoir vu l'erreur : comparer ma sortie à la consigne, ligne par ligne, avant de dire « fini ». Le même jour, dans `chat_log`, erreur de `.len()` trouvée seul en regardant la sortie : encore une fois juste, et ça sort de la liste. (31 déc.)
 - `map_err` et `Box<dyn Error>` : « pas sûr de tout comprendre », à revoir tranquillement, un seul à la fois. `errors6` passe maintenant (4 tests sur 4), mais la solution m'avait été donnée : refaire un `map_err` seul, sur un autre exemple. (31 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
@@ -92,6 +92,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Pour un générique, Rust fabrique à la compilation une version de la méthode par type utilisé. Pas de `match` sur un type : `match` trie des valeurs. (29 déc.)
 - `T` ne peut être ni comparé (`self.value > 50`, E0369) ni copié (`self.value = self.default`, E0507), car ce serait impossible pour certains types. Il faudra les traits, prochaine séance. (29 déc.)
 - `&'static str` : un lien valable pendant tout le programme. Un texte entre guillemets (`"***"`) est rangé dans le programme lui-même, donc on peut toujours le renvoyer. Ma question. (31 déc.)
+- `ligne.split_once(": ")` : coupe en deux au premier séparateur, `Option<(&str, &str)>`. `trim()` se fait sur chaque morceau, **après** la coupe et **avant** `is_empty()` : dans `"ada : salut"`, l'espace gênante est au milieu de la ligne. (31 déc.)
 - `let best;` : une variable créée sans valeur, remplie plus tard. (31 déc.)
 - `drop(line)` pendant qu'un lien sert encore : E0505, *cannot move out of `line` because it is borrowed*. (31 déc.)
 - « Une classe, un fichier » est une règle de Java : en Rust, un fichier regroupe ce qui va ensemble, et un programme de 60 lignes peut rester dans un seul. Ma question. (31 déc.)
@@ -283,7 +284,7 @@ let Some(c) = letters.next() else { return; };  // None si le texte est fini
 masked.push(c);                                 // push : un char ; push_str : un &str
 ```
 **Différence avec Python** : `len("Élodie")` y donne 6 et `name[0]` marche. `.chars()` et `.next()` ressemblent à `iter(name)` et `next(letters)`.
-**Piège** : j'ai cru que `.next()` sortait la lettre du texte. Dans `hangman`, `secret.len()` affichait « 6 lettres » pour « forêt ». Et je comparais l'affichage avant et après au lieu de demander « la lettre est-elle dans le mot ? » : `o` proposé deux fois coûtait une vie.
+**Piège** : j'ai cru que `.next()` sortait la lettre du texte. Dans `hangman`, `secret.len()` affichait « 6 lettres » pour « forêt » ; retombé dedans dans `chat_log` (le message le plus long), corrigé seul en voyant le mauvais résultat (31 déc.). Et je comparais l'affichage avant et après au lieu de demander « la lettre est-elle dans le mot ? » : `o` proposé deux fois coûtait une vie.
 
 ## 19. `HashMap` : une clé, une valeur (25 déc.)
 **En bref** : le `dict` de Python. Avec mes mots, `insert` remplace la valeur si la clé existe déjà, `or_insert` garde l'ancienne. `or_insert` renvoie un `&mut` vers la valeur, donc il faut `*` pour y accéder ; sur une struct, le `.` suit déjà le lien (`team.goals_scored += 2`). `insert` garde la clé, donc il veut un `String` ; pour chercher, un `&str` suffit. `.get()` donne un `Option`, `map["Zoé"]` panique si la clé manque.
@@ -390,6 +391,7 @@ impl Enemy for Zombie { fn name(&self) -> &str { "Zombie" } }
 fn moderate<'a>(message: &'a str, banned: &str) -> &'a str   // vient de message, jamais de banned
 struct Message<'a> { author: &'a str, text: &'a str }        // des liens : la struct ne possède aucun texte
 ```
+`impl<'a> Chat<'a>` s'écrit comme `impl<T> Dated<T>` ; `trim()` et `split_once()` renvoient des liens vers le même texte, donc `chat_log` ne copie rien.
 Le compilateur ne lit que la signature : une étiquette de trop, et du code correct est refusé (E0597).
 **Différence avec Python** : un nom y garde l'objet en vie ; ici, un lien ne garde rien en vie, et `'a` ne prolonge rien.
 **Piège** : j'ai cru que renvoyer `&stars` (un `String` créé dans la fonction) était refusé à cause du type. C'est parce que `stars` meurt au `}` (E0515). Propriétaire dehors : un lien suffit ; propriétaire dans la fonction : renvoyer le `String`.
