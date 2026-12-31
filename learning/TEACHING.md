@@ -24,6 +24,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Un générique comparé à un paramètre de fonction, et « fabriquer » contre « utiliser » : « ah mais what c'était si simple, donc T veut dire type ». (29 déc.)
 - Réécrire la forme courte en forme longue : `fn append_bar(self) -> Self` relu comme `fn append_bar(self: String) -> String`, quand `self` me paraissait « mystique ». (30 déc.)
 - Attendre ma remarque pour montrer un raccourci : « ça m'a l'air étrange de devoir faire une nouvelle var », puis `mut self`. (30 déc.)
+- « Tu es le compilateur, tu ne vois que la signature » (corps caché) : j'ai trouvé seul pourquoi `'a` existe, avant de voir l'écriture. Tous les paris suivants justes. (31 déc.)
+- `<'a>` présenté comme `<T>`, morceau par morceau dans un tableau : `lifetimes1` à `3` réussis tout de suite. (31 déc.)
 
 **Paris et erreurs**
 
@@ -44,9 +46,11 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Écrire moi-même la fonction qui lit la liste et celle qui la prend, puis parier : tout juste à froid, après quatre séances ratées à l'oral. (31 déc.)
 - Quatre lignes à trier sur `&impl Shippable`, après un pari raté : quatre sur quatre. (31 déc.)
 - Quand je tourne en rond, nommer ce que je crois sans le dire (« il faut signer le trait pour avoir une méthode »), avec une preuve dans mon propre code (`light` n'est dans aucun trait) : débloqué au message suivant. (31 déc.)
+- Partir de ma question (« on renvoie un nouveau `&str`, non ? ») pour le pari suivant, puis trois fonctions à trier après ma mauvaise raison : trois sur trois. (31 déc.)
 
 **Scripts**
 
+- Un mini-trait de mémoire en ouverture (`plant` : un trait, un type, une fonction) : réussi sans aide en 8 min, « j'ai adoré cet exo », « je vois beaucoup mieux comment les utiliser ». Mon idée pour aller plus loin : ajouter ensuite un deuxième type qui signe le trait. (31 déc.)
 - Une seule vérification en 3 étapes, pour la notion du jour ; « refaire » peut être un exercice Rustlings. (20 déc.)
 - Un cas limite qui sert d'exercice à la notion suivante : `fail` après « terminé », puis `if let`. (23 déc.)
 - Un `main` de jeu imposé et la sortie attendue, tout le reste à concevoir : « très chouette » (22 déc.), `quests` « mon exo préféré je pense », « c'est tellement cool » (23 déc.), `hangman` (24 déc.), `contacts` (26 déc.), `cafe` « j'ai vraiment adoré », « l'utilisation des enums avec error c'est trop bien » (27 déc.).
@@ -92,6 +96,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Un cas limite de conception (`garden.light(&balcony)`) sans dire ce qui cloche : je ne voyais pas le but, et j'ai cherché à remplir le contrat (`Option`, erreur, `panic!`, nom vide) pendant cinq messages. Dire d'abord ce qu'on veut obtenir : « cette ligne doit être refusée ». (31 déc.)
 - « Mets le bloc en commentaire » : j'ai commenté une seule méthode. Montrer le bloc avec `/*` et `*/`. (31 déc.)
 - Trois nouveautés à la suite en fin de séance (`dyn`, `Box`, `map_err`) : « pas sûr de tout comprendre », « pas trop envie d'explications ». Une seule, ou garder les autres pour la fois suivante. (31 déc.)
+- « Qui possède le texte renvoyé ? » : « comment ça ? ». Donner un exemple de réponse, ou « celui qui appelle ou la fonction ? ». (31 déc.)
+- Donner un script de 45 min sans savoir si j'avais le temps : ma question du début (« dois-tu partir ? ») était restée sans réponse, il fallait la reposer avant. (31 déc.)
 
 ## À essayer
 
@@ -109,5 +115,5 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`, une façon d'éviter la notion dans `hero`, un message illisible du compilateur évité dans `cafe` (mais pas le total qui cachait un bug). « C'est trop bien » (26 déc.). Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
 - `T: Playable` ressemble à `impl Playable` : pas le même jour, seulement quand `impl` est solide. (30 déc.)
 - Avant une notion nouvelle, me demander ce que j'en sais déjà, puis passer le temps sur ce qui manque. Repris du projet maths. (31 déc.)
-- Un mini-trait de mémoire en ouverture (un trait, un type, une fonction), pour la syntaxe seulement. (31 déc.)
+- Une pause proposée au changement de notion (50 min) plutôt qu'à l'heure pile. (31 déc.)
 - `map_err` et `Box<dyn …>` : y revenir en début de séance, un seul à la fois, sur `cafe` ou `fireworks`. (31 déc.)

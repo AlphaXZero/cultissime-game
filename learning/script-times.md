@@ -22,5 +22,7 @@ Du `cargo new` à la dernière modification, pauses connues retirées. La relect
 | history (étape 1) | 30 déc. | 42 | 38 | générique, conception d'une struct |
 | guests | 31 déc. | 21 | 7 | deux fonctions sur un `Vec` |
 | fireworks | 31 déc. | 109 | 61 | trait (étape 1 : 91 lignes en 28 min ; le reste : corriger la conception de `Show`, puis l'étape 2) |
+| plant | 31 déc. | 58 | 20 | trait de mémoire (premier type : 8 min ; un 2e type et une méthode ajoutés ensuite, relectures comprises) |
+| moderation | 31 déc. | 20 | 4 | une fonction avec `'a` |
 
 `escape` (28-29 déc., 207 lignes, plusieurs fichiers) : plus de 2 h, sur deux séances.

@@ -17,7 +17,7 @@ Repos le 25 décembre et le 1er janvier. Aucun lien avec Cultissime : des petits
 
 | Étape | Date visée | Fait |
 |---|---|---|
-| Un petit script de traits en partant de zéro, sans aide | 3 janv. | |
+| Un petit script de traits en partant de zéro, sans aide | 3 janv. | 31 déc. (`plant`, en 8 min, sans rien regarder) |
 | Le gros programme de révision, qui ne plante sur aucune saisie | 10 janv. | |
 | Le carnet de dépenses, écrit seul et expliqué sans notes | 17 janv. | |
 | Le carnet dans une fenêtre (egui) | début févr. | |
@@ -43,7 +43,7 @@ Point sur l'objectif à chaque révision. Comprendre passe avant les dates.
 | 60 min | Exercices Rustlings, puis script du jour |
 | 15 min | Relecture avec Claude, puis noter ce qui reste flou |
 
-**Temps d'étude : 42 h 35** au 31 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23, palier de 30 h le 26, palier de 40 h le 30 ; prochain palier : 50 h.
+**Temps d'étude : 43 h 32** au 31 décembre, pauses exclues (les jours 1 et 5 n'ont pas été mesurés). Palier de 10 h passé le 21 décembre, palier de 20 h le 23, palier de 30 h le 26, palier de 40 h le 30 ; prochain palier : 50 h.
 
 Si un jour n'est pas acquis, refais-le le lendemain et décale la suite. Comprendre passe avant les dates.
 
@@ -160,8 +160,8 @@ La semaine la plus importante. Il est normal de se battre avec le compilateur.
 | [x] | Mar 5 | 27 déc. (2 h 30, durée donnée par moi : séance coupée entre 10 h 00 et 16 h 02) ; RL `13` : `errors1` à `errors4` ; script cafe. cafe est laissé tel quel, à ma demande : je préfère repartir sur du neuf. Pas fait : la suite de contacts, prévue le 10 janv. | `Result` et `?` | 9.1 à 9.3 | RL `13` (saute ce qui parle de traits) | renvoyer une erreur au lieu de planter |
 | [x] | Mer 6 | 28 déc. (2 h 10, de 17 h 17 à 19 h 58, sans les 31 min de pause, puis 1 h 30, de 23 h 04 à 0 h 33) ; RL `10` fini ; script clinic. Fichiers (`mod` et `use`) validés au début du jour 22. escape marche et la triche depuis `main` est refusée (vérifié par Claude) ; il est laissé tel quel, à ma demande : `play` pas découpé en `open` et `take`, objet pris mais pas retiré de la maison. La prochaine fois, du neuf. `book_loans` abandonné, à ma demande | Modules et fichiers | 7.1 à 7.5 | RL `10` ; un petit programme neuf à ranger dans plusieurs fichiers (à la place des contacts, à ma demande) | utiliser `mod`, `use` et `pub` |
 | [x] | Jeu 7 | 29 déc. (1 h 45, de 15 h 14 à 20 h 27, sans les pauses) ; fin des modules (`mod` et `use` dans plusieurs fichiers) ; RL `14` fini ; scripts dated et settings. Pas fait : le script history, prêt dans `exercises/history_instructions.md`, pour commencer la prochaine séance | Génériques | 10.1 | RL `14` ; script : réglages d'un jeu | lire `Vec<T>` et `Option<T>` |
-| [x] | Ven 8 | 30 déc. (2 h 00, de 11 h 57 à 12 h 47 puis de 19 h 31 à 20 h 58, sans la pause), puis 31 déc. (environ 1 h 40, de 9 h 38 à 11 h 37, sans une pause d'environ 19 min) ; RL `15` et `errors5` finis ; étape 1 du script history (l'étape 2, `redo`, reste possible) ; scripts playlist et show_minute (programmes à réparer), guests et fireworks (à la place des formes, étapes 1 et 2 réussies). Reste, pour commencer la prochaine séance : `errors6` (le `unwrap()` à remplacer) et un mini-trait de mémoire ; dans fireworks, `PER_SECOND` sans `S` et trois fichiers vides à supprimer | Traits | 10.2 | RL `15`, puis `errors5` et `errors6` du RL `13` ; script : formes avec un trait `Aire` | définir un trait et l'implémenter |
-| [ ] | Sam 9 | | Lifetimes, l'idée générale | 10.3 | RL `16` | dire quel problème elles évitent |
+| [x] | Ven 8 | 30 déc. (2 h 00, de 11 h 57 à 12 h 47 puis de 19 h 31 à 20 h 58, sans la pause), puis 31 déc. (environ 1 h 40, de 9 h 38 à 11 h 37, sans une pause d'environ 19 min) ; RL `15` et `errors5` finis ; étape 1 du script history (l'étape 2, `redo`, reste possible) ; scripts playlist et show_minute (programmes à réparer), guests et fireworks (à la place des formes, étapes 1 et 2 réussies). `errors6` et le mini-trait de mémoire faits ensuite. Reste dans fireworks : `PER_SECOND` sans `S` et trois fichiers vides à supprimer | Traits | 10.2 | RL `15`, puis `errors5` et `errors6` du RL `13` ; script : formes avec un trait `Aire` | définir un trait et l'implémenter |
+| [ ] | Sam 9 | en cours : 31 déc., 2e séance du jour (57 min, de 14 h 43 à 16 h 21, sans les 41 min de pause) ; RL `16` fini ; scripts plant (mini-trait de mémoire) et moderation ; les lifetimes dans les fonctions sont validées. Reste, pour finir le jour : le script chat_log (une struct qui contient un lien), prêt dans `exercises/chat_log_instructions.md` | Lifetimes, l'idée générale | 10.3 | RL `16` | dire quel problème elles évitent |
 | [ ] | Dim 10 | | **Révision** | | Premier petit test ; RL `quiz2` et `quiz3` ; un gros programme neuf, par étapes, qui mélange erreurs, modules, génériques et traits (ou la suite de contacts, si je préfère) | saisir n'importe quoi sans planter le programme |
 
 ### Semaine 5 : tests et projet test

@@ -4,9 +4,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste.
-- Une fonction qui accepte un trait (`item: &impl Playable`) : le 30 déc., `Photo` sans l'`impl` « marche » (mon premier instinct était pourtant le bon), et `item.minutes` « marche » car un podcast a ce field. Après l'image de l'offre d'emploi, `show_minutes` réparé seul et `traits4` réussi, mais « pas sûr de savoir refaire » : à refaire en partant de zéro. (30 déc.) Le 31, à froid, `item.pages` encore « accepté » ; puis quatre lignes sur quatre, et `fireworks` sans aucun field lu à travers le trait. Restent deux petites choses à froid : un mini-trait écrit de mémoire (j'ai dû regarder un exemple pour la syntaxe), et une question sur un field derrière `&impl`. (31 déc.)
-- `errors6` : pas fini. La fonction de conversion est juste, mais le `unwrap()` de `parse` est encore là, donc 1 test sur 4 échoue. Solution donnée à la fin, à ma demande : à refaire seul. Et `Box<dyn Error>` avec `map_err` : « pas sûr de tout comprendre », à revoir tranquillement, un seul à la fois. (31 déc.)
+- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste. Le 31, dans `plant`, 2 et 4 jours inversés entre petite et grande pelouse, envoyé sans avoir vu l'erreur : comparer ma sortie à la consigne, ligne par ligne, avant de dire « fini ». (31 déc.)
+- `map_err` et `Box<dyn Error>` : « pas sûr de tout comprendre », à revoir tranquillement, un seul à la fois. `errors6` passe maintenant (4 tests sur 4), mais la solution m'avait été donnée : refaire un `map_err` seul, sur un autre exemple. (31 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -40,7 +39,6 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Slice d'un tableau : `&notes[1..3]`, de type `&[i32]` ; ici les indices comptent des éléments. (21 déc.)
 - `texte.as_bytes()` : les mêmes octets, lisibles un par un (`&[u8]`, sans copie) ; `b' '` est la valeur de l'octet d'un espace. (21 déc.)
 - Un octet d'un `é` ne peut pas valoir `a` ou un espace : `é` donne `[195, 169]`, tous deux à 128 ou plus, alors que `b'a'` vaut 97 et `b' '` 32 (tout caractère sans accent est sous 128). (21 déc.)
-- Une fonction peut renvoyer un `&str` qui pointe dans le texte reçu ; avec deux paramètres liens, il faudra les lifetimes (semaine 4). (21 déc.)
 - `(0..n).rev()` parcourt à l'envers ; `&s[i..]` va jusqu'à la fin, `&s[..i]` part du début (`s[i:]`, `s[:i]`). (21 déc.)
 - Court-circuit : dans `a || b`, si `a` est vrai, `b` n'est jamais lu. `fifi.is_empty() || fifi[0] == b'.'` ne panique pas sur `""` ; dans l'autre ordre, si. (21 déc.)
 - `u8` qui dépasse 255 : panic avec `cargo run` (*attempt to add with overflow*), repart à 0 en `--release` (250 + 10 donne 4). Pareil par en dessous : un solde `u32` à 100 moins 150, *attempt to subtract with overflow* ; il faut vérifier avant de retirer. (21 déc.)
@@ -70,7 +68,6 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Traiter le cas « terminé » au début de la fonction, avec `return` : le `println!` est déplacé, pas ajouté, et un `if` imbriqué disparaît. (24 déc.)
 - `u8` qui déborde : la panic arrive pendant l'addition, donc vérifier le total après coup (`a + b <= 255`) ne sert à rien. `saturating_add` bloque au maximum (bien pour une quête : 255 ou 280, elle est finie), `checked_add` donne un `Option` (bien pour de l'argent : refuser le dépôt), `as u16` avant d'additionner donne le total exact. Se demander : « si ça dépasse, le nombre exact compte-t-il ? » (25 déc.)
 - `texte.split_whitespace()` : les mots un par un, le `split()` de Python. `texte.lines()` : ligne par ligne ; `ligne.split(',')` : les morceaux entre les virgules. (25 déc.)
-- Un `&str` dans le field d'une struct : E0106, *missing lifetime specifier* (semaine 4). Se demander si la struct possède la donnée ; si oui, `String`. (25 déc.)
 - `entry` renvoie un enum, `Entry`, avec les variants `Occupied` et `Vacant`. Un enum peut être une clé avec `#[derive(Hash, PartialEq, Eq)]`. (25 déc.)
 - `.or_default()` : comme `.or_insert(0)` pour un nombre, sans rien entre les parenthèses. `map.values()` : seulement les valeurs, trouvé seul dans `contacts`. (26 déc.)
 - `item: impl Named + Priced` : `item` doit avoir signé les deux traits. (31 déc.)
@@ -94,6 +91,10 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `-> Self` : le type de l'`impl`, écrit en court (`Setting<T>` dans `impl<T> Setting<T>`). Jamais obligatoire. (29 déc.)
 - Pour un générique, Rust fabrique à la compilation une version de la méthode par type utilisé. Pas de `match` sur un type : `match` trie des valeurs. (29 déc.)
 - `T` ne peut être ni comparé (`self.value > 50`, E0369) ni copié (`self.value = self.default`, E0507), car ce serait impossible pour certains types. Il faudra les traits, prochaine séance. (29 déc.)
+- `&'static str` : un lien valable pendant tout le programme. Un texte entre guillemets (`"***"`) est rangé dans le programme lui-même, donc on peut toujours le renvoyer. Ma question. (31 déc.)
+- `let best;` : une variable créée sans valeur, remplie plus tard. (31 déc.)
+- `drop(line)` pendant qu'un lien sert encore : E0505, *cannot move out of `line` because it is borrowed*. (31 déc.)
+- « Une classe, un fichier » est une règle de Java : en Rust, un fichier regroupe ce qui va ensemble, et un programme de 60 lignes peut rester dans un seul. Ma question. (31 déc.)
 
 ## 1. `rustc` et `cargo` (15 déc.)
 **En bref** : `rustc` compile le code en un exécutable. `cargo` est un outil comme `uv` : il gère le projet et appelle `rustc` si quelque chose a changé, puis lance le programme.
@@ -382,3 +383,13 @@ impl Enemy for Zombie { fn name(&self) -> &str { "Zombie" } }
 ```
 **Différence avec Python** : il suffit là-bas que la méthode existe au moment de l'appel ; ici, la promesse est écrite, et vérifiée même si personne n'appelle la méthode.
 **Piège** : j'ai cru qu'un `impl` sans la méthode `title` marchait, parce que `main` ne l'appelait pas : E0046, *missing `title` in implementation*. Dans `fireworks`, j'ai fait signer le trait à `Show` seulement pour lui donner une méthode `seconds` : `garden.light(&balcony)` allumait un spectacle comme une fusée. J'ai essayé un texte inventé, un `panic!`, puis un `name` vide par défaut. La solution : `seconds` dans `impl Show`, sans le trait, et la ligne est refusée (E0277). Se demander : « est-ce que ce type **est** un feu ? », pas « a-t-il les méthodes ? ». (31 déc.)
+
+## 28. Lifetimes : `'a` (31 déc.)
+**En bref** : la lifetime d'une valeur est la partie du code où elle est vivante, et un lien ne doit jamais servir après la mort de son propriétaire. Quand une fonction reçoit deux liens, « on ne sait pas si ça fait encore référence à `bob` » : l'étiquette `'a` dit d'où le résultat peut venir. Même étiquette : « ça peut être l'un ou l'autre ».
+```rust
+fn moderate<'a>(message: &'a str, banned: &str) -> &'a str   // vient de message, jamais de banned
+struct Message<'a> { author: &'a str, text: &'a str }        // des liens : la struct ne possède aucun texte
+```
+Le compilateur ne lit que la signature : une étiquette de trop, et du code correct est refusé (E0597).
+**Différence avec Python** : un nom y garde l'objet en vie ; ici, un lien ne garde rien en vie, et `'a` ne prolonge rien.
+**Piège** : j'ai cru que renvoyer `&stars` (un `String` créé dans la fonction) était refusé à cause du type. C'est parce que `stars` meurt au `}` (E0515). Propriétaire dehors : un lien suffit ; propriétaire dans la fonction : renvoyer le `String`.

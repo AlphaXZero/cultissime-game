@@ -20,7 +20,6 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - À un moment donné : **plusieurs `&` ou un seul `&mut`**, jamais les deux, même dans un seul appel (`r.agrandir_comme(&r)` : E0502). Un prêt dure jusqu'à sa **dernière utilisation**.
 - `mut c: Compte` : la fonction a **sa propre case** (un don), la modification reste chez elle. `c: &mut Compte` : une **flèche** vers la case de l'appelant, la modification arrive chez lui. Pareil dans une méthode : `mut self` prend, `&mut self` emprunte.
 - Une slice `&s[0..3]` est un **lien** dont les bornes comptent des **octets** : une borne au milieu d'un `é` compile, mais **panique**. `s[i]` n'existe pas : `s.as_bytes()[i]`.
-- Modifier un champ, appeler une méthode `&mut self` **ou `.next()`** : la **variable** doit être `let mut`, même si aucun `&mut` n'est écrit à l'appel (E0596). La ligne `help:` du message montre où l'ajouter.
 - Une règle s'écrit **une seule fois**, dans le type qui **possède les données** dont elle a besoin : `Quest` avance, `QuestLog` la trouve.
 - **`match`** quand chaque variant demande une décision : un variant ajouté demain ne compile plus (E0004). Un `==` (avec `#[derive(PartialEq)]`) ne pose qu'**une** question : le nouveau variant y passe en silence.
 - À **gauche** de `=>`, on **sort** les valeurs (`Some(m)`, `OnRoad { delivery_man }`, `{ .. }` pour les ignorer). À **droite**, `Some(x)` **fabrique** un colis. Un `match` suivi de `;` jette sa valeur.
@@ -36,10 +35,10 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - **`HashMap`** si je cherche par une **clé unique** et que l'**ordre ne compte pas** ; sinon **`Vec`**. Plusieurs infos sur **un** élément : une **struct**, qui se range dans les deux.
 - Chercher sans donner : `fn find(&self, ...) -> Option<&Contact>`. `Option<Contact>` promet un **don**, donc une copie ou un trou.
 - `HashMap` : `insert` **remplace** la valeur. Ajouter : `let n = map.entry(cle).or_insert(0); *n += 5;`. Entre parenthèses, le **point de départ**, pas la quantité.
-- Un `&mut` vers un nombre : `*n += 1`. Vers une struct : `team.goals += 1`, le `.` suit déjà le lien.
 - **Pas de trou** (E0507) : `liste[0]` sur des `String`, ou `self.name` depuis `&self`. Pour lire : `&liste[0]`, et `fn name(&self) -> &String { &self.name }`, un `&` dans le type **et** un dans le corps.
 - Un nombre qui a un **sens** (`10` chiffres, `5` questions) : `const PHONE_LENGTH: usize = 10;`, pas la valeur en dur. Je l'oublie à chaque fois : relire mes nombres avant de dire « fini ».
 - **Modules** : tout est privé sauf `pub`. Dans `a::b::c()`, **chaque** porte doit être ouverte, pas seulement la dernière. `pub struct` n'ouvre pas ses fields : chacun a son `pub`.
 - **Fichiers** : `mod door;` dans `main.rs` **ajoute** `door.rs` ; `use` ne fait que **raccourcir** un nom. Sans `mod`, le fichier n'existe pas.
 - **Génériques** : je **fabrique** avec `<T>` (`impl<T> Boite<T>`), j'**utilise** avec un vrai type (`Vec<i32>`). Si `T` m'embrouille, le remplacer par `String` et relire la ligne.
 - **`item: &impl Playable`** : tout type qui a son `impl Playable for …`. Dans la fonction, seulement les méthodes du trait, jamais un field. Un type signe s'il **est** la chose (un feu, un bagage) ; pour une simple méthode, `impl Show` suffit.
+- **Lifetimes** : un lien ne sert jamais après la mort de son propriétaire. `fn f<'a>(x: &'a str, y: &str) -> &'a str` : l'étiquette va seulement sur les liens d'où le résultat **peut venir**. Elle ne prolonge rien : un texte fabriqué dans la fonction se renvoie en `String` (E0515). Un lien dans une struct : `struct Message<'a> { text: &'a str }` ; par défaut, garder un `String`.
