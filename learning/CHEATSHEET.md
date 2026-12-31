@@ -42,4 +42,4 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - **Modules** : tout est privé sauf `pub`. Dans `a::b::c()`, **chaque** porte doit être ouverte, pas seulement la dernière. `pub struct` n'ouvre pas ses fields : chacun a son `pub`.
 - **Fichiers** : `mod door;` dans `main.rs` **ajoute** `door.rs` ; `use` ne fait que **raccourcir** un nom. Sans `mod`, le fichier n'existe pas.
 - **Génériques** : je **fabrique** avec `<T>` (`impl<T> Boite<T>`), j'**utilise** avec un vrai type (`Vec<i32>`). Si `T` m'embrouille, le remplacer par `String` et relire la ligne.
-- **`item: &impl Playable`** : tout type qui a son `impl Playable for …`. Dans la fonction, seulement les méthodes du trait, jamais un field.
+- **`item: &impl Playable`** : tout type qui a son `impl Playable for …`. Dans la fonction, seulement les méthodes du trait, jamais un field. Un type signe s'il **est** la chose (un feu, un bagage) ; pour une simple méthode, `impl Show` suffit.

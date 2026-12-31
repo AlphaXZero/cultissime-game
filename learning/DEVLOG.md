@@ -5,8 +5,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 ## À revoir
 
 - « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste.
-- `for name in names` prend la liste **entière** : j'ai donné la raison du trou, qui est celle de `let first = names[0];`. Le verdict était juste. (27 déc.) Le 28, encore la même confusion, et « panic » au lieu de « refusé à la compilation » ; mais `clinic` (les deux erreurs dans un programme cassé) réparé seul, du premier coup. Le 29, toujours pas : « 0 invités » affichés après la boucle, « le vec est vide » pour `guests[0]`, puis deux essais ratés pour lire un field `String` depuis `&self`. En fin de séance, trois lignes à trier (`self.score`, `self.name`, `&self.name`) : tout juste, avec les bonnes raisons. Le 30, à froid : `self.name` et `&self.songs[0]` justes, mais `self.songs[0]` « accepté », et encore « 0 invités ». Ensuite, `playlist` réparé seul, la règle du trou redite avec mes mots, et `current(&self) -> &T` écrit seul dans `history`. Reste une petite question à froid sur la boucle : vide et moved, ce n'est pas pareil.
-- Une fonction qui accepte un trait (`item: &impl Playable`) : le 30 déc., `Photo` sans l'`impl` « marche » (mon premier instinct était pourtant le bon), et `item.minutes` « marche » car un podcast a ce field. Après l'image de l'offre d'emploi, `show_minutes` réparé seul et `traits4` réussi, mais « pas sûr de savoir refaire » : à refaire en partant de zéro. (30 déc.)
+- Une fonction qui accepte un trait (`item: &impl Playable`) : le 30 déc., `Photo` sans l'`impl` « marche » (mon premier instinct était pourtant le bon), et `item.minutes` « marche » car un podcast a ce field. Après l'image de l'offre d'emploi, `show_minutes` réparé seul et `traits4` réussi, mais « pas sûr de savoir refaire » : à refaire en partant de zéro. (30 déc.) Le 31, à froid, `item.pages` encore « accepté » ; puis quatre lignes sur quatre, et `fireworks` sans aucun field lu à travers le trait. Restent deux petites choses à froid : un mini-trait écrit de mémoire (j'ai dû regarder un exemple pour la syntaxe), et une question sur un field derrière `&impl`. (31 déc.)
+- `errors6` : pas fini. La fonction de conversion est juste, mais le `unwrap()` de `parse` est encore là, donc 1 test sur 4 échoue. Et `Box<dyn Error>` avec `map_err` : « pas sûr de tout comprendre », à revoir tranquillement, un seul à la fois. (31 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
 
@@ -73,6 +73,9 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - Un `&str` dans le field d'une struct : E0106, *missing lifetime specifier* (semaine 4). Se demander si la struct possède la donnée ; si oui, `String`. (25 déc.)
 - `entry` renvoie un enum, `Entry`, avec les variants `Occupied` et `Vacant`. Un enum peut être une clé avec `#[derive(Hash, PartialEq, Eq)]`. (25 déc.)
 - `.or_default()` : comme `.or_insert(0)` pour un nombre, sans rien entre les parenthèses. `map.values()` : seulement les valeurs, trouvé seul dans `contacts`. (26 déc.)
+- `item: impl Named + Priced` : `item` doit avoir signé les deux traits. (31 déc.)
+- `Box<dyn Error>` en type d'erreur : « n'importe quelle erreur », quand deux `?` en donnent deux types différents. `errors5` réussi. (31 déc.)
+- `.map_err(f)` : transforme l'erreur avec la fonction `f`, sans toucher au `Ok`. On donne la fonction elle-même, sans `()`, comme `key=len` en Python. (31 déc.)
 - `Vec` d'enum : chaque élément est un seul cas parmi une liste fermée, par exemple l'historique d'un chat (un message **ou** une arrivée). (26 déc.)
 - Une information écrite deux fois (le nom dans la clé et dans `Contact`) peut finir par se contredire. Ma question. Ici il le fallait, car `contact.label()` affiche le nom. (26 déc.)
 - Une fonction fait ce que dit son nom : « ça me semble bizarre que `read_order` fasse autre chose que read ». Une erreur « impossible » (`DevError`) veut souvent dire qu'une vérification est faite loin de l'endroit où on utilise son résultat. Pour moi, vérifier le stock n'est pas de la lecture, mais vérifier que le nom est à la carte, si : ça se défend, au prix de chercher le produit deux fois. (27 déc.)
@@ -368,7 +371,7 @@ impl<T> Dated<T> {                                   // impl<T> annonce T, Dated
 **Piège** : dans `main`, j'ai recopié le `Vec<T>` proposé par le compilateur : *cannot find type `T`*. Quand j'utilise un générique, j'écris un vrai type, `Vec<i32>`. Et dans l'`impl`, c'était l'inverse : `percent: u8` au lieu de `T`. Dans `history`, je rangeais l'état actuel à deux endroits (`name` et la liste) : `name` moved, E0382. Un seul endroit, et plus besoin de `clone`. (30 déc.)
 `T` prend le type exact, sans convertir : `History::new("salut")` donne un `History<&str>`, pas un `String` (trouvé seul). (30 déc.)
 
-## 27. Traits (30 déc.)
+## 27. Traits (30 et 31 déc.)
 **En bref** : avec mes mots, « un peu comme une classe abstraite qui oblige des structs à implémenter des trucs, et qui permet aussi des méthodes par défaut ». Plus exactement, une interface : un trait n'a aucun field, et un type peut en implémenter plusieurs, même `String` ou `Vec<String>`.
 ```rust
 trait Enemy {
@@ -378,4 +381,4 @@ trait Enemy {
 impl Enemy for Zombie { fn name(&self) -> &str { "Zombie" } }
 ```
 **Différence avec Python** : il suffit là-bas que la méthode existe au moment de l'appel ; ici, la promesse est écrite, et vérifiée même si personne n'appelle la méthode.
-**Piège** : j'ai cru qu'un `impl` sans la méthode `title` marchait, parce que `main` ne l'appelait pas : E0046, *missing `title` in implementation*.
+**Piège** : j'ai cru qu'un `impl` sans la méthode `title` marchait, parce que `main` ne l'appelait pas : E0046, *missing `title` in implementation*. Dans `fireworks`, j'ai fait signer le trait à `Show` seulement pour lui donner une méthode `seconds` : `garden.light(&balcony)` allumait un spectacle comme une fusée. J'ai essayé un texte inventé, un `panic!`, puis un `name` vide par défaut. La solution : `seconds` dans `impl Show`, sans le trait, et la ligne est refusée (E0277). Se demander : « est-ce que ce type **est** un feu ? », pas « a-t-il les méthodes ? ». (31 déc.)

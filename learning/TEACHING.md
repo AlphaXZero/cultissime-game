@@ -41,6 +41,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Trois lignes courtes à trier, sur une seule idée (`self.score`, `self.name`, `&self.name`) : tout juste, alors que la même idée ratait dans un exemple plus long. (29 déc.)
 - Après deux paris ratés sur `&impl Playable`, l'image de l'offre d'emploi (« cherche quelqu'un qui a le permis »), une pause, puis un programme à réparer : juste du premier coup, « très chouette, j'ai bien compris ». (30 déc.)
 - Une question sur ma struct plutôt que sur l'erreur (« à combien d'endroits l'état actuel est-il rangé ? ») : « aaaah oui, j'ai juste besoin de history en fait ». (30 déc.)
+- Écrire moi-même la fonction qui lit la liste et celle qui la prend, puis parier : tout juste à froid, après quatre séances ratées à l'oral. (31 déc.)
+- Quatre lignes à trier sur `&impl Shippable`, après un pari raté : quatre sur quatre. (31 déc.)
+- Quand je tourne en rond, nommer ce que je crois sans le dire (« il faut signer le trait pour avoir une méthode »), avec une preuve dans mon propre code (`light` n'est dans aucun trait) : débloqué au message suivant. (31 déc.)
 
 **Scripts**
 
@@ -86,6 +89,9 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Créer les projets à ma place : je veux taper `cargo new` moi-même. (29 déc.)
 - Une forme nouvelle, puis tout de suite un pari où tout est refusé : « wow, j'ai un peu de mal à visualiser ». Me la faire d'abord utiliser une fois quand ça marche. (30 déc.)
 - Me renvoyer vers un fichier pour copier le `main` : « dis-moi ce que je dois copier ». Le mettre directement dans le message. (30 déc.)
+- Un cas limite de conception (`garden.light(&balcony)`) sans dire ce qui cloche : je ne voyais pas le but, et j'ai cherché à remplir le contrat (`Option`, erreur, `panic!`, nom vide) pendant cinq messages. Dire d'abord ce qu'on veut obtenir : « cette ligne doit être refusée ». (31 déc.)
+- « Mets le bloc en commentaire » : j'ai commenté une seule méthode. Montrer le bloc avec `/*` et `*/`. (31 déc.)
+- Trois nouveautés à la suite en fin de séance (`dyn`, `Box`, `map_err`) : « pas sûr de tout comprendre », « pas trop envie d'explications ». Une seule, ou garder les autres pour la fois suivante. (31 déc.)
 
 ## À essayer
 
@@ -101,7 +107,7 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Rustlings s'ouvre sur `quiz2` : choisir le bon exercice dans la liste (`l`, puis `c`). (25 déc.)
 - Demander mon heure de départ au début, et choisir la taille du script avec. (28 déc.)
 - Agent `exercise-checker` : lui donner la consigne de chaque script et la notion, sans la solution, avant de me la montrer, si possible pendant que je fais autre chose. Claude trie ses remarques. Essai des jours 15 à 18 : deux vrais défauts trouvés dans `hangman`, deux petits dans `contacts`, un oubli dans `word_count`, une façon d'éviter la notion dans `hero`, un message illisible du compilateur évité dans `cafe` (mais pas le total qui cachait un bug). « C'est trop bien » (26 déc.). Utile pour les consignes longues : on le garde. Il ne voit pas les questions courtes, que Claude doit relire lui-même. (26 déc.)
-- Traits : rouvrir avec un petit script en partant de zéro (un trait, deux types, une fonction qui accepte les deux), sans notes. (30 déc.)
 - `T: Playable` ressemble à `impl Playable` : pas le même jour, seulement quand `impl` est solide. (30 déc.)
 - Avant une notion nouvelle, me demander ce que j'en sais déjà, puis passer le temps sur ce qui manque. Repris du projet maths. (31 déc.)
-- `for x in liste` et le `String` dans un `Vec` : quatre séances de suite ratés à l'oral, toujours réparés en code. Changer d'exercice : me faire écrire moi-même une fonction qui prend la liste, puis une qui la lit, et prévoir ce qui reste utilisable après. (31 déc.)
+- Un mini-trait de mémoire en ouverture (un trait, un type, une fonction), pour la syntaxe seulement. (31 déc.)
+- `map_err` et `Box<dyn …>` : y revenir en début de séance, un seul à la fois, sur `cafe` ou `fireworks`. (31 déc.)
