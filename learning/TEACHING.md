@@ -47,6 +47,8 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Quatre lignes à trier sur `&impl Shippable`, après un pari raté : quatre sur quatre. (31 déc.)
 - Quand je tourne en rond, nommer ce que je crois sans le dire (« il faut signer le trait pour avoir une méthode »), avec une preuve dans mon propre code (`light` n'est dans aucun trait) : débloqué au message suivant. (31 déc.)
 - Partir de ma question (« on renvoie un nouveau `&str`, non ? ») pour le pari suivant, puis trois fonctions à trier après ma mauvaise raison : trois sur trois. (31 déc.)
+- Après deux explications ratées sur `match &x`, le comparer au `for x in &liste` que je maîtrise, puis un programme à réparer : juste du premier coup. (1er janv.)
+- Comparer ma ligne refusée à une ligne que j'avais jugée juste une heure plus tôt (`clean(text: &str)` et `name(self)`) : « ahhhhh j'ai mis des self au lieu de &self ». (1er janv.)
 
 **Scripts**
 
@@ -99,6 +101,10 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - « Mets le bloc en commentaire » : j'ai commenté une seule méthode. Montrer le bloc avec `/*` et `*/`. (31 déc.)
 - Trois nouveautés à la suite en fin de séance (`dyn`, `Box`, `map_err`) : « pas sûr de tout comprendre », « pas trop envie d'explications ». Une seule, ou garder les autres pour la fois suivante. (31 déc.)
 - « Qui possède le texte renvoyé ? » : « comment ça ? ». Donner un exemple de réponse, ou « celui qui appelle ou la fonction ? ». (31 déc.)
+- Un exemple avec deux changements à la fois (la struct commune **et** les méthodes dans le trait) : « je ne comprends pas bien ton exemple », « trop bizarre ». Un seul changement par étape, et dire dans quel fichier. (1er janv.)
+- Une méthode inconnue (`is_some`) dans un code du petit test : je n'ai pas su si le piège était là. Relire chaque code du test avec cette question. (1er janv.)
+- Relancer la pause quand j'ai déjà dit « je finis d'abord » : le dire une fois, puis me laisser finir. (1er janv.)
+- Un rangement lancé à 30 min de la fin : il en a duré 45, et on a dépassé l'heure de départ. (1er janv.)
 - Donner un script de 45 min sans savoir si j'avais le temps : ma question du début (« dois-tu partir ? ») était restée sans réponse, il fallait la reposer avant. (31 déc.)
 
 ## À essayer

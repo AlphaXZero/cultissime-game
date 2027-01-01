@@ -25,5 +25,7 @@ Du `cargo new` à la dernière modification, pauses connues retirées. La relect
 | plant | 31 déc. | 58 | 20 | trait de mémoire (premier type : 8 min ; un 2e type et une méthode ajoutés ensuite, relectures comprises) |
 | moderation | 31 déc. | 20 | 4 | une fonction avec `'a` |
 | chat_log | 31 déc. | 83 | 39 | struct avec un lien, toute neuve (corrections après relecture : 10 min de plus) |
+| best_player | 1er janv. | 49 | 9 | `Option<&T>` de mémoire, petit test |
+| arena (étape 1) | 1er janv. | 100 | 59 | trait et plusieurs fichiers, à concevoir (bloqué un moment sur `self` au lieu de `&self` ; le rangement avec `Characteristics` : 45 min de plus) |
 
 `escape` (28-29 déc., 207 lignes, plusieurs fichiers) : plus de 2 h, sur deux séances.

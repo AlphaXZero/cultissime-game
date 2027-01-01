@@ -4,7 +4,8 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 
 ## À revoir
 
-- « Tout va bien » ou résultat faux ? Le 27 déc., le bon moment (refusé, panic) était trouvé à chaque fois, mais j'ai dit « ça marche » pour un capteur débranché qui affiche 0 °C, et « tout va bien » pour un héros qui paie une potion refusée. Suivre les valeurs ligne par ligne, puis se demander : « est-ce que c'est vrai ? » (27 déc.) Le 28, trouvé tout de suite pour la moyenne faussée par un absent compté 0 : encore une fois juste, et ça sort de la liste. Le 31, dans `plant`, 2 et 4 jours inversés entre petite et grande pelouse, envoyé sans avoir vu l'erreur : comparer ma sortie à la consigne, ligne par ligne, avant de dire « fini ». Le même jour, dans `chat_log`, erreur de `.len()` trouvée seul en regardant la sortie : encore une fois juste, et ça sort de la liste. (31 déc.)
+- Ce que prend un `match` ou un `if let` : raté au petit test, puis deux fois de suite (« `order` est move dans le match »), et réparé seul dans `parcel`. À reprévoir à froid, avec et sans `&`. (1er janv.)
+- Composition et paire `characteristics()` / `characteristics_mut()` : écrites dans `arena` avec de l'aide, pas encore réexpliquées ni prévues. (1er janv.)
 - `map_err` et `Box<dyn Error>` : « pas sûr de tout comprendre », à revoir tranquillement, un seul à la fois. `errors6` passe maintenant (4 tests sur 4), mais la solution m'avait été donnée : refaire un `map_err` seul, sur un autre exemple. (31 déc.)
 
 **Questions en attente** (à poser au début de la prochaine séance)
@@ -20,7 +21,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `&mut` : une fonction ne peut modifier ma variable que si c'est écrit à l'appel. Semaine 2. (17 déc.)
 - `{saisie:?}` affiche en mode debug (guillemets, `\n` visibles) ; `{total:.2}` arrondit à 2 décimales. (18 déc.)
 - Redemander quand la saisie n'est pas un nombre : `expect` plante. `match` sur le `Result` de `parse()` est étudié (section 22), il reste à le mettre dans une boucle de saisie. (18 et 27 déc.)
-- Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). (18 déc.)
+- Convention `use` : pour une fonction, importer le module parent (`io::stdin()`). Un trait, une struct ou un enum s'importe directement (`use action::Action;`). Ma question. (18 déc., 1er janv.)
 - `const NOM: i32 = 30;` : valeur connue à la compilation (pas de hasard ni de saisie), type obligatoire, jamais `mut`, possible hors de `main`. Je l'ai trouvé seul pour le quiz. (19 déc.)
 - Valeur en dur (*hardcoded*) : lui donner un nom quand elle revient à plusieurs endroits ou que son sens n'est pas évident. Le `5` écrit trois fois dans le quiz. (19 déc.)
 - `trim()` renvoie un `&str`, un lien vers une partie du `String`, sans copie. Le lien doit servir avant que le `String` soit libéré, sinon E0597 *does not live long enough*. Compris le 20 déc. en lisant les flèches du message ; deux corrections : copier (`String::from(texte.trim())`) ou garder le `String` vivant. Emprunts : jour 9. (18-20 déc.)
@@ -95,6 +96,11 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `ligne.split_once(": ")` : coupe en deux au premier séparateur, `Option<(&str, &str)>`. `trim()` se fait sur chaque morceau, **après** la coupe et **avant** `is_empty()` : dans `"ada : salut"`, l'espace gênante est au milieu de la ligne. (31 déc.)
 - `let best;` : une variable créée sans valeur, remplie plus tard. (31 déc.)
 - `drop(line)` pendant qu'un lien sert encore : E0505, *cannot move out of `line` because it is borrowed*. (31 déc.)
+- `opt.is_some()` : `true` si c'est un `Some`. (1er janv.)
+- `target: &mut impl Fighter` : tout type qui a signé le trait, avec le droit de le modifier. (1er janv.)
+- Un `&` en trop (`show(&song)` quand `song` est déjà un lien) compile, et Clippy le signale ; un `&` oublié est refusé (E0308). La souris sur un nom dans VS Code montre son type. (1er janv.)
+- Composition : Rust n'a pas d'héritage. Au lieu de « `Hero` **est** un combattant de base », « `Hero` **a** des caractéristiques » : une struct rangée dans un field, partagée par `Hero` et `Monster`. But : une règle (`change_life`) écrite une seule fois. Étudiée dans `arena`, à vérifier. (1er janv.)
+- Une méthode qui donne un lien lecteur ne permet pas de modifier : il en faut deux, comme `get` et `get_mut`. Dans `self.characteristics_mut().life = …`, à gauche, le field à modifier, pas la struct entière. (1er janv.)
 - « Une classe, un fichier » est une règle de Java : en Rust, un fichier regroupe ce qui va ensemble, et un programme de 60 lignes peut rester dans un seul. Ma question. (31 déc.)
 
 ## 1. `rustc` et `cargo` (15 déc.)
@@ -315,7 +321,7 @@ match &self.current_weapon { Some(w) => w.damage, None => 1 };   // & : lire san
 ```
 **Différence avec Python** : `unwrap_or` ressemble à `d.get(cle, 0)`. `[].pop()` y lève une `IndexError`, ici c'est `None`.
 Un `Option` dans un `Option` : avec mes mots, sur une pile de copies, `None` veut dire « il n'y a plus de copie », et `Some(None)` « il y a une copie blanche ». (27 déc.)
-**Piège** : j'ai cru que `expect("pas un nombre")` mettait ce texte à la place de la valeur : il plante avec ce message. `unwrap_or(0)` sur un restaurant jamais noté affichait « 0/5 ». J'ai cru que `match winner { Some(Player { name, score }) => … }` laissait `winner` utilisable : `name` est un `String`, donc moved (E0382, *partially moved*). Et j'ai mis le `&` dans `Some(&p)` : il va sur la valeur donnée, `match &winner`. Le 27 déc., pour une quantité absente, j'ai essayé `let q = words.next() else { Some(1) };` : le `else` d'un `let...else` doit partir. C'était `unwrap_or("1")`, un texte, car `next()` donne un `&str`.
+**Piège** : j'ai cru que `expect("pas un nombre")` mettait ce texte à la place de la valeur : il plante avec ce message. `unwrap_or(0)` sur un restaurant jamais noté affichait « 0/5 ». J'ai cru que `match winner { Some(Player { name, score }) => … }` laissait `winner` utilisable : `name` est un `String`, donc moved (E0382, *partially moved*). Et j'ai mis le `&` dans `Some(&p)` : il va sur la valeur donnée, `match &winner`. Le 1er janv., j'ai cru que `match order` prenait toujours tout : ce sont les noms sortis qui prennent, field par field. Avec `&order`, comme dans `for x in &liste`, tout ce qui sort est un lien. Le 27 déc., pour une quantité absente, j'ai essayé `let q = words.next() else { Some(1) };` : le `else` d'un `let...else` doit partir. C'était `unwrap_or("1")`, un texte, car `next()` donne un `&str`.
 
 ## 22. `Result` : un échec avec sa raison (27 déc.)
 **En bref** : un enum comme `Option`, mais les deux variants contiennent quelque chose : `Ok(valeur)` ou `Err(raison)`. On l'ouvre avec un `match`. `parse()` en renvoie un depuis le début, c'est `expect` qui plantait. La raison peut être un enum à moi : chaque variant porte la donnée utile à son message.
@@ -373,7 +379,7 @@ impl<T> Dated<T> {                                   // impl<T> annonce T, Dated
 **Piège** : dans `main`, j'ai recopié le `Vec<T>` proposé par le compilateur : *cannot find type `T`*. Quand j'utilise un générique, j'écris un vrai type, `Vec<i32>`. Et dans l'`impl`, c'était l'inverse : `percent: u8` au lieu de `T`. Dans `history`, je rangeais l'état actuel à deux endroits (`name` et la liste) : `name` moved, E0382. Un seul endroit, et plus besoin de `clone`. (30 déc.)
 `T` prend le type exact, sans convertir : `History::new("salut")` donne un `History<&str>`, pas un `String` (trouvé seul). (30 déc.)
 
-## 27. Traits (30 et 31 déc.)
+## 27. Traits (30 déc. au 1er janv.)
 **En bref** : avec mes mots, « un peu comme une classe abstraite qui oblige des structs à implémenter des trucs, et qui permet aussi des méthodes par défaut ». Plus exactement, une interface : un trait n'a aucun field, et un type peut en implémenter plusieurs, même `String` ou `Vec<String>`.
 ```rust
 trait Enemy {
@@ -383,15 +389,16 @@ trait Enemy {
 impl Enemy for Zombie { fn name(&self) -> &str { "Zombie" } }
 ```
 **Différence avec Python** : il suffit là-bas que la méthode existe au moment de l'appel ; ici, la promesse est écrite, et vérifiée même si personne n'appelle la méthode.
-**Piège** : j'ai cru qu'un `impl` sans la méthode `title` marchait, parce que `main` ne l'appelait pas : E0046, *missing `title` in implementation*. Dans `fireworks`, j'ai fait signer le trait à `Show` seulement pour lui donner une méthode `seconds` : `garden.light(&balcony)` allumait un spectacle comme une fusée. J'ai essayé un texte inventé, un `panic!`, puis un `name` vide par défaut. La solution : `seconds` dans `impl Show`, sans le trait, et la ligne est refusée (E0277). Se demander : « est-ce que ce type **est** un feu ? », pas « a-t-il les méthodes ? ». (31 déc.)
+**Piège** : j'ai cru qu'un `impl` sans la méthode `title` marchait, parce que `main` ne l'appelait pas : E0046, *missing `title` in implementation*. Dans `fireworks`, j'ai fait signer le trait à `Show` seulement pour lui donner une méthode `seconds` : `garden.light(&balcony)` allumait un spectacle comme une fusée. J'ai essayé un texte inventé, un `panic!`, puis un `name` vide par défaut. La solution : `seconds` dans `impl Show`, sans le trait, et la ligne est refusée (E0277). Se demander : « est-ce que ce type **est** un feu ? », pas « a-t-il les méthodes ? ». (31 déc.) Dans `arena`, j'ai écrit `self` au lieu de `&self` dans tout le trait : `target.name()` prenait le monstre, qu'on m'avait seulement prêté (E0507). Et je cherchais des champs obligatoires : un trait n'impose que des méthodes. (1er janv.)
 
-## 28. Lifetimes : `'a` (31 déc.)
+## 28. Lifetimes : `'a` (31 déc., 1er janv.)
 **En bref** : la lifetime d'une valeur est la partie du code où elle est vivante, et un lien ne doit jamais servir après la mort de son propriétaire. Quand une fonction reçoit deux liens, « on ne sait pas si ça fait encore référence à `bob` » : l'étiquette `'a` dit d'où le résultat peut venir. Même étiquette : « ça peut être l'un ou l'autre ».
 ```rust
 fn moderate<'a>(message: &'a str, banned: &str) -> &'a str   // vient de message, jamais de banned
 struct Message<'a> { author: &'a str, text: &'a str }        // des liens : la struct ne possède aucun texte
 ```
 `impl<'a> Chat<'a>` s'écrit comme `impl<T> Dated<T>` ; `trim()` et `split_once()` renvoient des liens vers le même texte, donc `chat_log` ne copie rien.
+Un seul lien reçu (`fn clean(text: &str) -> &str`) : pas d'étiquette, le résultat vient forcément de lui. Avec deux, « Rust ne sait pas quel `&str` » sera renvoyé.
 Le compilateur ne lit que la signature : une étiquette de trop, et du code correct est refusé (E0597).
 **Différence avec Python** : un nom y garde l'objet en vie ; ici, un lien ne garde rien en vie, et `'a` ne prolonge rien.
-**Piège** : j'ai cru que renvoyer `&stars` (un `String` créé dans la fonction) était refusé à cause du type. C'est parce que `stars` meurt au `}` (E0515). Propriétaire dehors : un lien suffit ; propriétaire dans la fonction : renvoyer le `String`.
+**Piège** : j'ai cru que renvoyer `&stars` (un `String` créé dans la fonction) était refusé à cause du type. C'est parce que `stars` meurt au `}` (E0515). Propriétaire dehors : un lien suffit ; propriétaire dans la fonction : renvoyer le `String`. Dans `arena`, `fn name(self) -> &str` réclamait une étiquette, et j'ai mis des `'a` partout : le vrai problème était `self`, qui prend le héros. Avec `&self`, plus besoin. (1er janv.)
