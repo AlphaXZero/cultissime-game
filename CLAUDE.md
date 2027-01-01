@@ -54,6 +54,7 @@ I am a Rust beginner and I want to **learn** it, not just get a working app. I a
 - My favourite exercises: a small game or tool with an imposed `main` and the expected output, everything else mine to design.
 - On ordinary days, give small scripts, like `settings` and `history` (about 40 to 55 lines, 40 min at most): I find them more pleasant. Keep the big programs for « Révision » days.
 - On a « Révision » day, the main exercise is one bigger program that mixes the notions of the week, in stages that each work. It comes after the small test, and can continue the next day.
+- For the next big programs (after `arena`, so from the expense tracker on), give me only the rules and the expected result: I propose the plan first (types, traits, files, stages that each work), you question it without rewriting it, and I code once it holds. Small scripts don't change.
 - I want to see my progress: a dated goal with steps, and a small test with a score at each « Révision », instead of the warm-up (both in `learning/plan.md`).
 - Keep sessions close to 2 h: before giving a script, have `exercise-checker` estimate its time (from `learning/script-times.md`), and choose its size from the time left.
 - When a script works, try realistic edge cases on it and give me the case, not the fix: I find and correct the bug myself.
