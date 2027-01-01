@@ -37,6 +37,7 @@ Une page au maximum, à relire en 2 minutes avant chaque séance.
 - `HashMap` : `insert` **remplace** la valeur. Ajouter : `let n = map.entry(cle).or_insert(0); *n += 5;`. Entre parenthèses, le **point de départ**, pas la quantité.
 - **Pas de trou** (E0507) : `liste[0]` sur des `String`, ou `self.name` depuis `&self`. Pour lire : `&liste[0]`, et `fn name(&self) -> &String { &self.name }`, un `&` dans le type **et** un dans le corps.
 - Un nombre qui a un **sens** (`10` chiffres, `5` questions) : `const PHONE_LENGTH: usize = 10;`, pas la valeur en dur. Je l'oublie à chaque fois : relire mes nombres avant de dire « fini ».
+- `x.saturating_sub(n)` **donne** le résultat, `x` ne change pas : `x = x.saturating_sub(n);`. Oublié deux fois.
 - **Modules** : tout est privé sauf `pub`. Dans `a::b::c()`, **chaque** porte doit être ouverte, pas seulement la dernière. `pub struct` n'ouvre pas ses fields : chacun a son `pub`.
 - **Fichiers** : `mod door;` dans `main.rs` **ajoute** `door.rs` ; `use` ne fait que **raccourcir** un nom. Sans `mod`, le fichier n'existe pas.
 - **Génériques** : je **fabrique** avec `<T>` (`impl<T> Boite<T>`), j'**utilise** avec un vrai type (`Vec<i32>`). Si `T` m'embrouille, le remplacer par `String` et relire la ligne.

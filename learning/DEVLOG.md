@@ -67,7 +67,7 @@ Seulement ce que j'ai compris et su réexpliquer. Le reste attend dans « À rev
 - `"_".repeat(5)` : le `"_" * 5` de Python. `String::with_capacity(5)` est vide, avec de la place réservée. `texte.replace("chat", "chien")` fabrique un nouveau `String`. (24 déc.)
 - Une règle va dans le type qui possède les données dont elle a besoin : `QuestLog` trouve la quête, `Quest` avance, `QuestStatus` donne son texte (`label`). J'avais mis la recherche dans `Quest`, qui ne connaît pas la liste. (24 déc.)
 - Traiter le cas « terminé » au début de la fonction, avec `return` : le `println!` est déplacé, pas ajouté, et un `if` imbriqué disparaît. (24 déc.)
-- `u8` qui déborde : la panic arrive pendant l'addition, donc vérifier le total après coup (`a + b <= 255`) ne sert à rien. `saturating_add` bloque au maximum (bien pour une quête : 255 ou 280, elle est finie), `checked_add` donne un `Option` (bien pour de l'argent : refuser le dépôt), `as u16` avant d'additionner donne le total exact. Se demander : « si ça dépasse, le nombre exact compte-t-il ? » (25 déc.)
+- `u8` qui déborde : la panic arrive pendant l'addition, donc vérifier le total après coup (`a + b <= 255`) ne sert à rien. `saturating_add` bloque au maximum du type (bien pour une quête : 255 ou 280, elle est finie) ; il **donne** le résultat sans modifier la variable : `self.life = self.life.saturating_sub(damage);` (oublié deux fois dans `arena`, sans aucun avertissement la seconde, 1er janv.), `checked_add` donne un `Option` (bien pour de l'argent : refuser le dépôt), `as u16` avant d'additionner donne le total exact. Se demander : « si ça dépasse, le nombre exact compte-t-il ? » (25 déc.)
 - `texte.split_whitespace()` : les mots un par un, le `split()` de Python. `texte.lines()` : ligne par ligne ; `ligne.split(',')` : les morceaux entre les virgules. (25 déc.)
 - `entry` renvoie un enum, `Entry`, avec les variants `Occupied` et `Vacant`. Un enum peut être une clé avec `#[derive(Hash, PartialEq, Eq)]`. (25 déc.)
 - `.or_default()` : comme `.or_insert(0)` pour un nombre, sans rien entre les parenthèses. `map.values()` : seulement les valeurs, trouvé seul dans `contacts`. (26 déc.)
@@ -354,6 +354,7 @@ let ada = bank::Account::new("Ada");   // Account { … } est refusé ici : un f
 ```
 **Différence avec Python** : `_balance` y est une politesse ; ici, le compilateur refuse (E0603 pour une fonction ou un module, E0616 pour un field).
 **Piège** : j'ai cru que `shop::drinks::tea_price()` passait, parce que la fonction est `pub` : le module `drinks`, au milieu du chemin, ne l'était pas. Et un `use` est privé lui aussi : `pub use` pour le partager (trouvé seul dans `modules2`).
+Des fields privés ne limitent pas **qui** modifie, mais **comment** : dans `arena`, `hero.characteristics_mut().take_damage(5)` passe, `.life = 500` est refusé (E0616). Il faut alors un `new` public pour créer la struct depuis un autre fichier (trouvé seul). (1er janv.)
 
 ## 25. Modules dans plusieurs fichiers (29 déc.)
 **En bref** : `mod door;` ajoute le fichier `door.rs` au programme, une seule fois, dans `main.rs` : comme si son contenu était collé dans `mod door { … }`. `use` donne seulement un nom court à ce qui existe déjà ; sans lui, le chemin complet marche aussi.

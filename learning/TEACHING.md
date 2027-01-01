@@ -105,6 +105,7 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Une méthode inconnue (`is_some`) dans un code du petit test : je n'ai pas su si le piège était là. Relire chaque code du test avec cette question. (1er janv.)
 - Relancer la pause quand j'ai déjà dit « je finis d'abord » : le dire une fois, puis me laisser finir. (1er janv.)
 - Un rangement lancé à 30 min de la fin : il en a duré 45, et on a dépassé l'heure de départ. (1er janv.)
+- « Elle sait seulement enlever des PV », pour critiquer un **nom** : j'ai changé le code (`saturating_add`), et les attaques soignaient. Pour un nom, donner directement le nouveau. (1er janv.)
 - Donner un script de 45 min sans savoir si j'avais le temps : ma question du début (« dois-tu partir ? ») était restée sans réponse, il fallait la reposer avant. (31 déc.)
 
 ## À essayer
@@ -125,3 +126,4 @@ Première revue de la semaine le 26 déc. : les observations des jours 1 à 18 s
 - Avant une notion nouvelle, me demander ce que j'en sais déjà, puis passer le temps sur ce qui manque. Repris du projet maths. (31 déc.)
 - Une pause proposée au changement de notion (50 min) plutôt qu'à l'heure pile. (31 déc.)
 - `map_err` et `Box<dyn …>` : y revenir en début de séance, un seul à la fois, sur `cafe` ou `fireworks`. (31 déc.)
+- Gros programmes : je propose le plan, Claude le questionne (mon idée, règle dans `CLAUDE.md`). Premier essai : le carnet de dépenses. (2 janv.)

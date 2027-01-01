@@ -26,6 +26,6 @@ Du `cargo new` à la dernière modification, pauses connues retirées. La relect
 | moderation | 31 déc. | 20 | 4 | une fonction avec `'a` |
 | chat_log | 31 déc. | 83 | 39 | struct avec un lien, toute neuve (corrections après relecture : 10 min de plus) |
 | best_player | 1er janv. | 49 | 9 | `Option<&T>` de mémoire, petit test |
-| arena (étape 1) | 1er janv. | 100 | 59 | trait et plusieurs fichiers, à concevoir (bloqué un moment sur `self` au lieu de `&self` ; le rangement avec `Characteristics` : 45 min de plus) |
+| arena (étape 1) | 1er janv. | 100 | 59 | trait et plusieurs fichiers, à concevoir (bloqué un moment sur `self` au lieu de `&self` ; le rangement avec `Characteristics` : 45 min de plus, puis 25 min pour les fields privés) |
 
 `escape` (28-29 déc., 207 lignes, plusieurs fichiers) : plus de 2 h, sur deux séances.
